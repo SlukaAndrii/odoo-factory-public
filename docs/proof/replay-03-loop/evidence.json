@@ -1,0 +1,196 @@
+{
+  "facts": {
+    "sha": {
+      "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+    },
+    "guard_ok": true,
+    "lint_ok": true,
+    "tests": {
+      "has_summary": true,
+      "failed": 0,
+      "errors": 0,
+      "run": 8,
+      "built_sha": {
+        "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+      },
+      "log": "runs/replay-03-loop/r2/test/tests.log",
+      "started": [
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line",
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers",
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric",
+        "stock_move_position:TestStockMovePosition.test_picking_numbering",
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions"
+      ],
+      "notes": []
+    },
+    "verdicts": [
+      {
+        "commits": {
+          "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "file": "stock_move_position/models/stock_move.py",
+            "line": 54,
+            "summary": "LPAD(position, 10, '0') cuts values longer than 10 characters, so they would sort wrongly. Positions are generated integers, so this should not happen in practice.",
+            "verified": true
+          },
+          {
+            "severity": "minor",
+            "file": "stock_move_position/models/stock_move.py",
+            "line": 48,
+            "summary": "When read_group groups by position and then orders by it, the core code orders by the raw groupby term, not by _order_field_to_sql, so grouped views still sort the positions as text. The spec does not ask for this.",
+            "verified": true
+          }
+        ],
+        "criteria": {
+          "AC-1": "met",
+          "AC-2": "met",
+          "AC-3": "met",
+          "AC-4": "met"
+        },
+        "reviewer": "spec",
+        "workspace_commits": {
+          "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+        }
+      },
+      {
+        "commits": {
+          "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+        },
+        "findings": [],
+        "criteria": {},
+        "reviewer": "security",
+        "workspace_commits": {
+          "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+        }
+      },
+      {
+        "commits": {
+          "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "file": "stock_move_position/models/stock_move.py",
+            "line": 54,
+            "summary": "LPAD(x, 10, '0') cuts values longer than 10 characters, and the pad width is a hard-coded constant; a short comment or a named constant would make the limit clear (generated positions never get near this length).",
+            "verified": true
+          },
+          {
+            "severity": "minor",
+            "file": "stock_move_position/models/stock_move.py",
+            "line": 51,
+            "summary": "For `position`, the override returns its own SQL instead of calling super(), so it duplicates the tail of core `_order_field_to_sql` (models.py:5321-5327). It follows the core pattern (`_field_to_sql` and `_order_groupby`), but if core changes that branch later, this copy will not follow.",
+            "verified": true
+          }
+        ],
+        "criteria": {},
+        "reviewer": "architecture",
+        "workspace_commits": {
+          "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+        }
+      }
+    ],
+    "holdouts": {
+      "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+      "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+      "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+      "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+    },
+    "pr": "replay://replay-03-loop/factory/replay-03-loop@repo:b79462d82b0a",
+    "review_passes": [
+      "spec",
+      "security",
+      "architecture"
+    ],
+    "criteria": [
+      "AC-1",
+      "AC-2",
+      "AC-3",
+      "AC-4"
+    ],
+    "holdout_criteria": {
+      "stock_move_position:TestStockMovePosition.test_picking_numbering": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_split_keeps_positions": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": [
+        "AC-1",
+        "AC-2"
+      ]
+    },
+    "review_only": {
+      "AC-4": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    },
+    "require_ac_coverage": true,
+    "disabled": []
+  },
+  "decision": {
+    "ready": true,
+    "missing": []
+  },
+  "rounds": 2,
+  "branch": "factory/replay-03-loop",
+  "repos": [
+    "repo"
+  ],
+  "candidate": false,
+  "criteria_evidence": {
+    "AC-1": {
+      "holdouts": [
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric"
+      ],
+      "passed": true
+    },
+    "AC-2": {
+      "holdouts": [
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric"
+      ],
+      "passed": true
+    },
+    "AC-3": {
+      "holdouts": [
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line",
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers",
+        "stock_move_position:TestStockMovePosition.test_picking_numbering",
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions"
+      ],
+      "passed": true
+    },
+    "AC-4": {
+      "review_only": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    }
+  },
+  "exceptions": [],
+  "guard_waived": [],
+  "spec_sha256": "d014957f9b5e7f62bfbc0c9c752f682208c9b32895b620bc45ee6d4cde9ec3c5"
+}

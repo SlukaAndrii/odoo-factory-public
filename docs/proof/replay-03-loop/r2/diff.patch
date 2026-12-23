@@ -1,0 +1,53 @@
+diff --git a/stock_move_position/models/stock_move.py b/stock_move_position/models/stock_move.py
+index 5081427..f523613 100644
+--- a/stock_move_position/models/stock_move.py
++++ b/stock_move_position/models/stock_move.py
+@@ -4,6 +4,7 @@
+ # @author Iván Todorovich <ivan.todorovich@camptocamp.com>
+ # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl)
+ from odoo import api, fields, models
++from odoo.tools import SQL
+ 
+ 
+ class StockMove(models.Model):
+@@ -43,3 +44,12 @@ class StockMove(models.Model):
+         res = super()._prepare_move_split_vals(qty)
+         res["position"] = self.position
+         return res
++
++    def _order_field_to_sql(self, alias, field_name, direction, nulls, query):
++        # Sort position as a number ("10" after "9"), to list the moves of a transfer
++        # in their order in the views.
++        if field_name == "position":
++            sql_field = self._field_to_sql(alias, field_name, query)
++            query._order_groupby.append(sql_field)
++            return SQL("LPAD(%s, 10, '0') %s %s", sql_field, direction, nulls)
++        return super()._order_field_to_sql(alias, field_name, direction, nulls, query)
+diff --git a/stock_move_position/tests/test_stock_move_position.py b/stock_move_position/tests/test_stock_move_position.py
+index 60112b7..83374af 100644
+--- a/stock_move_position/tests/test_stock_move_position.py
++++ b/stock_move_position/tests/test_stock_move_position.py
+@@ -108,3 +108,23 @@ class TestStockMovePosition(StockMovePositionCommon):
+         self.assertEqual(move.position, "1")
+         new_move = self.env["stock.move"].create(move._split(4))
+         self.assertEqual(new_move.position, "1")
++
++    def test_order_by_position_is_numeric(self):
++        """Moves sorted by position follow the numbers: 10 after 9."""
++        picking = self._create_picking(self.out_type, [(self.product, 1)] * 10)
++        self.assertEqual(
++            sorted(picking.move_ids.mapped("position"), key=int),
++            [str(i) for i in range(1, 11)],
++        )
++        domain = [("picking_id", "=", picking.id)]
++        moves = self.env["stock.move"].search(domain, order="position")
++        self.assertEqual(moves.mapped("position"), [str(i) for i in range(1, 11)])
++        moves = self.env["stock.move"].search(domain, order="position asc")
++        self.assertEqual(moves.mapped("position"), [str(i) for i in range(1, 11)])
++        moves = self.env["stock.move"].search(domain, order="position desc")
++        self.assertEqual(moves.mapped("position"), [str(i) for i in range(10, 0, -1)])
++        # NULLS options are kept
++        moves[0].write({"position": False})
++        moves = self.env["stock.move"].search(domain, order="position desc nulls last")
++        self.assertFalse(moves[-1].position)
++        self.assertEqual(moves[0].position, "9")

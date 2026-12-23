@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "reasons": [],
+  "changed_lines": 38,
+  "modules": [
+    {
+      "name": "stock_restrict_lot",
+      "path": "stock_restrict_lot",
+      "repo": "repo"
+    }
+  ],
+  "repos": [
+    "repo"
+  ],
+  "waived": []
+}

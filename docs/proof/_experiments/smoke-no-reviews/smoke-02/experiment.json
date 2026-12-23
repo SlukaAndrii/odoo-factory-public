@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-20T21:14:04+02:00",
+  "task": "smoke-02",
+  "off": [
+    "reviews"
+  ],
+  "result": "handed_back",
+  "verdict": "BLOCKED",
+  "reason": "Handed back: REJECTED (fixed candidate): hidden tests failed: smoke_note:TestHoldoutWordCount.test_counts_words, smoke_note:TestHoldoutWordCount.test_empty_body",
+  "missing": [
+    "holdouts failed: smoke_note:TestHoldoutWordCount.test_counts_words, smoke_note:TestHoldoutWordCount.test_empty_body",
+    "criteria not proven by hidden tests: AC-2, AC-3"
+  ]
+}

@@ -1,0 +1,128 @@
+# Odoo risk rules: a match stops the task and hands it back to a person.
+# Engine: core/guards.py. The manifest `depends` check is code: adapters/odoo/__init__.py.
+
+[size]
+ignore = ["*/i18n/*.po", "*/i18n/*.pot", "*/static/description/*", "*/README.rst"]
+
+[outside_modules]
+# Paths outside any module directory that the agent may touch.
+allow = ["setup/*"]
+
+[[rule]]
+id = "dependencies_or_ci"
+# Dependencies, CI and hooks need a separate review by their owner (course 5.4). Python packages
+# of a module come in through its manifest `external_dependencies`, which is in the manifest check.
+paths = ["requirements*.txt", "*/requirements*.txt", "test-requirements.txt", "setup.py", "setup.cfg",
+         "pyproject.toml", "*/pyproject.toml", ".github/*", ".gitlab-ci.yml",
+         ".pre-commit-config.yaml", ".gitmodules", "*/.gitattributes", ".gitattributes", "Dockerfile",
+         "*/Dockerfile", "docker-compose*.yml", "Makefile"]
+
+[[rule]]
+id = "migration"
+paths = ["*/migrations/*", "*/upgrades/*"]
+
+# XML attribute values may use either quote and spaces around "=".
+[[rule]]
+id = "access_rights"
+paths = ["*/security/*", "*ir.model.access*.csv", "*ir_model_access*.csv"]
+added_regex = ["model\\s*=\\s*['\"](ir\\.rule|ir\\.model\\.access|res\\.groups)['\"]",
+               "['\"](ir\\.rule|ir\\.model\\.access|res\\.groups)['\"]\\s*\\]",
+               "\\bgroups_id\\b.*\\(\\s*4\\b", "\\bimplied_ids\\b"]
+in_paths = ["*.xml", "*.csv", "*.py"]
+
+[[rule]]
+id = "scheduled_job"
+paths = ["*/data/*cron*"]
+added_regex = ["model\\s*=\\s*['\"]ir\\.cron['\"]", "['\"]ir\\.cron['\"]"]
+in_paths = ["*.xml", "*.py"]
+
+[[rule]]
+id = "report"
+paths = ["*/report/*", "*/reports/*"]
+added_regex = ["model\\s*=\\s*['\"]ir\\.actions\\.report['\"]", "<report\\b"]
+in_paths = ["*.xml"]
+
+[[rule]]
+id = "test_removed"
+deleted_paths = ["*/tests/*"]
+removed_regex = ["^\\s*def test", "^from \\. import test_"]
+in_paths = ["*/tests/*"]
+
+[[rule]]
+id = "test_skipped"
+# `-at_install` / `-post_install` only choose the phase; any other "-tag" (above all `-standard`)
+# takes the test out of the `/module` run, which needs the 'standard' tag.
+added_regex = ["\\bskip(If|Unless)?\\b", "\\bskipTest\\b", "\\bSkipTest\\b", "\\bexpectedFailure\\b",
+               "@tagged\\([^)]*['\"]-(?!at_install['\"]|post_install['\"])", "\\btest_tags\\s*=",
+               "pytest\\.mark\\.(skip|xfail)"]
+in_paths = ["*/tests/*.py"]
+
+[[rule]]
+id = "sudo_or_sql"
+# Shipped code only: tests often check stored values with SQL or act as another user with sudo().
+# Tests that tamper with the run are caught by test_tampering and test_report_markers.
+# Also the ways around a literal `cr.execute` / `.sudo()` (review 19.12, B5): a cursor alias, a
+# superuser environment, the newer query helper. Code in tests/ cannot reach shipped code: a
+# shipped module importing from tests/ is stopped by `imports_tests`.
+added_regex = ["\\.\\s*sudo\\s*\\(", "\\bcr\\s*\\.\\s*execute\\s*\\(", "\\bexecute_values\\s*\\(",
+               "\\bgetattr\\s*\\([^)]*['\"](sudo|execute)['\"]", "\\.\\s*execute(_values)?\\s*\\(",
+               "\\bexecute_query\\s*\\(", "=\\s*[\\w.]*\\bcr\\s*(#.*)?$", "\\bsu\\s*=\\s*True\\b",
+               "\\bSUPERUSER_ID\\b", "\\bbase\\.user_root\\b", "\\b_cr\\b"]
+in_paths = ["*.py"]
+not_in_paths = ["*/tests/*"]
+
+[[rule]]
+id = "imports_tests"
+# Shipped code must not import from a tests package (it would carry what tests may do).
+added_regex = ["^\\s*from\\s+[\\w.]*\\btests\\b", "^\\s*import\\s+[\\w.]*\\btests\\b",
+               "^\\s*from\\s+\\.+\\s+import\\s+.*\\btests\\b"]
+in_paths = ["*.py"]
+not_in_paths = ["*/tests/*"]
+
+[[rule]]
+id = "dynamic_code"
+# Code that runs text, swaps modules or hooks imports: in a module it can hide what the guard
+# reads, and in tests it can rewrite the hidden tests at import time (review 19.12, B3/B4).
+added_regex = ["\\bexec\\s*\\(", "\\beval\\s*\\(", "(?<![\\w.])compile\\s*\\(", "\\bimportlib\\b", "\\b__import__\\b",
+               "\\bsys\\s*\\.\\s*(modules|meta_path|path_hooks|path_importer_cache|settrace|setprofile)\\b",
+               "\\brunpy\\b", "\\bmarshal\\b", "\\bpickle\\s*\\.\\s*loads?\\b", "\\bimport\\s+ast\\b",
+               "\\bfrom\\s+ast\\s+import\\b", "\\bctypes\\b", "\\bbuiltins\\b", "__builtins__",
+               "\\bsubprocess\\b", "\\bos\\s*\\.\\s*(system|popen|exec\\w*|spawn\\w*|fork)\\b"]
+in_paths = ["*.py"]
+
+[[rule]]
+id = "binary_in_module"
+# Git shows no lines for binary content, so no rule can read it (review 19.12, B3).
+binary = true
+in_paths = ["*"]
+not_in_paths = ["*/static/*"]
+
+[[rule]]
+id = "agent_instructions"
+# Files coding agents read as instructions: in a change they could steer the review sessions.
+paths = ["CLAUDE.md", "*/CLAUDE.md", "AGENTS.md", "*/AGENTS.md", ".claude/*", "*/.claude/*",
+         ".cursorrules", "*/.cursorrules", ".cursor/*", "*/.cursor/*", ".github/copilot*",
+         "*/GEMINI.md", "GEMINI.md"]
+
+[[rule]]
+id = "test_tampering"
+# Python that could forge, hide or cut short the test report. The parser also needs exactly one
+# summary record and a start line per hidden test; this rule stops the obvious ways around that.
+# Also patching the test framework itself (review 19.12, B4): replacing an assert method or a
+# TestCase attribute makes a hidden test pass without checking anything.
+added_regex = ["\\batexit\\b", "logging\\.disable\\b", "\\.disabled\\s*=", "os\\.dup2\\b",
+               "sys\\.(stdout|stderr|__stdout__|__stderr__)\\s*=", "odoo\\.tests\\.(result|runner|loader)",
+               "OdooTestResult", "unittest\\.(TestResult|TextTestResult|TestCase\\.run)\\b",
+               "\\.\\s*(assert\\w*|fail\\w*|setUp\\w*|tearDown\\w*|run|debug|subTest|_callTestMethod|_callSetUp)\\s*=(?!=)",
+               "\\b(TestCase|TransactionCase|HttpCase|SingleTransactionCase|BaseCase)\\s*\\.\\s*\\w+\\s*=(?!=)",
+               "\\bsetattr\\s*\\(", "\\bdelattr\\s*\\(", "\\b__class__\\s*=(?!=)", "\\b__dict__\\b",
+               "\\bunittest\\s*\\.\\s*\\w+\\s*\\.\\s*\\w+\\s*=(?!=)", "\\bodoo\\s*\\.\\s*tests\\s*\\.\\s*\\w+\\s*=(?!=)"]
+in_paths = ["*.py"]
+
+[[rule]]
+id = "test_report_markers"
+# The literal markers the parser trusts, in any file: browser console output of tours also
+# lands in the Odoo log, so a .js file could print them too.
+added_regex = ["FACTORY_", "odoo\\.tests\\.result", "tests when loading database",
+               "Starting [A-Za-z_]\\w*\\.test"]
+in_paths = ["*"]

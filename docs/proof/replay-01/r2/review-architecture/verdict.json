@@ -1,0 +1,26 @@
+{
+  "commits": {
+    "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_landed_costs_purchase_auto/models/stock_move.py",
+      "line": 1,
+      "summary": "The new file has no copyright line, unlike the module's other model files (it has only the license line).",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_landed_costs_purchase_auto/models/__init__.py",
+      "line": 6,
+      "summary": "The import `stock_move` comes after `stock_picking`, which breaks the alphabetical order the file otherwise follows.",
+      "verified": true
+    }
+  ],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+  }
+}

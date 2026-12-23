@@ -1,0 +1,97 @@
+diff --git a/stock_landed_costs_purchase_auto/models/__init__.py b/stock_landed_costs_purchase_auto/models/__init__.py
+index 95eef1d..474b043 100644
+--- a/stock_landed_costs_purchase_auto/models/__init__.py
++++ b/stock_landed_costs_purchase_auto/models/__init__.py
+@@ -2,4 +2,5 @@
+ 
+ from . import purchase_order
+ from . import stock_landed_cost
++from . import stock_move
+ from . import stock_picking
+diff --git a/stock_landed_costs_purchase_auto/models/purchase_order.py b/stock_landed_costs_purchase_auto/models/purchase_order.py
+index 4e440e3..f861b0c 100644
+--- a/stock_landed_costs_purchase_auto/models/purchase_order.py
++++ b/stock_landed_costs_purchase_auto/models/purchase_order.py
+@@ -43,13 +43,11 @@ class PurchaseOrder(models.Model):
+                     order=self.name,
+                 )
+             )
+-        landed_cost = (
+-            self.env["stock.landed.cost"]
+-            .with_company(self.company_id)
+-            .sudo()
+-            .create(self._prepare_landed_cost_values(picking))
++        landed_cost = StockLandedCost.sudo().create(
++            self._prepare_landed_cost_values(picking)
+         )
+         self.sudo().write({"landed_cost_ids": [(4, landed_cost.id)]})
++        return landed_cost
+ 
+     def _create_picking(self):
+         all_pickings = self.mapped("picking_ids")
+diff --git a/stock_landed_costs_purchase_auto/models/stock_move.py b/stock_landed_costs_purchase_auto/models/stock_move.py
+new file mode 100644
+index 0000000..5ca1f34
+--- /dev/null
++++ b/stock_landed_costs_purchase_auto/models/stock_move.py
+@@ -0,0 +1,16 @@
++# Copyright 2026 ForgeFlow S.L.
++# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
++from odoo import models
++
++
++class StockMove(models.Model):
++    _inherit = "stock.move"
++
++    def _action_cancel(self):
++        # purchase cancels its moves directly, without going through
++        # stock.picking.action_cancel, so the landed cost of a transfer
++        # cancelled that way would stay in draft forever
++        pickings = self.picking_id
++        res = super()._action_cancel()
++        pickings._cancel_orphan_landed_costs()
++        return res
+diff --git a/stock_landed_costs_purchase_auto/models/stock_picking.py b/stock_landed_costs_purchase_auto/models/stock_picking.py
+index 3f8370d..1857dfc 100644
+--- a/stock_landed_costs_purchase_auto/models/stock_picking.py
++++ b/stock_landed_costs_purchase_auto/models/stock_picking.py
+@@ -14,3 +14,14 @@ class StockPicking(models.Model):
+         if res and res.purchase_id.sudo().landed_cost_ids:
+             res.purchase_id._create_picking_with_stock_landed_cost(res)
+         return res
++
++    def _cancel_orphan_landed_costs(self):
++        """Cancel the draft landed costs left behind by a cancelled transfer."""
++        costs = (
++            self.env["stock.landed.cost"]
++            .sudo()
++            .search([("picking_ids", "in", self.ids), ("state", "=", "draft")])
++        )
++        costs.filtered(
++            lambda cost: all(picking.state == "cancel" for picking in cost.picking_ids)
++        ).button_cancel()
+diff --git a/stock_landed_costs_purchase_auto/tests/test_purchase_order.py b/stock_landed_costs_purchase_auto/tests/test_purchase_order.py
+index acf83d8..6bb086b 100644
+--- a/stock_landed_costs_purchase_auto/tests/test_purchase_order.py
++++ b/stock_landed_costs_purchase_auto/tests/test_purchase_order.py
+@@ -36,3 +36,20 @@ class TestPurchaseOrder(TestPurchaseOrderBase):
+         extra_lc = self.order.landed_cost_ids - lc
+         self.assertNotIn(new_picking, lc.picking_ids)
+         self.assertIn(new_picking, extra_lc.picking_ids)
++
++    def test_order_lc_cancelled_with_its_picking(self):
++        """A cancelled transfer takes its draft landed cost with it."""
++        self.order.button_confirm()
++        lc = self.order.landed_cost_ids
++        self.assertEqual(lc.state, "draft")
++        self.order.picking_ids.move_ids._action_cancel()
++        self.assertEqual(self.order.picking_ids.state, "cancel")
++        self.assertEqual(lc.state, "cancel")
++
++    def test_create_returns_the_landed_cost(self):
++        """The creation method hands back the landed cost it created."""
++        self.order.button_confirm()
++        landed_cost = self.order._create_picking_with_stock_landed_cost(
++            self.order.picking_ids
++        )
++        self.assertIn(landed_cost, self.order.landed_cost_ids)

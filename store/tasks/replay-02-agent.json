@@ -1,0 +1,27 @@
+{
+  "id": "replay-02-agent",
+  "title": "[19.0][FIX] stock_restrict_lot: Fix _compute_quantities_dict() method (the agent's r1 solution, re-checked against the new hidden test)",
+  "ai_ready": false,
+  "state": "Draft",
+  "origin": "work/replay/replay-02/origin.git",
+  "base": "21d67952dfc4f24b79005a658a3d03c61cce9c49",
+  "notes": [],
+  "meta": {
+    "replay": true,
+    "repo": "OCA/stock-logistics-workflow",
+    "pr": 2561,
+    "merge": "d4ca08ddb3b87cd9de42ad540a5fbe716cd1b413",
+    "branch": "19.0",
+    "tier": "A",
+    "contamination": false,
+    "deps": [],
+    "holdouts_validated": true,
+    "holdouts_useful": [
+      "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_of_a_lot_without_stock",
+      "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_of_one_lot_across_locations"
+    ],
+    "candidate": {
+      "repo": "e90ef1f706080e3a6ae3544dec1b0e42f8c5abc9"
+    }
+  }
+}

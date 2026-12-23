@@ -1,0 +1,108 @@
+{
+  "facts": {
+    "sha": {
+      "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+    },
+    "guard_ok": true,
+    "lint_ok": true,
+    "tests": {
+      "has_summary": true,
+      "failed": 0,
+      "errors": 0,
+      "run": 4,
+      "built_sha": {
+        "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+      },
+      "log": "runs/_experiments/smoke-no-reviews/smoke-02/r1/test/tests.log",
+      "started": [
+        "smoke_note:TestWordCount.test_count",
+        "smoke_note:TestWordCount.test_empty",
+        "smoke_note:TestWordCount.test_field",
+        "smoke_note:TestWordCount.test_write"
+      ],
+      "notes": []
+    },
+    "verdicts": [],
+    "holdouts": {
+      "smoke_note:TestHoldoutWordCount.test_counts_words": false,
+      "smoke_note:TestHoldoutWordCount.test_empty_body": false,
+      "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+      "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+    },
+    "pr": "local://smoke-02/factory/smoke-02@repo:82dfe30cb115",
+    "review_passes": [],
+    "criteria": [
+      "AC-1",
+      "AC-2",
+      "AC-3",
+      "AC-4",
+      "AC-5"
+    ],
+    "holdout_criteria": {
+      "smoke_note:TestHoldoutWordCount.test_counts_words": [
+        "AC-2"
+      ],
+      "smoke_note:TestHoldoutWordCount.test_empty_body": [
+        "AC-3"
+      ],
+      "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": [
+        "AC-4"
+      ],
+      "smoke_note:TestHoldoutWordCount.test_field_is_stored": [
+        "AC-1"
+      ]
+    },
+    "review_only": {
+      "AC-5": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    },
+    "require_ac_coverage": true,
+    "disabled": [
+      "reviews"
+    ]
+  },
+  "decision": {
+    "ready": false,
+    "missing": [
+      "holdouts failed: smoke_note:TestHoldoutWordCount.test_counts_words, smoke_note:TestHoldoutWordCount.test_empty_body",
+      "criteria not proven by hidden tests: AC-2, AC-3"
+    ]
+  },
+  "rounds": 1,
+  "branch": "factory/smoke-02",
+  "repos": [
+    "repo"
+  ],
+  "candidate": true,
+  "criteria_evidence": {
+    "AC-1": {
+      "holdouts": [
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored"
+      ],
+      "passed": true
+    },
+    "AC-2": {
+      "holdouts": [
+        "smoke_note:TestHoldoutWordCount.test_counts_words"
+      ],
+      "passed": false
+    },
+    "AC-3": {
+      "holdouts": [
+        "smoke_note:TestHoldoutWordCount.test_empty_body"
+      ],
+      "passed": false
+    },
+    "AC-4": {
+      "holdouts": [
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write"
+      ],
+      "passed": true
+    },
+    "AC-5": {
+      "review_only": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    }
+  },
+  "exceptions": [],
+  "guard_waived": [],
+  "spec_sha256": "e3d5466633fcf4eab043e8f2cd2ac91034c15d416445c870eb471c5cc65f56e9"
+}

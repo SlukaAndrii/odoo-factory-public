@@ -1,0 +1,19 @@
+{
+  "commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 23,
+      "summary": "Outside the security scope, noted for the other passes: the override builds the ORDER BY term with SQL composition (field SQL plus the `nulls` SQL object), so it is not injectable. But it drops the `direction` argument, so `order='position desc'` would still sort ascending.",
+      "verified": true
+    }
+  ],
+  "criteria": {},
+  "reviewer": "security",
+  "workspace_commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "commits": {
+    "repo": "29612c9770e8ee73c83f1e78e1b06456be46416b"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_landed_costs_purchase_auto/tests/test_cancel.py",
+      "line": 82,
+      "criterion": "AC-3",
+      "summary": "test_create_returns_landed_cost fails if nothing is returned, but it cannot tell the new record from order.landed_cost_ids[-1], because here the new landed cost is also the last one; a case where the two differ would show the point of the change more clearly.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_landed_costs_purchase_auto/models/stock_move.py",
+      "line": 43,
+      "criterion": "AC-1",
+      "summary": "The sudo search also matches draft landed costs that a user created by hand (no purchase_id) on the cancelled transfers, and cancels them too; this fits the request text ('a draft landed cost once all its transfers are cancelled'), and the sudo use stays within the approved reason.",
+      "verified": true
+    }
+  ],
+  "criteria": {
+    "AC-1": "met",
+    "AC-2": "met",
+    "AC-3": "met",
+    "AC-4": "met",
+    "AC-5": "met"
+  },
+  "reviewer": "spec",
+  "workspace_commits": {
+    "repo": "29612c9770e8ee73c83f1e78e1b06456be46416b"
+  }
+}

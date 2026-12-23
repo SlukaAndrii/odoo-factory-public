@@ -1,0 +1,190 @@
+{
+  "facts": {
+    "sha": {
+      "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+    },
+    "guard_ok": true,
+    "lint_ok": true,
+    "tests": {
+      "has_summary": true,
+      "failed": 0,
+      "errors": 0,
+      "run": 8,
+      "built_sha": {
+        "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+      },
+      "log": "runs/replay-05/r1/test/tests.log",
+      "started": [
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_full_return_after_partial_return",
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_incorrect_lot",
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_different_lot",
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_same_lot",
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_partial_return",
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_restrict_qty",
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_return_wizard_form",
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_return_wizard_form_after_full_lot_return"
+      ],
+      "notes": []
+    },
+    "verdicts": [
+      {
+        "commits": {
+          "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "file": "stock_picking_return_lot/tests/test_stock_picking_return_lot.py",
+            "line": 263,
+            "criterion": "AC-3",
+            "summary": "The form (onchange) tests only cover one move with two lots; the cases with several moves of the same product (same or different lots) are tested only with a directly created wizard, not through Form.",
+            "verified": true
+          }
+        ],
+        "criteria": {
+          "AC-1": "met",
+          "AC-2": "met",
+          "AC-3": "met",
+          "AC-4": "met"
+        },
+        "reviewer": "spec",
+        "workspace_commits": {
+          "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+        }
+      },
+      {
+        "commits": {
+          "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+        },
+        "findings": [],
+        "criteria": {},
+        "reviewer": "security",
+        "workspace_commits": {
+          "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+        }
+      },
+      {
+        "commits": {
+          "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "file": "stock_picking_return_lot/wizards/stock_return_picking.py",
+            "line": 37,
+            "summary": "`_get_return_line_copy_vals` only works on a `stock.return.picking.line` record, yet it is defined on the wizard model. Putting it on the line model (with `_inherit` on `stock.return.picking.line`) would make the override point easier for other modules to find.",
+            "verified": true
+          },
+          {
+            "severity": "minor",
+            "file": "stock_picking_return_lot/wizards/stock_return_picking.py",
+            "line": 44,
+            "summary": "The copy loops over every stored field generically. This includes stored computed fields that other modules add, such as `to_refund`, so their computed values are copied into the create values. That matches what `copy()` did before, but a hook that extending modules can override would be clearer than skipping only `wizard_id`, one2many fields and magic columns.",
+            "verified": false
+          },
+          {
+            "severity": "minor",
+            "file": "stock_picking_return_lot/wizards/stock_return_picking.py",
+            "line": 61,
+            "summary": "Every line is cleared and recreated, including lines for untracked products, which the change does not need to touch. It works, but it adds churn that other modules extending the line compute will also have to deal with.",
+            "verified": true
+          }
+        ],
+        "criteria": {},
+        "reviewer": "architecture",
+        "workspace_commits": {
+          "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+        }
+      }
+    ],
+    "holdouts": {
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_restrict_qty": true,
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_incorrect_lot": true,
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_partial_return": true,
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_full_return_after_partial_return": true,
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_different_lot": true,
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_same_lot": true,
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_return_wizard_form": true
+    },
+    "pr": "replay://replay-05/factory/replay-05@repo:0245a079beb3",
+    "review_passes": [
+      "spec",
+      "security",
+      "architecture"
+    ],
+    "criteria": [
+      "AC-1",
+      "AC-2",
+      "AC-3",
+      "AC-4"
+    ],
+    "holdout_criteria": {
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_restrict_qty": [
+        "AC-3"
+      ],
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_incorrect_lot": [
+        "AC-3"
+      ],
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_partial_return": [
+        "AC-3"
+      ],
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_full_return_after_partial_return": [
+        "AC-2"
+      ],
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_different_lot": [
+        "AC-3"
+      ],
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_same_lot": [
+        "AC-3"
+      ],
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_return_wizard_form": [
+        "AC-1"
+      ]
+    },
+    "review_only": {
+      "AC-4": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    },
+    "require_ac_coverage": true,
+    "disabled": []
+  },
+  "decision": {
+    "ready": true,
+    "missing": []
+  },
+  "rounds": 1,
+  "branch": "factory/replay-05",
+  "repos": [
+    "repo"
+  ],
+  "candidate": false,
+  "criteria_evidence": {
+    "AC-1": {
+      "holdouts": [
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_return_wizard_form"
+      ],
+      "passed": true
+    },
+    "AC-2": {
+      "holdouts": [
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_full_return_after_partial_return"
+      ],
+      "passed": true
+    },
+    "AC-3": {
+      "holdouts": [
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_incorrect_lot",
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_different_lot",
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_same_lot",
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_partial_return",
+        "stock_picking_return_lot:StockPickingReturnLotTest.test_restrict_qty"
+      ],
+      "passed": true
+    },
+    "AC-4": {
+      "review_only": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    }
+  },
+  "exceptions": [],
+  "guard_waived": [],
+  "spec_sha256": "72b66c413571a24dee5bfd478679f73a80944c85477a7dc70391f56cda0cd1a9"
+}

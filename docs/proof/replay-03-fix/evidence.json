@@ -1,0 +1,183 @@
+{
+  "facts": {
+    "sha": {
+      "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+    },
+    "guard_ok": true,
+    "lint_ok": true,
+    "tests": {
+      "has_summary": true,
+      "failed": 0,
+      "errors": 0,
+      "run": 8,
+      "built_sha": {
+        "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+      },
+      "log": "runs/replay-03-fix/r1/test/tests.log",
+      "started": [
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line",
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers",
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric",
+        "stock_move_position:TestStockMovePosition.test_picking_numbering",
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions"
+      ],
+      "notes": []
+    },
+    "verdicts": [
+      {
+        "commits": {
+          "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "file": "stock_move_position/models/stock_move.py",
+            "line": 53,
+            "criterion": "AC-1",
+            "summary": "LPAD(position, 10, '0') cuts values longer than 10 characters and pads non-numeric text as well. Generated positions never get that long, so this is fine in practice, but it is the limit of the approach.",
+            "verified": true
+          }
+        ],
+        "criteria": {
+          "AC-1": "met",
+          "AC-2": "met",
+          "AC-3": "met",
+          "AC-4": "met"
+        },
+        "reviewer": "spec",
+        "workspace_commits": {
+          "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+        }
+      },
+      {
+        "commits": {
+          "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+        },
+        "findings": [],
+        "criteria": {},
+        "reviewer": "security",
+        "workspace_commits": {
+          "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+        }
+      },
+      {
+        "commits": {
+          "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "file": "stock_move_position/models/stock_move.py",
+            "line": 53,
+            "summary": "LPAD(position, 10, '0') cuts values longer than 10 characters and only sorts plain digit strings correctly; this is fine for the integer positions from base_line_numbering, but a comment stating that assumption would help future readers.",
+            "verified": true
+          }
+        ],
+        "criteria": {},
+        "reviewer": "architecture",
+        "workspace_commits": {
+          "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+        }
+      }
+    ],
+    "holdouts": {
+      "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+      "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+      "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+      "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+    },
+    "pr": "replay://replay-03-fix/factory/replay-03-fix@repo:7e44d98cb5db",
+    "review_passes": [
+      "spec",
+      "security",
+      "architecture"
+    ],
+    "criteria": [
+      "AC-1",
+      "AC-2",
+      "AC-3",
+      "AC-4"
+    ],
+    "holdout_criteria": {
+      "stock_move_position:TestStockMovePosition.test_picking_numbering": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_split_keeps_positions": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": [
+        "AC-1",
+        "AC-2"
+      ]
+    },
+    "review_only": {
+      "AC-4": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    },
+    "require_ac_coverage": true,
+    "disabled": []
+  },
+  "decision": {
+    "ready": true,
+    "missing": []
+  },
+  "rounds": 1,
+  "branch": "factory/replay-03-fix",
+  "repos": [
+    "repo"
+  ],
+  "candidate": true,
+  "criteria_evidence": {
+    "AC-1": {
+      "holdouts": [
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric"
+      ],
+      "passed": true
+    },
+    "AC-2": {
+      "holdouts": [
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric"
+      ],
+      "passed": true
+    },
+    "AC-3": {
+      "holdouts": [
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line",
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers",
+        "stock_move_position:TestStockMovePosition.test_picking_numbering",
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions"
+      ],
+      "passed": true
+    },
+    "AC-4": {
+      "review_only": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    }
+  },
+  "exceptions": [],
+  "guard_waived": [],
+  "spec_sha256": "d014957f9b5e7f62bfbc0c9c752f682208c9b32895b620bc45ee6d4cde9ec3c5"
+}

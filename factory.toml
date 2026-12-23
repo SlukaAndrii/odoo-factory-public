@@ -1,0 +1,48 @@
+# Control zone: only a person edits this file.
+
+[factory]
+adapter = "odoo"
+store = "store"          # specs, holdouts, tasks (file tracker)
+runs = "runs"            # proof pack: runs/<task>/<round>/<stage>/
+work = "work"            # dispatcher clones and per-run scratch (gitignored)
+stop_flag = "control/STOP"
+
+[limits]
+implement_wall_s = 7200
+review_wall_s = 3600
+triage_wall_s = 3600
+holdout_wall_s = 1800
+test_wall_s = 1800
+review_rounds = 3        # implement/fix rounds driven by review or holdout findings
+test_rounds = 2          # extra rounds driven by failed module tests
+concurrency = 1
+daily_starts = 15
+review_queue_limit = 3   # tasks in Review without a person's decision; a new task waits while full
+max_changed_lines = 600
+max_modules = 3          # counted as (repository, module path) pairs
+max_repos = 3
+task_budget_usd = 25.0  # all sessions of one task, every round; checked before each session
+spec_gate = true         # refuse a task whose spec has no testable AC-n or still has TODO
+spec_approval = true     # the spec must match the SHA-256 a person approved (dispatcher approve)
+holdouts_required = true # no hidden tests: the task never starts (decision 26)
+holdout_ac_coverage = true # every AC has a hidden test (`@ac AC-n`) or is listed review-only
+
+[review]
+# Narrow passes, each a fresh session with its own checklist (stages/review-<pass>.md).
+# Maker is not checker: none of them sees the author's notes. The "spec" pass must mark every AC.
+passes = ["spec", "security", "architecture"]
+
+[agent]
+model = "claude-opus-5-5"
+max_turns = 200
+# Inside the container the container is the boundary, not Claude Code permissions.
+extra_args = ["--dangerously-skip-permissions"]
+
+[docker]
+# How to call docker: ["docker"] for a user in the docker group, ["sudo", "-n", "docker"] otherwise.
+# Target: rootless docker/podman.
+command = ["sudo", "-n", "docker"]
+agent_image = "odoo-factory-agent:19.0"
+db_image = "postgres:16.13"
+proxy_image = "ubuntu/squid@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029"   # ubuntu/squid, pinned 19.12.2026
+claude_credentials = "~/.claude/.credentials.json"

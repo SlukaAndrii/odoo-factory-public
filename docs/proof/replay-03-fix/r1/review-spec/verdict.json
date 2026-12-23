@@ -1,0 +1,25 @@
+{
+  "commits": {
+    "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "criterion": "AC-1",
+      "summary": "LPAD(position, 10, '0') cuts values longer than 10 characters and pads non-numeric text as well. Generated positions never get that long, so this is fine in practice, but it is the limit of the approach.",
+      "verified": true
+    }
+  ],
+  "criteria": {
+    "AC-1": "met",
+    "AC-2": "met",
+    "AC-3": "met",
+    "AC-4": "met"
+  },
+  "reviewer": "spec",
+  "workspace_commits": {
+    "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+  }
+}

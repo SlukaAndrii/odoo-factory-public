@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "reasons": [],
+  "changed_lines": 109,
+  "modules": [
+    {
+      "name": "stock_picking_return_lot",
+      "path": "stock_picking_return_lot",
+      "repo": "repo"
+    }
+  ],
+  "repos": [
+    "repo"
+  ],
+  "waived": []
+}

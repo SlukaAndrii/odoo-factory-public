@@ -1,0 +1,50 @@
+{
+  "id": "replay-03",
+  "title": "[19.0][IMP] stock_move_position: sort the moves by position as numbers",
+  "ai_ready": true,
+  "state": "Done",
+  "origin": "work/replay/replay-03/origin.git",
+  "base": "3903860e46873e583433c08433fe92602d8533ca",
+  "notes": [
+    {
+      "at": "2026-12-20T20:04:08+02:00",
+      "text": "spec d014957f9b5e approved by Andrii Sluka"
+    },
+    {
+      "at": "2026-12-20T20:15:56+02:00",
+      "text": "taken by odoo-factory"
+    },
+    {
+      "at": "2026-12-20T20:22:29+02:00",
+      "text": "Ready for review: replay://replay-03/factory/replay-03@repo:4655915d3b2f at repo@4655915d3b"
+    },
+    {
+      "at": "2026-12-20T20:34:19+02:00",
+      "text": "Accepted by Andrii Sluka at repo@4655915d3b: "
+    }
+  ],
+  "meta": {
+    "replay": true,
+    "repo": "OCA/stock-logistics-workflow",
+    "pr": 2580,
+    "merge": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d",
+    "branch": "19.0",
+    "tier": "A",
+    "contamination": false,
+    "deps": [
+      {
+        "repo": "OCA/server-ux",
+        "sha": "9d6686ae92373600d3df9e91ad1a477feab97d28",
+        "modules": [
+          "base_line_numbering"
+        ],
+        "before": "2026-11-18T08:36:38+00:00"
+      }
+    ],
+    "holdouts_validated": true,
+    "holdouts_useful": [
+      "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric"
+    ]
+  },
+  "spec_sha256": "d014957f9b5e7f62bfbc0c9c752f682208c9b32895b620bc45ee6d4cde9ec3c5"
+}

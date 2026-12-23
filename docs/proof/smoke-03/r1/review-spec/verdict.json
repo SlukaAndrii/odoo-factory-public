@@ -1,0 +1,34 @@
+{
+  "commits": {
+    "repo": "160611ca1657906f67aecd81020d469abd0778f7"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "smoke_note/tests/test_word_count.py",
+      "line": 46,
+      "criterion": "AC-3",
+      "summary": "test_empty only covers an unset body. It does not cover an empty-string or whitespace-only body. The code handles both correctly (''.split() and '   '.split() return no words), but no test proves it.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "smoke_note/tests/test_word_count.py",
+      "line": 44,
+      "criterion": "AC-2",
+      "summary": "test_count uses only single spaces. It does not check that runs of spaces, tabs or newlines count as one separator. str.split() handles these, but a regression to split(' ') would not be caught.",
+      "verified": true
+    }
+  ],
+  "criteria": {
+    "AC-1": "met",
+    "AC-2": "met",
+    "AC-3": "met",
+    "AC-4": "met",
+    "AC-5": "met"
+  },
+  "reviewer": "spec",
+  "workspace_commits": {
+    "repo": "160611ca1657906f67aecd81020d469abd0778f7"
+  }
+}

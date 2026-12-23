@@ -1,0 +1,619 @@
+FACTORY_SHA[repo]=8e72c7846e718bd16b8db8919b7755cb5a7acf05
+2026-12-20 18:42:20,158 102 WARNING ? odoo.tools.config: option addons_path, invalid addons directory '/mnt/extra-addons', skipped 
+2026-12-20 18:42:20,158 102 WARNING ? odoo.tools.config: option addons_path, invalid addons directory '/mnt/extra-addons', skipped 
+2026-12-20 18:42:20,159 102 INFO ? odoo: Odoo version 19.0-20260908 
+2026-12-20 18:42:20,159 102 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2026-12-20 18:42:20,159 102 INFO ? odoo: addons paths: _NamespacePath(['/usr/lib/python3/dist-packages/odoo/addons', '/tmp/odoo-data/addons/19.0', '/work/repo', '/deps/server-ux', '/usr/lib/python3/dist-packages/addons']) 
+2026-12-20 18:42:20,159 102 INFO ? odoo: database: odoo@db:default 
+2026-12-20 18:42:20,342 102 INFO ? odoo.service.server: HTTP service (werkzeug) running on da72ad808d09:8069 
+2026-12-20 18:42:20,351 102 INFO t_tests odoo.tests.common: Importing test framework 
+2026-12-20 18:42:20,360 102 INFO t_tests odoo.modules.loading: Initializing database t_tests 
+2026-12-20 18:42:20,831 102 INFO t_tests odoo.modules.loading: loading 1 modules... 
+2026-12-20 18:42:20,831 102 INFO t_tests odoo.modules.loading: Loading module base (1/1) 
+2026-12-20 18:42:20,846 102 INFO t_tests odoo.registry: module base: creating or updating database tables 
+2026-12-20 18:42:20,944 102 INFO t_tests odoo.models: Prepare computation of ir.module.module.menus_by_module 
+2026-12-20 18:42:20,944 102 INFO t_tests odoo.models: Prepare computation of ir.module.module.reports_by_module 
+2026-12-20 18:42:20,945 102 INFO t_tests odoo.models: Prepare computation of ir.module.module.views_by_module 
+2026-12-20 18:42:20,983 102 INFO t_tests odoo.models: Prepare computation of res.partner.user_id 
+2026-12-20 18:42:20,984 102 INFO t_tests odoo.models: Prepare computation of res.partner.commercial_partner_id 
+2026-12-20 18:42:20,984 102 INFO t_tests odoo.models: Prepare computation of res.partner.complete_name 
+2026-12-20 18:42:20,984 102 INFO t_tests odoo.models: Prepare computation of res.partner.lang 
+2026-12-20 18:42:20,984 102 INFO t_tests odoo.models: Prepare computation of res.partner.company_registry 
+2026-12-20 18:42:20,984 102 INFO t_tests odoo.models: Prepare computation of res.partner.commercial_company_name 
+2026-12-20 18:42:20,984 102 INFO t_tests odoo.models: Prepare computation of res.partner.properties 
+2026-12-20 18:42:20,984 102 INFO t_tests odoo.models: Prepare computation of res.partner.partner_share 
+2026-12-20 18:42:20,993 102 INFO t_tests odoo.models: Prepare computation of res.currency.decimal_places 
+2026-12-20 18:42:21,000 102 INFO t_tests odoo.models: Prepare computation of res.company.uses_default_logo 
+2026-12-20 18:42:21,000 102 INFO t_tests odoo.models: Prepare computation of res.company.logo_web 
+2026-12-20 18:42:21,001 102 INFO t_tests odoo.models: Computing parent_path for table res_company... 
+2026-12-20 18:42:21,009 102 INFO t_tests odoo.models: Prepare computation of res.users.signature 
+2026-12-20 18:42:21,009 102 INFO t_tests odoo.models: Prepare computation of res.users.share 
+2026-12-20 18:42:21,661 102 INFO t_tests odoo.modules.loading: loading base/data/res_bank.xml 
+2026-12-20 18:42:21,665 102 INFO t_tests odoo.modules.loading: loading base/data/res.lang.csv 
+2026-12-20 18:42:21,685 102 INFO t_tests odoo.modules.loading: loading base/data/res_lang_data.xml 
+2026-12-20 18:42:21,701 102 INFO t_tests odoo.modules.loading: loading base/data/res_partner_data.xml 
+2026-12-20 18:42:21,723 102 INFO t_tests odoo.modules.loading: loading base/data/res_currency_data.xml 
+2026-12-20 18:42:21,949 102 INFO t_tests odoo.modules.loading: loading base/data/res_company_data.xml 
+2026-12-20 18:42:21,954 102 INFO t_tests odoo.modules.loading: loading base/data/res_users_data.xml 
+2026-12-20 18:42:22,509 102 INFO t_tests odoo.modules.loading: loading base/data/report_paperformat_data.xml 
+2026-12-20 18:42:22,514 102 INFO t_tests odoo.modules.loading: loading base/data/res_country_data.xml 
+2026-12-20 18:42:22,785 102 INFO t_tests odoo.modules.loading: loading base/data/ir_demo_data.xml 
+2026-12-20 18:42:22,792 102 INFO t_tests odoo.modules.loading: loading base/security/base_groups.xml 
+2026-12-20 18:42:22,893 102 INFO t_tests odoo.modules.loading: loading base/security/base_security.xml 
+2026-12-20 18:42:22,981 102 INFO t_tests odoo.modules.loading: loading base/wizard/wizard_ir_model_menu_create_views.xml 
+2026-12-20 18:42:22,988 102 INFO t_tests odoo.modules.loading: loading base/views/base_menus.xml 
+2026-12-20 18:42:23,020 102 INFO t_tests odoo.modules.loading: loading base/views/decimal_precision_views.xml 
+2026-12-20 18:42:23,029 102 INFO t_tests odoo.modules.loading: loading base/views/res_config_views.xml 
+2026-12-20 18:42:23,032 102 INFO t_tests odoo.modules.loading: loading base/data/res.country.state.csv 
+2026-12-20 18:42:23,199 102 INFO t_tests odoo.modules.loading: loading base/views/ir_actions_views.xml 
+2026-12-20 18:42:23,275 102 INFO t_tests odoo.modules.loading: loading base/views/ir_asset_views.xml 
+2026-12-20 18:42:23,283 102 INFO t_tests odoo.modules.loading: loading base/views/ir_config_parameter_views.xml 
+2026-12-20 18:42:23,291 102 INFO t_tests odoo.modules.loading: loading base/views/ir_cron_views.xml 
+2026-12-20 18:42:23,305 102 INFO t_tests odoo.modules.loading: loading base/views/ir_cron_trigger_views.xml 
+2026-12-20 18:42:23,313 102 INFO t_tests odoo.modules.loading: loading base/views/ir_filters_views.xml 
+2026-12-20 18:42:23,325 102 INFO t_tests odoo.modules.loading: loading base/views/ir_mail_server_views.xml 
+2026-12-20 18:42:23,335 102 INFO t_tests odoo.modules.loading: loading base/views/ir_model_views.xml 
+2026-12-20 18:42:23,412 102 INFO t_tests odoo.modules.loading: loading base/views/ir_attachment_views.xml 
+2026-12-20 18:42:23,423 102 INFO t_tests odoo.modules.loading: loading base/views/ir_rule_views.xml 
+2026-12-20 18:42:23,433 102 INFO t_tests odoo.modules.loading: loading base/views/ir_sequence_views.xml 
+2026-12-20 18:42:23,443 102 INFO t_tests odoo.modules.loading: loading base/views/ir_ui_menu_views.xml 
+2026-12-20 18:42:23,453 102 INFO t_tests odoo.modules.loading: loading base/views/ir_ui_view_views.xml 
+2026-12-20 18:42:23,477 102 INFO t_tests odoo.modules.loading: loading base/views/ir_default_views.xml 
+2026-12-20 18:42:23,488 102 INFO t_tests odoo.modules.loading: loading base/data/ir_config_parameter_data.xml 
+2026-12-20 18:42:23,489 102 INFO t_tests odoo.modules.loading: loading base/data/ir_cron_data.xml 
+2026-12-20 18:42:23,495 102 INFO t_tests odoo.modules.loading: loading base/report/ir_model_report.xml 
+2026-12-20 18:42:23,497 102 INFO t_tests odoo.modules.loading: loading base/report/ir_model_templates.xml 
+2026-12-20 18:42:23,501 102 INFO t_tests odoo.modules.loading: loading base/views/ir_logging_views.xml 
+2026-12-20 18:42:23,511 102 INFO t_tests odoo.modules.loading: loading base/views/ir_qweb_widget_templates.xml 
+2026-12-20 18:42:23,518 102 INFO t_tests odoo.modules.loading: loading base/views/ir_module_views.xml 
+2026-12-20 18:42:23,544 102 INFO t_tests odoo.modules.loading: loading base/data/ir_module_category_data.xml 
+2026-12-20 18:42:23,561 102 INFO t_tests odoo.modules.loading: loading base/data/ir_module_module.xml 
+2026-12-20 18:42:23,594 102 INFO t_tests odoo.modules.loading: loading base/report/ir_module_reports.xml 
+2026-12-20 18:42:23,596 102 INFO t_tests odoo.modules.loading: loading base/report/ir_module_report_templates.xml 
+2026-12-20 18:42:23,599 102 INFO t_tests odoo.modules.loading: loading base/wizard/base_module_update_views.xml 
+2026-12-20 18:42:23,606 102 INFO t_tests odoo.modules.loading: loading base/wizard/base_language_install_views.xml 
+2026-12-20 18:42:23,614 102 INFO t_tests odoo.modules.loading: loading base/wizard/base_import_language_views.xml 
+2026-12-20 18:42:23,619 102 INFO t_tests odoo.modules.loading: loading base/wizard/base_module_upgrade_views.xml 
+2026-12-20 18:42:23,628 102 INFO t_tests odoo.modules.loading: loading base/wizard/base_module_uninstall_views.xml 
+2026-12-20 18:42:23,635 102 INFO t_tests odoo.modules.loading: loading base/wizard/base_export_language_views.xml 
+2026-12-20 18:42:23,641 102 INFO t_tests odoo.modules.loading: loading base/wizard/base_partner_merge_views.xml 
+2026-12-20 18:42:23,649 102 INFO t_tests odoo.modules.loading: loading base/data/ir_demo_failure_data.xml 
+2026-12-20 18:42:23,659 102 INFO t_tests odoo.modules.loading: loading base/views/ir_profile_views.xml 
+2026-12-20 18:42:23,671 102 INFO t_tests odoo.modules.loading: loading base/views/res_company_views.xml 
+2026-12-20 18:42:23,683 102 INFO t_tests odoo.modules.loading: loading base/views/res_lang_views.xml 
+2026-12-20 18:42:23,694 102 INFO t_tests odoo.modules.loading: loading base/views/res_partner_views.xml 
+2026-12-20 18:42:23,741 102 INFO t_tests odoo.modules.loading: loading base/views/res_bank_views.xml 
+2026-12-20 18:42:23,759 102 INFO t_tests odoo.modules.loading: loading base/views/res_country_views.xml 
+2026-12-20 18:42:23,782 102 INFO t_tests odoo.modules.loading: loading base/views/res_currency_views.xml 
+2026-12-20 18:42:23,803 102 INFO t_tests odoo.modules.loading: loading base/views/res_groups_views.xml 
+2026-12-20 18:42:23,827 102 INFO t_tests odoo.modules.loading: loading base/views/res_users_views.xml 
+2026-12-20 18:42:23,877 102 INFO t_tests odoo.modules.loading: loading base/views/res_users_apikeys_views.xml 
+2026-12-20 18:42:23,880 102 INFO t_tests odoo.modules.loading: loading base/views/res_device_views.xml 
+2026-12-20 18:42:23,893 102 INFO t_tests odoo.modules.loading: loading base/views/res_users_identitycheck_views.xml 
+2026-12-20 18:42:23,897 102 INFO t_tests odoo.modules.loading: loading base/views/res_config_settings_views.xml 
+2026-12-20 18:42:23,901 102 INFO t_tests odoo.modules.loading: loading base/views/report_paperformat_views.xml 
+2026-12-20 18:42:23,911 102 INFO t_tests odoo.modules.loading: loading base/security/ir.model.access.csv 
+2026-12-20 18:42:23,940 102 INFO t_tests odoo.modules.loading: Module base: loading demo 
+2026-12-20 18:42:23,940 102 INFO t_tests odoo.modules.loading: loading base/data/res_users_demo.xml 
+2026-12-20 18:42:24,797 102 INFO t_tests odoo.modules.loading: loading base/data/res_partner_bank_demo.xml 
+2026-12-20 18:42:24,800 102 INFO t_tests odoo.modules.loading: loading base/data/res_currency_demo.xml 
+2026-12-20 18:42:24,805 102 INFO t_tests odoo.modules.loading: loading base/data/res_currency_rate_demo.xml 
+2026-12-20 18:42:24,918 102 INFO t_tests odoo.modules.loading: loading base/data/res_bank_demo.xml 
+2026-12-20 18:42:24,921 102 INFO t_tests odoo.modules.loading: loading base/data/res_partner_demo.xml 
+2026-12-20 18:42:25,008 102 INFO t_tests odoo.modules.loading: loading base/data/res_partner_image_demo.xml 
+2026-12-20 18:42:25,341 102 INFO t_tests odoo.modules.loading: Module base loaded in 4.51s, 9538 queries (+9538 other) 
+2026-12-20 18:42:25,341 102 INFO t_tests odoo.modules.loading: 1 modules loaded in 4.51s, 9538 queries (+9538 extra) 
+2026-12-20 18:42:25,343 102 INFO t_tests odoo.modules.loading: updating modules list 
+2026-12-20 18:42:25,344 102 INFO t_tests odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-12-20 18:42:25,693 102 INFO t_tests odoo.addons.base.models.ir_module: ALLOW access to module.button_install on ['Stock Restrict Lot'] to user __system__ #1 via n/a 
+2026-12-20 18:42:25,745 102 INFO t_tests odoo.modules.loading: loading 41 modules... 
+2026-12-20 18:42:25,745 102 INFO t_tests odoo.modules.loading: Loading module rpc (2/41) 
+2026-12-20 18:42:25,756 102 INFO t_tests odoo.modules.loading: Module rpc loaded in 0.01s, 9 queries (+9 other) 
+2026-12-20 18:42:25,756 102 INFO t_tests odoo.modules.loading: Loading module uom (3/41) 
+2026-12-20 18:42:25,758 102 INFO t_tests odoo.registry: module uom: creating or updating database tables 
+2026-12-20 18:42:25,777 102 INFO t_tests odoo.modules.loading: loading uom/data/uom_data.xml 
+2026-12-20 18:42:25,805 102 INFO t_tests odoo.modules.loading: loading uom/security/uom_security.xml 
+2026-12-20 18:42:25,807 102 INFO t_tests odoo.modules.loading: loading uom/security/ir.model.access.csv 
+2026-12-20 18:42:25,811 102 INFO t_tests odoo.modules.loading: loading uom/views/uom_uom_views.xml 
+2026-12-20 18:42:25,825 102 INFO t_tests odoo.modules.loading: Module uom loaded in 0.07s, 230 queries (+230 other) 
+2026-12-20 18:42:25,825 102 INFO t_tests odoo.modules.loading: Loading module web (4/41) 
+2026-12-20 18:42:25,842 102 INFO t_tests odoo.registry: module web: creating or updating database tables 
+2026-12-20 18:42:26,008 102 INFO t_tests odoo.modules.loading: loading web/security/ir.model.access.csv 
+2026-12-20 18:42:26,012 102 INFO t_tests odoo.modules.loading: loading web/security/web_security.xml 
+2026-12-20 18:42:26,017 102 INFO t_tests odoo.modules.loading: loading web/views/webclient_templates.xml 
+2026-12-20 18:42:26,043 102 INFO t_tests odoo.modules.loading: loading web/views/report_templates.xml 
+2026-12-20 18:42:26,088 102 INFO t_tests odoo.modules.loading: loading web/views/base_document_layout_views.xml 
+2026-12-20 18:42:26,096 102 INFO t_tests odoo.modules.loading: loading web/views/partner_view.xml 
+2026-12-20 18:42:26,099 102 INFO t_tests odoo.modules.loading: loading web/views/speedscope_template.xml 
+2026-12-20 18:42:26,101 102 INFO t_tests odoo.modules.loading: loading web/views/memory_template.xml 
+2026-12-20 18:42:26,104 102 INFO t_tests odoo.modules.loading: loading web/views/speedscope_config_wizard.xml 
+2026-12-20 18:42:26,107 102 INFO t_tests odoo.modules.loading: loading web/views/neutralize_views.xml 
+2026-12-20 18:42:26,111 102 INFO t_tests odoo.modules.loading: loading web/views/ir_ui_view_views.xml 
+2026-12-20 18:42:26,116 102 INFO t_tests odoo.modules.loading: loading web/data/ir_attachment.xml 
+2026-12-20 18:42:26,119 102 INFO t_tests odoo.modules.loading: loading web/data/report_layout.xml 
+2026-12-20 18:42:26,148 102 INFO t_tests odoo.modules.loading: Module web loaded in 0.32s, 1242 queries (+1242 other) 
+2026-12-20 18:42:26,148 102 INFO t_tests odoo.modules.loading: Loading module api_doc (5/41) 
+2026-12-20 18:42:26,151 102 INFO t_tests odoo.registry: module api_doc: creating or updating database tables 
+2026-12-20 18:42:26,160 102 INFO t_tests odoo.modules.loading: loading api_doc/security/res_groups.xml 
+2026-12-20 18:42:26,171 102 INFO t_tests odoo.modules.loading: loading api_doc/views/docclient.xml 
+2026-12-20 18:42:26,181 102 INFO t_tests odoo.modules.loading: Module api_doc loaded in 0.03s, 63 queries (+63 other) 
+2026-12-20 18:42:26,181 102 INFO t_tests odoo.modules.loading: Loading module auth_totp (6/41) 
+2026-12-20 18:42:26,189 102 INFO t_tests odoo.registry: module auth_totp: creating or updating database tables 
+2026-12-20 18:42:26,223 102 INFO t_tests odoo.modules.loading: loading auth_totp/security/security.xml 
+2026-12-20 18:42:26,235 102 INFO t_tests odoo.modules.loading: loading auth_totp/security/ir.model.access.csv 
+2026-12-20 18:42:26,238 102 INFO t_tests odoo.modules.loading: loading auth_totp/data/ir_action_data.xml 
+2026-12-20 18:42:26,241 102 INFO t_tests odoo.modules.loading: loading auth_totp/views/res_users_views.xml 
+2026-12-20 18:42:26,256 102 INFO t_tests odoo.modules.loading: loading auth_totp/views/templates.xml 
+2026-12-20 18:42:26,259 102 INFO t_tests odoo.modules.loading: loading auth_totp/wizard/auth_totp_wizard_views.xml 
+2026-12-20 18:42:26,271 102 INFO t_tests odoo.modules.loading: Module auth_totp loaded in 0.09s, 218 queries (+218 other) 
+2026-12-20 18:42:26,271 102 INFO t_tests odoo.modules.loading: Loading module barcodes (7/41) 
+2026-12-20 18:42:26,275 102 INFO t_tests odoo.registry: module barcodes: creating or updating database tables 
+2026-12-20 18:42:26,302 102 INFO t_tests odoo.modules.loading: loading barcodes/data/barcodes_data.xml 
+2026-12-20 18:42:26,306 102 INFO t_tests odoo.modules.loading: loading barcodes/views/barcodes_view.xml 
+2026-12-20 18:42:26,318 102 INFO t_tests odoo.modules.loading: loading barcodes/security/ir.model.access.csv 
+2026-12-20 18:42:26,327 102 INFO t_tests odoo.modules.loading: Module barcodes loaded in 0.06s, 150 queries (+150 other) 
+2026-12-20 18:42:26,327 102 INFO t_tests odoo.modules.loading: Loading module base_import (8/41) 
+2026-12-20 18:42:26,345 102 INFO t_tests odoo.registry: module base_import: creating or updating database tables 
+2026-12-20 18:42:26,513 102 INFO t_tests odoo.modules.loading: loading base_import/security/ir.model.access.csv 
+2026-12-20 18:42:26,519 102 INFO t_tests odoo.modules.loading: Module base_import loaded in 0.19s, 979 queries (+979 other) 
+2026-12-20 18:42:26,519 102 INFO t_tests odoo.modules.loading: Loading module base_import_module (9/41) 
+2026-12-20 18:42:26,523 102 INFO t_tests odoo.registry: module base_import_module: creating or updating database tables 
+2026-12-20 18:42:26,552 102 INFO t_tests odoo.modules.loading: loading base_import_module/security/ir.model.access.csv 
+2026-12-20 18:42:26,555 102 INFO t_tests odoo.modules.loading: loading base_import_module/views/base_import_module_view.xml 
+2026-12-20 18:42:26,565 102 INFO t_tests odoo.modules.loading: loading base_import_module/views/ir_module_views.xml 
+2026-12-20 18:42:26,588 102 INFO t_tests odoo.modules.loading: Module base_import_module loaded in 0.07s, 172 queries (+172 other) 
+2026-12-20 18:42:26,589 102 INFO t_tests odoo.modules.loading: Loading module base_setup (10/41) 
+2026-12-20 18:42:26,593 102 INFO t_tests odoo.registry: module base_setup: creating or updating database tables 
+2026-12-20 18:42:26,612 102 INFO t_tests odoo.modules.loading: loading base_setup/data/base_setup_data.xml 
+2026-12-20 18:42:26,614 102 INFO t_tests odoo.modules.loading: loading base_setup/views/res_config_settings_views.xml 
+2026-12-20 18:42:26,628 102 INFO t_tests odoo.modules.loading: loading base_setup/views/res_partner_views.xml 
+2026-12-20 18:42:26,637 102 INFO t_tests odoo.modules.loading: Module base_setup loaded in 0.05s, 152 queries (+152 other) 
+2026-12-20 18:42:26,637 102 INFO t_tests odoo.modules.loading: Loading module bus (11/41) 
+2026-12-20 18:42:26,646 102 INFO t_tests odoo.registry: module bus: creating or updating database tables 
+2026-12-20 18:42:26,683 102 INFO t_tests odoo.modules.loading: loading bus/security/ir.model.access.csv 
+2026-12-20 18:42:26,690 102 INFO t_tests odoo.modules.loading: Module bus loaded in 0.05s, 159 queries (+159 other) 
+2026-12-20 18:42:26,690 102 INFO t_tests odoo.modules.loading: Loading module http_routing (12/41) 
+2026-12-20 18:42:26,692 102 INFO t_tests odoo.registry: module http_routing: creating or updating database tables 
+2026-12-20 18:42:26,701 102 INFO t_tests odoo.modules.loading: loading http_routing/views/http_routing_template.xml 
+2026-12-20 18:42:26,729 102 INFO t_tests odoo.modules.loading: loading http_routing/views/res_lang_views.xml 
+2026-12-20 18:42:26,742 102 INFO t_tests odoo.modules.loading: Module http_routing loaded in 0.05s, 114 queries (+114 other) 
+2026-12-20 18:42:26,742 102 INFO t_tests odoo.modules.loading: Loading module resource (13/41) 
+2026-12-20 18:42:26,749 102 INFO t_tests odoo.registry: module resource: creating or updating database tables 
+2026-12-20 18:42:26,804 102 INFO t_tests odoo.modules.loading: loading resource/data/resource_data.xml 
+2026-12-20 18:42:26,812 102 INFO t_tests odoo.modules.loading: loading resource/security/ir.model.access.csv 
+2026-12-20 18:42:26,817 102 INFO t_tests odoo.modules.loading: loading resource/security/resource_security.xml 
+2026-12-20 18:42:26,829 102 INFO t_tests odoo.modules.loading: loading resource/views/resource_resource_views.xml 
+2026-12-20 18:42:26,842 102 INFO t_tests odoo.modules.loading: loading resource/views/resource_calendar_leaves_views.xml 
+2026-12-20 18:42:26,856 102 INFO t_tests odoo.modules.loading: loading resource/views/resource_calendar_attendance_views.xml 
+2026-12-20 18:42:26,862 102 INFO t_tests odoo.modules.loading: loading resource/views/resource_calendar_views.xml 
+2026-12-20 18:42:26,874 102 INFO t_tests odoo.modules.loading: loading resource/views/menuitems.xml 
+2026-12-20 18:42:26,880 102 INFO t_tests odoo.modules.loading: Module resource: loading demo 
+2026-12-20 18:42:26,880 102 INFO t_tests odoo.modules.loading: loading resource/data/resource_demo.xml 
+2026-12-20 18:42:26,900 102 INFO t_tests odoo.modules.loading: Module resource loaded in 0.16s, 439 queries (+439 other) 
+2026-12-20 18:42:26,900 102 INFO t_tests odoo.modules.loading: Loading module web_tour (14/41) 
+2026-12-20 18:42:26,904 102 INFO t_tests odoo.registry: module web_tour: creating or updating database tables 
+2026-12-20 18:42:26,906 102 INFO t_tests odoo.models: Prepare computation of res.users.tour_enabled 
+2026-12-20 18:42:26,943 102 INFO t_tests odoo.modules.loading: loading web_tour/security/ir.model.access.csv 
+2026-12-20 18:42:26,946 102 INFO t_tests odoo.modules.loading: loading web_tour/views/tour_views.xml 
+2026-12-20 18:42:26,967 102 INFO t_tests odoo.modules.loading: Module web_tour loaded in 0.07s, 180 queries (+180 other) 
+2026-12-20 18:42:26,967 102 INFO t_tests odoo.modules.loading: Loading module auth_passkey (15/41) 
+2026-12-20 18:42:26,986 102 INFO t_tests odoo.registry: module auth_passkey: creating or updating database tables 
+2026-12-20 18:42:27,012 102 INFO t_tests odoo.modules.loading: loading auth_passkey/views/auth_passkey_key_views.xml 
+2026-12-20 18:42:27,026 102 INFO t_tests odoo.modules.loading: loading auth_passkey/views/auth_passkey_login_templates.xml 
+2026-12-20 18:42:27,033 102 INFO t_tests odoo.modules.loading: loading auth_passkey/views/res_users_identitycheck_views.xml 
+2026-12-20 18:42:27,038 102 INFO t_tests odoo.modules.loading: loading auth_passkey/views/res_users_views.xml 
+2026-12-20 18:42:27,047 102 INFO t_tests odoo.modules.loading: loading auth_passkey/security/ir.model.access.csv 
+2026-12-20 18:42:27,051 102 INFO t_tests odoo.modules.loading: loading auth_passkey/security/security.xml 
+2026-12-20 18:42:27,064 102 INFO t_tests odoo.modules.loading: Module auth_passkey loaded in 0.10s, 218 queries (+218 other) 
+2026-12-20 18:42:27,064 102 INFO t_tests odoo.modules.loading: Loading module barcodes_gs1_nomenclature (16/41) 
+2026-12-20 18:42:27,067 102 INFO t_tests odoo.registry: module barcodes_gs1_nomenclature: creating or updating database tables 
+2026-12-20 18:42:27,082 102 INFO t_tests odoo.modules.loading: loading barcodes_gs1_nomenclature/data/barcodes_gs1_rules.xml 
+2026-12-20 18:42:27,110 102 INFO t_tests odoo.modules.loading: loading barcodes_gs1_nomenclature/views/barcodes_view.xml 
+2026-12-20 18:42:27,132 102 INFO t_tests odoo.modules.loading: Module barcodes_gs1_nomenclature loaded in 0.07s, 197 queries (+197 other) 
+2026-12-20 18:42:27,132 102 INFO t_tests odoo.modules.loading: Loading module html_editor (17/41) 
+2026-12-20 18:42:27,211 102 INFO t_tests odoo.registry: module html_editor: creating or updating database tables 
+2026-12-20 18:42:27,422 102 INFO t_tests odoo.modules.loading: loading html_editor/security/ir.model.access.csv 
+2026-12-20 18:42:27,431 102 INFO t_tests odoo.modules.loading: Module html_editor loaded in 0.30s, 1084 queries (+1084 other) 
+2026-12-20 18:42:27,431 102 INFO t_tests odoo.modules.loading: Loading module iap (18/41) 
+2026-12-20 18:42:27,433 102 INFO t_tests odoo.registry: module iap: creating or updating database tables 
+2026-12-20 18:42:27,462 102 INFO t_tests odoo.modules.loading: loading iap/data/services.xml 
+2026-12-20 18:42:27,464 102 INFO t_tests odoo.modules.loading: loading iap/security/ir.model.access.csv 
+2026-12-20 18:42:27,468 102 INFO t_tests odoo.modules.loading: loading iap/security/ir_rule.xml 
+2026-12-20 18:42:27,471 102 INFO t_tests odoo.modules.loading: loading iap/views/iap_views.xml 
+2026-12-20 18:42:27,484 102 INFO t_tests odoo.modules.loading: loading iap/views/res_config_settings.xml 
+2026-12-20 18:42:27,495 102 INFO t_tests odoo.modules.loading: Module iap loaded in 0.06s, 182 queries (+182 other) 
+2026-12-20 18:42:27,495 102 INFO t_tests odoo.modules.loading: Loading module mail (19/41) 
+2026-12-20 18:42:27,529 102 INFO t_tests odoo.registry: module mail: creating or updating database tables 
+2026-12-20 18:42:27,600 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.partner_ids 
+2026-12-20 18:42:27,600 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.activity_user_id 
+2026-12-20 18:42:27,600 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.activity_type_id 
+2026-12-20 18:42:27,600 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.template_id 
+2026-12-20 18:42:27,600 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range 
+2026-12-20 18:42:27,600 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.activity_summary 
+2026-12-20 18:42:27,600 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.followers_type 
+2026-12-20 18:42:27,601 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.followers_partner_field_name 
+2026-12-20 18:42:27,601 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.mail_post_method 
+2026-12-20 18:42:27,601 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range_type 
+2026-12-20 18:42:27,601 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.activity_user_type 
+2026-12-20 18:42:27,601 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.activity_user_field_name 
+2026-12-20 18:42:27,601 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.activity_note 
+2026-12-20 18:42:27,601 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.mail_post_autofollow 
+2026-12-20 18:42:27,623 102 INFO t_tests odoo.models: Prepare computation of res.users.notification_type 
+2026-12-20 18:42:27,645 102 INFO t_tests odoo.models: Prepare computation of res.partner.email_normalized 
+2026-12-20 18:42:28,231 102 INFO t_tests odoo.modules.loading: loading mail/data/mail_groups.xml 
+2026-12-20 18:42:28,244 102 INFO t_tests odoo.modules.loading: loading mail/wizard/mail_activity_schedule_views.xml 
+2026-12-20 18:42:28,251 102 INFO t_tests odoo.modules.loading: loading mail/wizard/mail_blacklist_remove_views.xml 
+2026-12-20 18:42:28,254 102 INFO t_tests odoo.modules.loading: loading mail/wizard/mail_compose_message_views.xml 
+2026-12-20 18:42:28,263 102 INFO t_tests odoo.modules.loading: loading mail/wizard/mail_template_preview_views.xml 
+2026-12-20 18:42:28,268 102 INFO t_tests odoo.modules.loading: loading mail/wizard/mail_followers_edit_views.xml 
+2026-12-20 18:42:28,273 102 INFO t_tests odoo.modules.loading: loading mail/wizard/mail_template_reset_views.xml 
+2026-12-20 18:42:28,277 102 INFO t_tests odoo.modules.loading: loading mail/views/fetchmail_views.xml 
+2026-12-20 18:42:28,286 102 INFO t_tests odoo.modules.loading: loading mail/views/ir_cron_views.xml 
+2026-12-20 18:42:28,291 102 INFO t_tests odoo.modules.loading: loading mail/views/ir_filters_views.xml 
+2026-12-20 18:42:28,299 102 INFO t_tests odoo.modules.loading: loading mail/views/ir_mail_server_views.xml 
+2026-12-20 18:42:28,304 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_message_subtype_views.xml 
+2026-12-20 18:42:28,311 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_tracking_value_views.xml 
+2026-12-20 18:42:28,316 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_notification_views.xml 
+2026-12-20 18:42:28,322 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_message_views.xml 
+2026-12-20 18:42:28,343 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_message_schedule_views.xml 
+2026-12-20 18:42:28,355 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_mail_views.xml 
+2026-12-20 18:42:28,380 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_followers_views.xml 
+2026-12-20 18:42:28,394 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_ice_server_views.xml 
+2026-12-20 18:42:28,419 102 INFO t_tests odoo.modules.loading: loading mail/views/discuss_channel_member_views.xml 
+2026-12-20 18:42:28,431 102 INFO t_tests odoo.modules.loading: loading mail/views/discuss_channel_rtc_session_views.xml 
+2026-12-20 18:42:28,450 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_link_preview_views.xml 
+2026-12-20 18:42:28,476 102 INFO t_tests odoo.modules.loading: loading mail/views/discuss/discuss_gif_favorite_views.xml 
+2026-12-20 18:42:28,495 102 INFO t_tests odoo.modules.loading: loading mail/views/discuss_channel_views.xml 
+2026-12-20 18:42:28,538 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_canned_response_views.xml 
+2026-12-20 18:42:28,565 102 INFO t_tests odoo.modules.loading: loading mail/views/res_role_views.xml 
+2026-12-20 18:42:28,586 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_activity_views.xml 
+2026-12-20 18:42:28,674 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_activity_plan_views.xml 
+2026-12-20 18:42:28,719 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_activity_plan_template_views.xml 
+2026-12-20 18:42:28,728 102 INFO t_tests odoo.modules.loading: loading mail/views/res_config_settings_views.xml 
+2026-12-20 18:42:28,752 102 INFO t_tests odoo.modules.loading: loading mail/data/ir_config_parameter_data.xml 
+2026-12-20 18:42:28,756 102 INFO t_tests odoo.modules.loading: loading mail/data/res_partner_data.xml 
+2026-12-20 18:42:28,804 102 INFO t_tests odoo.modules.loading: loading mail/data/mail_message_subtype_data.xml 
+2026-12-20 18:42:28,810 102 INFO t_tests odoo.modules.loading: loading mail/data/mail_templates_chatter.xml 
+2026-12-20 18:42:28,821 102 INFO t_tests odoo.modules.loading: loading mail/data/mail_templates_email_layouts.xml 
+2026-12-20 18:42:28,834 102 INFO t_tests odoo.modules.loading: loading mail/data/mail_templates_mailgateway.xml 
+2026-12-20 18:42:28,844 102 INFO t_tests odoo.modules.loading: loading mail/data/discuss_channel_data.xml 
+2026-12-20 18:42:28,873 102 INFO t_tests odoo.modules.loading: loading mail/data/mail_activity_type_data.xml 
+2026-12-20 18:42:28,879 102 INFO t_tests odoo.modules.loading: loading mail/data/security_notifications_templates.xml 
+2026-12-20 18:42:28,882 102 INFO t_tests odoo.modules.loading: loading mail/data/ir_cron_data.xml 
+2026-12-20 18:42:28,932 102 INFO t_tests odoo.modules.loading: loading mail/data/ir_actions_client.xml 
+2026-12-20 18:42:28,935 102 INFO t_tests odoo.modules.loading: loading mail/security/mail_security.xml 
+2026-12-20 18:42:29,009 102 INFO t_tests odoo.modules.loading: loading mail/security/ir.model.access.csv 
+2026-12-20 18:42:29,028 102 INFO t_tests odoo.modules.loading: loading mail/views/discuss_public_templates.xml 
+2026-12-20 18:42:29,031 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_alias_domain_views.xml 
+2026-12-20 18:42:29,040 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_alias_views.xml 
+2026-12-20 18:42:29,050 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_gateway_allowed_views.xml 
+2026-12-20 18:42:29,056 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_guest_views.xml 
+2026-12-20 18:42:29,062 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_message_reaction_views.xml 
+2026-12-20 18:42:29,067 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_templates_public.xml 
+2026-12-20 18:42:29,072 102 INFO t_tests odoo.modules.loading: loading mail/views/res_users_views.xml 
+2026-12-20 18:42:29,088 102 INFO t_tests odoo.modules.loading: loading mail/views/res_users_settings_views.xml 
+2026-12-20 18:42:29,098 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_template_views.xml 
+2026-12-20 18:42:29,112 102 INFO t_tests odoo.modules.loading: loading mail/views/ir_actions_server_views.xml 
+2026-12-20 18:42:29,121 102 INFO t_tests odoo.modules.loading: loading mail/views/ir_model_views.xml 
+2026-12-20 18:42:29,141 102 INFO t_tests odoo.modules.loading: loading mail/views/res_partner_views.xml 
+2026-12-20 18:42:29,166 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_blacklist_views.xml 
+2026-12-20 18:42:29,175 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_menus.xml 
+2026-12-20 18:42:29,228 102 INFO t_tests odoo.modules.loading: loading mail/views/discuss/discuss_menus.xml 
+2026-12-20 18:42:29,230 102 INFO t_tests odoo.modules.loading: loading mail/views/discuss/discuss_call_history_views.xml 
+2026-12-20 18:42:29,239 102 INFO t_tests odoo.modules.loading: loading mail/views/res_company_views.xml 
+2026-12-20 18:42:29,245 102 INFO t_tests odoo.modules.loading: loading mail/views/mail_scheduled_message_views.xml 
+2026-12-20 18:42:29,249 102 INFO t_tests odoo.modules.loading: loading mail/data/mail_canned_response_data.xml 
+2026-12-20 18:42:29,253 102 INFO t_tests odoo.modules.loading: loading mail/data/mail_templates_invite.xml 
+2026-12-20 18:42:29,261 102 INFO t_tests odoo.modules.loading: loading mail/data/web_tour_tour.xml 
+2026-12-20 18:42:29,264 102 INFO t_tests odoo.modules.loading: Module mail: loading demo 
+2026-12-20 18:42:29,264 102 INFO t_tests odoo.modules.loading: loading mail/demo/mail_activity_demo.xml 
+2026-12-20 18:42:29,270 102 INFO t_tests odoo.modules.loading: loading mail/demo/discuss_channel_demo.xml 
+2026-12-20 18:42:29,345 102 INFO t_tests odoo.modules.loading: loading mail/demo/discuss/public_channel_demo.xml 
+2026-12-20 18:42:29,370 102 INFO t_tests odoo.modules.loading: loading mail/demo/mail_canned_response_demo.xml 
+2026-12-20 18:42:29,427 102 INFO t_tests odoo.modules.loading: Module mail loaded in 1.93s, 5212 queries (+5213 other) 
+2026-12-20 18:42:29,427 102 INFO t_tests odoo.modules.loading: Loading module web_unsplash (20/41) 
+2026-12-20 18:42:29,438 102 INFO t_tests odoo.registry: module web_unsplash: creating or updating database tables 
+2026-12-20 18:42:29,475 102 INFO t_tests odoo.modules.loading: loading web_unsplash/views/res_config_settings_view.xml 
+2026-12-20 18:42:29,507 102 INFO t_tests odoo.modules.loading: Module web_unsplash loaded in 0.08s, 103 queries (+103 other) 
+2026-12-20 18:42:29,507 102 INFO t_tests odoo.modules.loading: Loading module auth_signup (21/41) 
+2026-12-20 18:42:29,516 102 INFO t_tests odoo.registry: module auth_signup: creating or updating database tables 
+2026-12-20 18:42:29,549 102 INFO t_tests odoo.modules.loading: loading auth_signup/data/ir_config_parameter_data.xml 
+2026-12-20 18:42:29,551 102 INFO t_tests odoo.modules.loading: loading auth_signup/data/ir_cron_data.xml 
+2026-12-20 18:42:29,567 102 INFO t_tests odoo.modules.loading: loading auth_signup/data/mail_template_data.xml 
+2026-12-20 18:42:29,613 102 INFO t_tests odoo.modules.loading: loading auth_signup/views/res_config_settings_views.xml 
+2026-12-20 18:42:29,623 102 INFO t_tests odoo.modules.loading: loading auth_signup/views/res_users_views.xml 
+2026-12-20 18:42:29,637 102 INFO t_tests odoo.modules.loading: loading auth_signup/views/auth_signup_login_templates.xml 
+2026-12-20 18:42:29,648 102 INFO t_tests odoo.modules.loading: loading auth_signup/views/auth_signup_templates_email.xml 
+2026-12-20 18:42:29,652 102 INFO t_tests odoo.modules.loading: loading auth_signup/views/webclient_templates.xml 
+2026-12-20 18:42:29,666 102 INFO t_tests odoo.modules.loading: Module auth_signup loaded in 0.16s, 253 queries (+253 other) 
+2026-12-20 18:42:29,666 102 INFO t_tests odoo.modules.loading: Loading module auth_totp_mail (22/41) 
+2026-12-20 18:42:29,672 102 INFO t_tests odoo.registry: module auth_totp_mail: creating or updating database tables 
+2026-12-20 18:42:29,695 102 INFO t_tests odoo.modules.loading: loading auth_totp_mail/data/ir_action_data.xml 
+2026-12-20 18:42:29,710 102 INFO t_tests odoo.modules.loading: loading auth_totp_mail/data/mail_template_data.xml 
+2026-12-20 18:42:29,754 102 INFO t_tests odoo.modules.loading: loading auth_totp_mail/data/security_notifications_template.xml 
+2026-12-20 18:42:29,761 102 INFO t_tests odoo.modules.loading: loading auth_totp_mail/views/res_config_settings_views.xml 
+2026-12-20 18:42:29,777 102 INFO t_tests odoo.modules.loading: loading auth_totp_mail/views/res_users_views.xml 
+2026-12-20 18:42:29,794 102 INFO t_tests odoo.modules.loading: loading auth_totp_mail/views/templates.xml 
+2026-12-20 18:42:29,810 102 INFO t_tests odoo.modules.loading: Module auth_totp_mail loaded in 0.14s, 189 queries (+189 other) 
+2026-12-20 18:42:29,811 102 INFO t_tests odoo.modules.loading: Loading module base_install_request (23/41) 
+2026-12-20 18:42:29,814 102 INFO t_tests odoo.registry: module base_install_request: creating or updating database tables 
+2026-12-20 18:42:29,858 102 INFO t_tests odoo.modules.loading: loading base_install_request/security/ir.model.access.csv 
+2026-12-20 18:42:29,865 102 INFO t_tests odoo.modules.loading: loading base_install_request/wizard/base_module_install_request_views.xml 
+2026-12-20 18:42:29,876 102 INFO t_tests odoo.modules.loading: loading base_install_request/data/mail_template_data.xml 
+2026-12-20 18:42:29,881 102 INFO t_tests odoo.modules.loading: loading base_install_request/data/mail_templates_module_install.xml 
+2026-12-20 18:42:29,885 102 INFO t_tests odoo.modules.loading: loading base_install_request/views/ir_module_module_views.xml 
+2026-12-20 18:42:29,905 102 INFO t_tests odoo.modules.loading: Module base_install_request loaded in 0.09s, 154 queries (+154 other) 
+2026-12-20 18:42:29,905 102 INFO t_tests odoo.modules.loading: Loading module google_gmail (24/41) 
+2026-12-20 18:42:29,916 102 INFO t_tests odoo.registry: module google_gmail: creating or updating database tables 
+2026-12-20 18:42:29,950 102 INFO t_tests odoo.modules.loading: loading google_gmail/views/fetchmail_server_views.xml 
+2026-12-20 18:42:29,960 102 INFO t_tests odoo.modules.loading: loading google_gmail/views/ir_mail_server_views.xml 
+2026-12-20 18:42:29,966 102 INFO t_tests odoo.modules.loading: loading google_gmail/views/res_config_settings_views.xml 
+2026-12-20 18:42:29,980 102 INFO t_tests odoo.modules.loading: loading google_gmail/views/templates.xml 
+2026-12-20 18:42:29,986 102 INFO t_tests odoo.modules.loading: Module google_gmail loaded in 0.08s, 155 queries (+155 other) 
+2026-12-20 18:42:29,987 102 INFO t_tests odoo.modules.loading: Loading module iap_mail (25/41) 
+2026-12-20 18:42:29,990 102 INFO t_tests odoo.registry: module iap_mail: creating or updating database tables 
+2026-12-20 18:42:30,008 102 INFO t_tests odoo.modules.loading: loading iap_mail/data/mail_templates.xml 
+2026-12-20 18:42:30,016 102 INFO t_tests odoo.modules.loading: loading iap_mail/views/iap_views.xml 
+2026-12-20 18:42:30,027 102 INFO t_tests odoo.modules.loading: Module iap_mail loaded in 0.04s, 70 queries (+70 other) 
+2026-12-20 18:42:30,027 102 INFO t_tests odoo.modules.loading: Loading module mail_bot (26/41) 
+2026-12-20 18:42:30,033 102 INFO t_tests odoo.registry: module mail_bot: creating or updating database tables 
+2026-12-20 18:42:30,058 102 INFO t_tests odoo.modules.loading: loading mail_bot/views/res_users_views.xml 
+2026-12-20 18:42:30,070 102 INFO t_tests odoo.modules.loading: loading mail_bot/data/mailbot_data.xml 
+2026-12-20 18:42:30,079 102 INFO t_tests odoo.modules.loading: Module mail_bot loaded in 0.05s, 109 queries (+109 other) 
+2026-12-20 18:42:30,079 102 INFO t_tests odoo.modules.loading: Loading module microsoft_outlook (27/41) 
+2026-12-20 18:42:30,088 102 INFO t_tests odoo.registry: module microsoft_outlook: creating or updating database tables 
+2026-12-20 18:42:30,127 102 INFO t_tests odoo.modules.loading: loading microsoft_outlook/views/fetchmail_server_views.xml 
+2026-12-20 18:42:30,137 102 INFO t_tests odoo.modules.loading: loading microsoft_outlook/views/ir_mail_server_views.xml 
+2026-12-20 18:42:30,144 102 INFO t_tests odoo.modules.loading: loading microsoft_outlook/views/res_config_settings_views.xml 
+2026-12-20 18:42:30,166 102 INFO t_tests odoo.modules.loading: loading microsoft_outlook/views/templates.xml 
+2026-12-20 18:42:30,176 102 INFO t_tests odoo.modules.loading: Module microsoft_outlook loaded in 0.10s, 158 queries (+158 other) 
+2026-12-20 18:42:30,176 102 INFO t_tests odoo.modules.loading: Loading module phone_validation (28/41) 
+2026-12-20 18:42:30,233 102 INFO t_tests odoo.registry: module phone_validation: creating or updating database tables 
+2026-12-20 18:42:30,240 102 INFO t_tests odoo.models: Prepare computation of res.partner.phone_sanitized 
+2026-12-20 18:42:30,611 102 INFO t_tests odoo.modules.loading: loading phone_validation/security/ir.model.access.csv 
+2026-12-20 18:42:30,616 102 INFO t_tests odoo.modules.loading: loading phone_validation/views/phone_blacklist_views.xml 
+2026-12-20 18:42:30,634 102 INFO t_tests odoo.modules.loading: loading phone_validation/views/res_partner_views.xml 
+2026-12-20 18:42:30,642 102 INFO t_tests odoo.modules.loading: loading phone_validation/wizard/phone_blacklist_remove_view.xml 
+2026-12-20 18:42:30,653 102 INFO t_tests odoo.modules.loading: Module phone_validation loaded in 0.48s, 1686 queries (+1686 other) 
+2026-12-20 18:42:30,653 102 INFO t_tests odoo.modules.loading: Loading module privacy_lookup (29/41) 
+2026-12-20 18:42:30,662 102 INFO t_tests odoo.registry: module privacy_lookup: creating or updating database tables 
+2026-12-20 18:42:30,727 102 INFO t_tests odoo.modules.loading: loading privacy_lookup/wizard/privacy_lookup_wizard_views.xml 
+2026-12-20 18:42:30,763 102 INFO t_tests odoo.modules.loading: loading privacy_lookup/views/privacy_log_views.xml 
+2026-12-20 18:42:30,779 102 INFO t_tests odoo.modules.loading: loading privacy_lookup/security/ir.model.access.csv 
+2026-12-20 18:42:30,790 102 INFO t_tests odoo.modules.loading: loading privacy_lookup/data/ir_actions_server_data.xml 
+2026-12-20 18:42:30,817 102 INFO t_tests odoo.modules.loading: Module privacy_lookup loaded in 0.16s, 296 queries (+296 other) 
+2026-12-20 18:42:30,817 102 INFO t_tests odoo.modules.loading: Loading module product (30/41) 
+2026-12-20 18:42:30,845 102 INFO t_tests odoo.registry: module product: creating or updating database tables 
+2026-12-20 18:42:31,184 102 INFO t_tests odoo.modules.loading: loading product/data/product_data.xml 
+2026-12-20 18:42:31,207 102 INFO t_tests odoo.modules.loading: loading product/security/product_security.xml 
+2026-12-20 18:42:31,244 102 INFO t_tests odoo.modules.loading: loading product/security/ir.model.access.csv 
+2026-12-20 18:42:31,253 102 INFO t_tests odoo.modules.loading: loading product/wizard/product_label_layout_views.xml 
+2026-12-20 18:42:31,261 102 INFO t_tests odoo.modules.loading: loading product/wizard/update_product_attribute_value_views.xml 
+2026-12-20 18:42:31,265 102 INFO t_tests odoo.modules.loading: loading product/views/product_tag_views.xml 
+2026-12-20 18:42:31,274 102 INFO t_tests odoo.modules.loading: loading product/views/product_views.xml 
+2026-12-20 18:42:31,356 102 INFO t_tests odoo.modules.loading: loading product/views/res_config_settings_views.xml 
+2026-12-20 18:42:31,365 102 INFO t_tests odoo.modules.loading: loading product/views/product_attribute_views.xml 
+2026-12-20 18:42:31,394 102 INFO t_tests odoo.modules.loading: loading product/views/product_attribute_value_views.xml 
+2026-12-20 18:42:31,397 102 INFO t_tests odoo.modules.loading: loading product/views/product_category_views.xml 
+2026-12-20 18:42:31,406 102 INFO t_tests odoo.modules.loading: loading product/views/product_combo_views.xml 
+2026-12-20 18:42:31,415 102 INFO t_tests odoo.modules.loading: loading product/views/product_document_views.xml 
+2026-12-20 18:42:31,428 102 INFO t_tests odoo.modules.loading: loading product/views/product_pricelist_item_views.xml 
+2026-12-20 18:42:31,448 102 INFO t_tests odoo.modules.loading: loading product/views/product_pricelist_views.xml 
+2026-12-20 18:42:31,463 102 INFO t_tests odoo.modules.loading: loading product/views/product_supplierinfo_views.xml 
+2026-12-20 18:42:31,477 102 INFO t_tests odoo.modules.loading: loading product/views/product_template_attribute_line_views.xml 
+2026-12-20 18:42:31,480 102 INFO t_tests odoo.modules.loading: loading product/views/product_template_views.xml 
+2026-12-20 18:42:31,512 102 INFO t_tests odoo.modules.loading: loading product/views/res_country_group_views.xml 
+2026-12-20 18:42:31,518 102 INFO t_tests odoo.modules.loading: loading product/views/res_partner_views.xml 
+2026-12-20 18:42:31,524 102 INFO t_tests odoo.modules.loading: loading product/views/uom_views.xml 
+2026-12-20 18:42:31,533 102 INFO t_tests odoo.modules.loading: loading product/report/product_reports.xml 
+2026-12-20 18:42:31,546 102 INFO t_tests odoo.modules.loading: loading product/report/product_product_templates.xml 
+2026-12-20 18:42:31,575 102 INFO t_tests odoo.modules.loading: loading product/report/product_template_templates.xml 
+2026-12-20 18:42:31,594 102 INFO t_tests odoo.modules.loading: loading product/report/product_packaging.xml 
+2026-12-20 18:42:31,598 102 INFO t_tests odoo.modules.loading: loading product/report/product_pricelist_report_templates.xml 
+2026-12-20 18:42:31,607 102 INFO t_tests odoo.modules.loading: Module product: loading demo 
+2026-12-20 18:42:31,607 102 INFO t_tests odoo.modules.loading: loading product/data/product_attribute_demo.xml 
+2026-12-20 18:42:31,749 102 INFO t_tests odoo.modules.loading: loading product/data/product_category_demo.xml 
+2026-12-20 18:42:31,765 102 INFO t_tests odoo.modules.loading: loading product/data/product_demo.xml 
+2026-12-20 18:42:31,999 102 INFO t_tests odoo.models.unlink: User #1 deleted mail.message records with IDs: [71] 
+2026-12-20 18:42:32,003 102 INFO t_tests odoo.models.unlink: User #1 deleted product.product records with IDs: [9] 
+2026-12-20 18:42:32,035 102 INFO t_tests odoo.models.unlink: User #1 deleted mail.message records with IDs: [74, 73, 72] 
+2026-12-20 18:42:32,042 102 INFO t_tests odoo.models.unlink: User #1 deleted product.product records with IDs: [10, 11, 12] 
+2026-12-20 18:42:33,345 102 INFO t_tests odoo.models.unlink: User #1 deleted mail.message records with IDs: [88] 
+2026-12-20 18:42:33,352 102 INFO t_tests odoo.models.unlink: User #1 deleted ir.model.data records with IDs: [17941] 
+2026-12-20 18:42:33,352 102 INFO t_tests odoo.models.unlink: User #1 deleted product.product records with IDs: [22] 
+2026-12-20 18:42:33,729 102 INFO t_tests odoo.models.unlink: User #1 deleted mail.message records with IDs: [97] 
+2026-12-20 18:42:33,732 102 INFO t_tests odoo.models.unlink: User #1 deleted product.product records with IDs: [28] 
+2026-12-20 18:42:34,018 102 INFO t_tests odoo.models.unlink: User #1 deleted mail.message records with IDs: [79] 
+2026-12-20 18:42:34,021 102 INFO t_tests odoo.models.unlink: User #1 deleted product.product records with IDs: [17] 
+2026-12-20 18:42:35,104 102 INFO t_tests odoo.models.unlink: User #1 deleted mail.message records with IDs: [122] 
+2026-12-20 18:42:35,110 102 INFO t_tests odoo.models.unlink: User #1 deleted ir.model.data records with IDs: [17999] 
+2026-12-20 18:42:35,110 102 INFO t_tests odoo.models.unlink: User #1 deleted product.product records with IDs: [42] 
+2026-12-20 18:42:35,375 102 INFO t_tests odoo.modules.loading: loading product/data/product_document_demo.xml 
+2026-12-20 18:42:35,380 102 INFO t_tests odoo.modules.loading: loading product/data/product_supplierinfo_demo.xml 
+2026-12-20 18:42:35,590 102 INFO t_tests odoo.modules.loading: Module product loaded in 4.77s, 3864 queries (+3864 other) 
+2026-12-20 18:42:35,590 102 INFO t_tests odoo.modules.loading: Loading module resource_mail (31/41) 
+2026-12-20 18:42:35,595 102 INFO t_tests odoo.registry: module resource_mail: creating or updating database tables 
+2026-12-20 18:42:35,617 102 INFO t_tests odoo.modules.loading: Module resource_mail loaded in 0.03s, 36 queries (+36 other) 
+2026-12-20 18:42:35,618 102 INFO t_tests odoo.modules.loading: Loading module partner_autocomplete (32/41) 
+2026-12-20 18:42:35,630 102 INFO t_tests odoo.registry: module partner_autocomplete: creating or updating database tables 
+2026-12-20 18:42:35,670 102 INFO t_tests odoo.modules.loading: loading partner_autocomplete/views/res_company_views.xml 
+2026-12-20 18:42:35,680 102 INFO t_tests odoo.modules.loading: loading partner_autocomplete/views/res_config_settings_views.xml 
+2026-12-20 18:42:35,689 102 INFO t_tests odoo.modules.loading: loading partner_autocomplete/data/iap_service_data.xml 
+2026-12-20 18:42:35,695 102 INFO t_tests odoo.modules.loading: Module partner_autocomplete loaded in 0.08s, 144 queries (+144 other) 
+2026-12-20 18:42:35,695 102 INFO t_tests odoo.modules.loading: Loading module portal (33/41) 
+2026-12-20 18:42:35,727 102 INFO t_tests odoo.registry: module portal: creating or updating database tables 
+2026-12-20 18:42:35,845 102 INFO t_tests odoo.modules.loading: loading portal/security/ir.model.access.csv 
+2026-12-20 18:42:35,849 102 INFO t_tests odoo.modules.loading: loading portal/data/mail_templates.xml 
+2026-12-20 18:42:35,853 102 INFO t_tests odoo.modules.loading: loading portal/views/address_templates.xml 
+2026-12-20 18:42:35,880 102 INFO t_tests odoo.modules.loading: loading portal/views/mail_templates_public.xml 
+2026-12-20 18:42:35,886 102 INFO t_tests odoo.modules.loading: loading portal/views/portal_templates.xml 
+2026-12-20 18:42:35,975 102 INFO t_tests odoo.modules.loading: loading portal/views/res_config_settings_views.xml 
+2026-12-20 18:42:35,989 102 INFO t_tests odoo.modules.loading: loading portal/wizard/portal_share_views.xml 
+2026-12-20 18:42:35,995 102 INFO t_tests odoo.modules.loading: loading portal/wizard/portal_wizard_views.xml 
+2026-12-20 18:42:36,025 102 INFO t_tests odoo.modules.loading: Module portal loaded in 0.33s, 597 queries (+597 other) 
+2026-12-20 18:42:36,025 102 INFO t_tests odoo.modules.loading: Loading module sms (34/41) 
+2026-12-20 18:42:36,085 102 INFO t_tests odoo.registry: module sms: creating or updating database tables 
+2026-12-20 18:42:36,090 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.sms_template_id 
+2026-12-20 18:42:36,090 102 INFO t_tests odoo.models: Prepare computation of ir.actions.server.sms_method 
+2026-12-20 18:42:36,650 102 INFO t_tests odoo.modules.loading: loading sms/data/iap_service_data.xml 
+2026-12-20 18:42:36,653 102 INFO t_tests odoo.modules.loading: loading sms/data/ir_cron_data.xml 
+2026-12-20 18:42:36,668 102 INFO t_tests odoo.modules.loading: loading sms/wizard/sms_account_code_views.xml 
+2026-12-20 18:42:36,675 102 INFO t_tests odoo.modules.loading: loading sms/wizard/sms_account_phone_views.xml 
+2026-12-20 18:42:36,679 102 INFO t_tests odoo.modules.loading: loading sms/wizard/sms_account_sender_views.xml 
+2026-12-20 18:42:36,683 102 INFO t_tests odoo.modules.loading: loading sms/wizard/sms_composer_views.xml 
+2026-12-20 18:42:36,689 102 INFO t_tests odoo.modules.loading: loading sms/wizard/sms_template_preview_views.xml 
+2026-12-20 18:42:36,695 102 INFO t_tests odoo.modules.loading: loading sms/wizard/sms_template_reset_views.xml 
+2026-12-20 18:42:36,701 102 INFO t_tests odoo.modules.loading: loading sms/views/ir_actions_server_views.xml 
+2026-12-20 18:42:36,716 102 INFO t_tests odoo.modules.loading: loading sms/views/mail_notification_views.xml 
+2026-12-20 18:42:36,729 102 INFO t_tests odoo.modules.loading: loading sms/views/res_config_settings_views.xml 
+2026-12-20 18:42:36,743 102 INFO t_tests odoo.modules.loading: loading sms/views/res_partner_views.xml 
+2026-12-20 18:42:36,757 102 INFO t_tests odoo.modules.loading: loading sms/views/iap_account_views.xml 
+2026-12-20 18:42:36,764 102 INFO t_tests odoo.modules.loading: loading sms/views/sms_sms_views.xml 
+2026-12-20 18:42:36,781 102 INFO t_tests odoo.modules.loading: loading sms/views/sms_template_views.xml 
+2026-12-20 18:42:36,793 102 INFO t_tests odoo.modules.loading: loading sms/security/ir.model.access.csv 
+2026-12-20 18:42:36,806 102 INFO t_tests odoo.modules.loading: loading sms/security/sms_security.xml 
+2026-12-20 18:42:36,811 102 INFO t_tests odoo.modules.loading: Module sms: loading demo 
+2026-12-20 18:42:36,811 102 INFO t_tests odoo.modules.loading: loading sms/data/sms_demo.xml 
+2026-12-20 18:42:36,814 102 INFO t_tests odoo.modules.loading: loading sms/data/mail_demo.xml 
+2026-12-20 18:42:36,848 102 INFO t_tests odoo.modules.loading: Module sms loaded in 0.82s, 2351 queries (+2351 other) 
+2026-12-20 18:42:36,848 102 INFO t_tests odoo.modules.loading: Loading module snailmail (35/41) 
+2026-12-20 18:42:36,912 102 INFO t_tests odoo.registry: module snailmail: creating or updating database tables 
+2026-12-20 18:42:37,031 102 INFO t_tests odoo.modules.loading: loading snailmail/data/iap_service_data.xml 
+2026-12-20 18:42:37,033 102 INFO t_tests odoo.modules.loading: loading snailmail/data/snailmail_data.xml 
+2026-12-20 18:42:37,047 102 INFO t_tests odoo.modules.loading: loading snailmail/views/report_assets.xml 
+2026-12-20 18:42:37,055 102 INFO t_tests odoo.modules.loading: loading snailmail/views/snailmail_views.xml 
+2026-12-20 18:42:37,066 102 INFO t_tests odoo.modules.loading: loading snailmail/security/ir.model.access.csv 
+2026-12-20 18:42:37,085 102 INFO t_tests odoo.modules.loading: Module snailmail loaded in 0.24s, 463 queries (+463 other) 
+2026-12-20 18:42:37,085 102 INFO t_tests odoo.modules.loading: Loading module auth_passkey_portal (36/41) 
+2026-12-20 18:42:37,092 102 INFO t_tests odoo.modules.loading: loading auth_passkey_portal/views/templates.xml 
+2026-12-20 18:42:37,110 102 INFO t_tests odoo.modules.loading: Module auth_passkey_portal loaded in 0.02s, 22 queries (+22 other) 
+2026-12-20 18:42:37,110 102 INFO t_tests odoo.modules.loading: Loading module auth_totp_portal (37/41) 
+2026-12-20 18:42:37,118 102 INFO t_tests odoo.registry: module auth_totp_portal: creating or updating database tables 
+2026-12-20 18:42:37,132 102 INFO t_tests odoo.modules.loading: loading auth_totp_portal/security/security.xml 
+2026-12-20 18:42:37,141 102 INFO t_tests odoo.modules.loading: loading auth_totp_portal/views/templates.xml 
+2026-12-20 18:42:37,151 102 INFO t_tests odoo.modules.loading: Module auth_totp_portal loaded in 0.04s, 70 queries (+70 other) 
+2026-12-20 18:42:37,151 102 INFO t_tests odoo.modules.loading: Loading module digest (38/41) 
+2026-12-20 18:42:37,159 102 INFO t_tests odoo.registry: module digest: creating or updating database tables 
+2026-12-20 18:42:37,205 102 INFO t_tests odoo.modules.loading: loading digest/security/ir.model.access.csv 
+2026-12-20 18:42:37,212 102 INFO t_tests odoo.modules.loading: loading digest/data/digest_data.xml 
+2026-12-20 18:42:37,230 102 INFO t_tests odoo.modules.loading: loading digest/data/digest_tips_data.xml 
+2026-12-20 18:42:37,239 102 INFO t_tests odoo.modules.loading: loading digest/data/ir_cron_data.xml 
+2026-12-20 18:42:37,252 102 INFO t_tests odoo.modules.loading: loading digest/data/res_config_settings_data.xml 
+2026-12-20 18:42:37,255 102 INFO t_tests odoo.modules.loading: loading digest/views/digest_views.xml 
+2026-12-20 18:42:37,284 102 INFO t_tests odoo.modules.loading: loading digest/views/digest_templates.xml 
+2026-12-20 18:42:37,288 102 INFO t_tests odoo.modules.loading: loading digest/views/res_config_settings_views.xml 
+2026-12-20 18:42:37,316 102 INFO t_tests odoo.modules.loading: Module digest loaded in 0.17s, 326 queries (+326 other) 
+2026-12-20 18:42:37,316 102 INFO t_tests odoo.modules.loading: Loading module stock (39/41) 
+2026-12-20 18:42:37,366 102 INFO t_tests odoo.registry: module stock: creating or updating database tables 
+2026-12-20 18:42:37,441 102 INFO t_tests odoo.models: Prepare computation of product.template.tracking 
+2026-12-20 18:42:37,441 102 INFO t_tests odoo.models: Prepare computation of product.template.is_storable 
+2026-12-20 18:42:38,169 102 INFO t_tests odoo.modules.loading: loading stock/security/stock_security.xml 
+2026-12-20 18:42:38,258 102 INFO t_tests odoo.modules.loading: loading stock/security/ir.model.access.csv 
+2026-12-20 18:42:38,292 102 INFO t_tests odoo.modules.loading: loading stock/data/digest_data.xml 
+2026-12-20 18:42:38,296 102 INFO t_tests odoo.modules.loading: loading stock/data/mail_templates.xml 
+2026-12-20 18:42:38,302 102 INFO t_tests odoo.modules.loading: loading stock/data/default_barcode_patterns.xml 
+2026-12-20 18:42:38,310 102 INFO t_tests odoo.modules.loading: loading stock/data/stock_data.xml 
+2026-12-20 18:42:38,422 102 INFO t_tests odoo.modules.loading: loading stock/data/stock_sequence_data.xml 
+2026-12-20 18:42:38,447 102 INFO t_tests odoo.modules.loading: loading stock/data/stock_traceability_report_data.xml 
+2026-12-20 18:42:38,451 102 INFO t_tests odoo.modules.loading: loading stock/report/report_stock_quantity.xml 
+2026-12-20 18:42:38,459 102 INFO t_tests odoo.modules.loading: loading stock/report/report_stock_reception.xml 
+2026-12-20 18:42:38,476 102 INFO t_tests odoo.modules.loading: loading stock/report/stock_report_views.xml 
+2026-12-20 18:42:38,495 102 INFO t_tests odoo.modules.loading: loading stock/report/report_package_barcode.xml 
+2026-12-20 18:42:38,511 102 INFO t_tests odoo.modules.loading: loading stock/report/report_lot_barcode.xml 
+2026-12-20 18:42:38,514 102 INFO t_tests odoo.modules.loading: loading stock/report/report_location_barcode.xml 
+2026-12-20 18:42:38,519 102 INFO t_tests odoo.modules.loading: loading stock/report/report_stockpicking_operations.xml 
+2026-12-20 18:42:38,528 102 INFO t_tests odoo.modules.loading: loading stock/report/report_deliveryslip.xml 
+2026-12-20 18:42:38,548 102 INFO t_tests odoo.modules.loading: loading stock/report/report_stockinventory.xml 
+2026-12-20 18:42:38,552 102 INFO t_tests odoo.modules.loading: loading stock/report/report_stock_rule.xml 
+2026-12-20 18:42:38,572 102 INFO t_tests odoo.modules.loading: loading stock/report/package_templates.xml 
+2026-12-20 18:42:38,576 102 INFO t_tests odoo.modules.loading: loading stock/report/packaging_barcode.xml 
+2026-12-20 18:42:38,579 102 INFO t_tests odoo.modules.loading: loading stock/report/picking_templates.xml 
+2026-12-20 18:42:38,586 102 INFO t_tests odoo.modules.loading: loading stock/report/product_templates.xml 
+2026-12-20 18:42:38,601 102 INFO t_tests odoo.modules.loading: loading stock/report/report_return_slip.xml 
+2026-12-20 18:42:38,609 102 INFO t_tests odoo.modules.loading: loading stock/data/mail_template_data.xml 
+2026-12-20 18:42:38,615 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_menu_views.xml 
+2026-12-20 18:42:38,644 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_picking_return_views.xml 
+2026-12-20 18:42:38,652 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_inventory_conflict.xml 
+2026-12-20 18:42:38,660 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_backorder_confirmation_views.xml 
+2026-12-20 18:42:38,669 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_quantity_history.xml 
+2026-12-20 18:42:38,674 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_request_count.xml 
+2026-12-20 18:42:38,683 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_replenishment_info.xml 
+2026-12-20 18:42:38,700 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_rules_report_views.xml 
+2026-12-20 18:42:38,706 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_warn_insufficient_qty_views.xml 
+2026-12-20 18:42:38,718 102 INFO t_tests odoo.modules.loading: loading stock/wizard/product_replenish_views.xml 
+2026-12-20 18:42:38,725 102 INFO t_tests odoo.modules.loading: loading stock/wizard/product_label_layout_views.xml 
+2026-12-20 18:42:38,736 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_orderpoint_snooze_views.xml 
+2026-12-20 18:42:38,742 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_package_destination_views.xml 
+2026-12-20 18:42:38,748 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_inventory_adjustment_name.xml 
+2026-12-20 18:42:38,754 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_inventory_warning.xml 
+2026-12-20 18:42:38,761 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_label_type.xml 
+2026-12-20 18:42:38,765 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_lot_label_layout.xml 
+2026-12-20 18:42:38,770 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_quant_relocate.xml 
+2026-12-20 18:42:38,776 102 INFO t_tests odoo.modules.loading: loading stock/wizard/stock_put_in_pack_views.xml 
+2026-12-20 18:42:38,786 102 INFO t_tests odoo.modules.loading: loading stock/views/res_partner_views.xml 
+2026-12-20 18:42:38,803 102 INFO t_tests odoo.modules.loading: loading stock/views/product_strategy_views.xml 
+2026-12-20 18:42:38,825 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_lot_views.xml 
+2026-12-20 18:42:38,847 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_scrap_views.xml 
+2026-12-20 18:42:38,869 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_quant_views.xml 
+2026-12-20 18:42:39,072 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_warehouse_views.xml 
+2026-12-20 18:42:39,086 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_move_line_views.xml 
+2026-12-20 18:42:39,122 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_move_views.xml 
+2026-12-20 18:42:39,185 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_picking_views.xml 
+2026-12-20 18:42:39,286 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_picking_type_views.xml 
+2026-12-20 18:42:39,309 102 INFO t_tests odoo.modules.loading: loading stock/views/product_views.xml 
+2026-12-20 18:42:39,422 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_location_views.xml 
+2026-12-20 18:42:39,456 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_orderpoint_views.xml 
+2026-12-20 18:42:39,494 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_storage_category_views.xml 
+2026-12-20 18:42:39,507 102 INFO t_tests odoo.modules.loading: loading stock/views/res_config_settings_views.xml 
+2026-12-20 18:42:39,522 102 INFO t_tests odoo.modules.loading: loading stock/views/report_stock_traceability.xml 
+2026-12-20 18:42:39,527 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_template.xml 
+2026-12-20 18:42:39,531 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_rule_views.xml 
+2026-12-20 18:42:39,546 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_package_history_views.xml 
+2026-12-20 18:42:39,552 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_package_type_view.xml 
+2026-12-20 18:42:39,562 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_package_views.xml 
+2026-12-20 18:42:39,581 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_forecasted.xml 
+2026-12-20 18:42:39,583 102 INFO t_tests odoo.modules.loading: loading stock/views/stock_reference_views.xml 
+2026-12-20 18:42:39,593 102 INFO t_tests odoo.modules.loading: loading stock/views/uom_uom_views.xml 
+2026-12-20 18:42:39,601 102 INFO t_tests odoo.modules.loading: Module stock: loading demo 
+2026-12-20 18:42:39,602 102 INFO t_tests odoo.modules.loading: loading stock/data/stock_demo_pre.xml 
+2026-12-20 18:42:39,745 102 INFO t_tests odoo.modules.loading: loading stock/data/stock_demo.xml 
+2026-12-20 18:42:40,101 102 INFO t_tests odoo.modules.loading: loading stock/data/stock_demo2.xml 
+2026-12-20 18:42:40,381 102 INFO t_tests odoo.modules.loading: loading stock/data/stock_orderpoint_demo.xml 
+2026-12-20 18:42:40,391 102 INFO t_tests odoo.modules.loading: loading stock/data/stock_storage_category_demo.xml 
+2026-12-20 18:42:40,618 102 INFO t_tests odoo.modules.loading: Module stock loaded in 3.30s, 6737 queries (+6737 other) 
+2026-12-20 18:42:40,618 102 INFO t_tests odoo.modules.loading: Loading module stock_restrict_lot (40/41) 
+2026-12-20 18:42:40,628 102 INFO t_tests odoo.registry: module stock_restrict_lot: creating or updating database tables 
+2026-12-20 18:42:40,668 102 INFO t_tests odoo.modules.loading: loading stock_restrict_lot/views/stock_move_views.xml 
+2026-12-20 18:42:40,689 102 INFO t_tests odoo.modules.loading: loading stock_restrict_lot/views/stock_picking.xml 
+2026-12-20 18:42:40,860 102 INFO t_tests odoo.addons.stock_restrict_lot.tests.test_restrict_lot: Starting TestRestrictLot.test_00_move_restrict_lot_propagation ... 
+2026-12-20 18:42:40,891 102 INFO t_tests odoo.addons.stock_restrict_lot.tests.test_restrict_lot: Starting TestRestrictLot.test_01_move_split_and_copy ... 
+2026-12-20 18:42:40,901 102 INFO t_tests odoo.addons.stock_restrict_lot.tests.test_restrict_lot: Starting TestRestrictLot.test_02_move_restrict_lot_reservation ... 
+2026-12-20 18:42:40,936 102 INFO t_tests odoo.addons.stock_restrict_lot.tests.test_restrict_lot: Starting TestRestrictLot.test_compute_quantites ... 
+2026-12-20 18:42:40,988 102 INFO t_tests odoo.addons.stock_restrict_lot.tests.test_restrict_lot: Starting TestRestrictLot.test_compute_quantities_qty_available_per_lot ... 
+2026-12-20 18:42:41,032 102 INFO t_tests odoo.addons.stock_restrict_lot.tests.test_restrict_lot: Starting TestRestrictLot.test_move_validation_inconsistent_lot ... 
+2026-12-20 18:42:41,061 102 INFO t_tests odoo.addons.stock_restrict_lot.tests.test_restrict_lot: Starting TestRestrictLot.test_procurement_with_2_steps_output ... 
+2026-12-20 18:42:41,269 102 INFO t_tests odoo.addons.stock_restrict_lot.tests.test_restrict_lot: Starting TestRestrictLot.test_restrict_lot_no_propagation_error ... 
+2026-12-20 18:42:41,342 102 INFO t_tests odoo.addons.stock_restrict_lot.tests.test_restrict_lot: Starting TestRestrictLot.test_restrict_lot_propagation_dest_moves ... 
+2026-12-20 18:42:41,377 102 INFO t_tests odoo.addons.stock_restrict_lot.tests.test_restrict_lot: Starting TestRestrictLot.test_restrict_lot_propagation_origin_and_dest_moves ... 
+2026-12-20 18:42:41,412 102 INFO t_tests odoo.addons.stock_restrict_lot.tests.test_restrict_lot: Starting TestRestrictLot.test_restrict_lot_propagation_origin_moves ... 
+2026-12-20 18:42:41,487 102 INFO t_tests odoo.addons.base.models.ir_attachment: filestore gc 216 checked, 0 removed 
+2026-12-20 18:42:41,487 102 INFO t_tests odoo.modules.loading: Module stock_restrict_lot loaded in 0.87s (incl. 0.78s test), 155 queries (+1852 test, +155 other) 
+2026-12-20 18:42:41,487 102 INFO t_tests odoo.modules.loading: Loading module stock_sms (41/41) 
+2026-12-20 18:42:41,493 102 INFO t_tests odoo.registry: module stock_sms: creating or updating database tables 
+2026-12-20 18:42:41,544 102 INFO t_tests odoo.modules.loading: loading stock_sms/data/sms_data.xml 
+2026-12-20 18:42:41,548 102 INFO t_tests odoo.modules.loading: loading stock_sms/views/res_config_settings_views.xml 
+2026-12-20 18:42:41,564 102 INFO t_tests odoo.modules.loading: loading stock_sms/wizard/confirm_stock_sms_views.xml 
+2026-12-20 18:42:41,568 102 INFO t_tests odoo.modules.loading: loading stock_sms/security/ir.model.access.csv 
+2026-12-20 18:42:41,574 102 INFO t_tests odoo.modules.loading: loading stock_sms/security/sms_security.xml 
+2026-12-20 18:42:41,583 102 INFO t_tests odoo.modules.loading: Module stock_sms loaded in 0.10s, 163 queries (+163 other) 
+2026-12-20 18:42:41,583 102 INFO t_tests odoo.modules.loading: 41 modules loaded in 15.84s, 29101 queries (+30954 extra) 
+2026-12-20 18:42:41,798 102 INFO t_tests odoo.modules.loading: Modules loaded. 
+2026-12-20 18:42:41,804 102 INFO t_tests odoo.registry: Registry changed, signaling through the database 
+2026-12-20 18:42:41,805 102 INFO t_tests odoo.registry: Registry loaded in 21.462s 
+2026-12-20 18:42:41,805 102 INFO t_tests odoo.service.server: Starting post tests 
+2026-12-20 18:42:41,820 102 INFO t_tests odoo.service.server: 0 post-tests in 0.02s, 0 queries 
+2026-12-20 18:42:41,821 102 INFO t_tests odoo.tests.stats: stock_restrict_lot: 13 tests 0.78s 1852 queries 
+2026-12-20 18:42:41,821 102 INFO t_tests odoo.tests.result: 0 failed, 0 error(s) of 11 tests when loading database 't_tests' 
+2026-12-20 18:42:41,821 102 INFO t_tests odoo.service.server: Initiating shutdown 
+2026-12-20 18:42:41,821 102 INFO t_tests odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-20 18:42:41,884 102 INFO t_tests odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 2 connections  

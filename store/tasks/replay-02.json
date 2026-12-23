@@ -1,0 +1,42 @@
+{
+  "id": "replay-02",
+  "title": "[19.0][FIX] stock_restrict_lot: Fix _compute_quantities_dict() method",
+  "ai_ready": true,
+  "state": "Done",
+  "origin": "work/replay/replay-02/origin.git",
+  "base": "21d67952dfc4f24b79005a658a3d03c61cce9c49",
+  "notes": [
+    {
+      "at": "2026-12-20T20:04:01+02:00",
+      "text": "spec b26503720232 approved by Andrii Sluka"
+    },
+    {
+      "at": "2026-12-20T20:40:30+02:00",
+      "text": "taken by odoo-factory"
+    },
+    {
+      "at": "2026-12-20T20:44:39+02:00",
+      "text": "Ready for review: replay://replay-02/factory/replay-02@repo:8e72c7846e71 at repo@8e72c7846e"
+    },
+    {
+      "at": "2026-12-20T21:01:09+02:00",
+      "text": "Accepted by Andrii Sluka at repo@8e72c7846e: "
+    }
+  ],
+  "meta": {
+    "replay": true,
+    "repo": "OCA/stock-logistics-workflow",
+    "pr": 2561,
+    "merge": "d4ca08ddb3b87cd9de42ad540a5fbe716cd1b413",
+    "branch": "19.0",
+    "tier": "A",
+    "contamination": false,
+    "deps": [],
+    "holdouts_validated": true,
+    "holdouts_useful": [
+      "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_of_a_lot_without_stock",
+      "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_of_one_lot_across_locations"
+    ]
+  },
+  "spec_sha256": "b26503720232f3776dacb1ee7c4e515a3555dba1e64a2477522a20ca961dfbc9"
+}

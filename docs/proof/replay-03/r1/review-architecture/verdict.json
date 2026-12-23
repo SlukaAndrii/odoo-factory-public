@@ -1,0 +1,33 @@
+{
+  "commits": {
+    "repo": "4655915d3b2f8773467834668813bd301d311dcf"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 7,
+      "summary": "The change imports ORM internals (`ReversibleComparator`, `regex_order` from `odoo.orm.models`) and overrides the private `_sorted_order_to_function`. Both work in Odoo 19 but could break on upgrade if core moves or renames them.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 57,
+      "summary": "The numeric CASE expression is not added to `query._order_groupby` (only super's raw column is). This is harmless today because the expression depends only on `position`, which is grouped, and core only uses that list for many2one comodel ordering.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 69,
+      "summary": "`_sorted_order_to_function` reparses the order string and calls super once per part, which duplicates core parsing logic. Moving the numeric key into a field getter hook would be less invasive, but core offers no such hook, so this is acceptable.",
+      "verified": true
+    }
+  ],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "4655915d3b2f8773467834668813bd301d311dcf"
+  }
+}

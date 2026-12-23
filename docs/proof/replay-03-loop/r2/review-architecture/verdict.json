@@ -1,0 +1,26 @@
+{
+  "commits": {
+    "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 54,
+      "summary": "LPAD(x, 10, '0') cuts values longer than 10 characters, and the pad width is a hard-coded constant; a short comment or a named constant would make the limit clear (generated positions never get near this length).",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 51,
+      "summary": "For `position`, the override returns its own SQL instead of calling super(), so it duplicates the tail of core `_order_field_to_sql` (models.py:5321-5327). It follows the core pattern (`_field_to_sql` and `_order_groupby`), but if core changes that branch later, this copy will not follow.",
+      "verified": true
+    }
+  ],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+  }
+}

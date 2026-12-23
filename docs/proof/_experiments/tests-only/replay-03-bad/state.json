@@ -1,0 +1,8 @@
+{
+  "state": "review",
+  "at": "2026-12-20T21:12:09+02:00",
+  "shas": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  },
+  "pr": "replay://replay-03-bad/factory/replay-03-bad@repo:d5df82c80e84"
+}

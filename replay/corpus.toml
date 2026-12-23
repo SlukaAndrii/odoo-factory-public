@@ -1,0 +1,128 @@
+# P0b replay corpus: merged OCA 19.0 pull requests that came with tests.
+# tier A: the PR text is a usable specification. tier B: weak or missing text; the right factory
+# behaviour is to hand the task back with a question.
+# contamination: true when merged before the model's knowledge cutoff (it may have seen the PR).
+# deps: other OCA repositories the module needs at test time, as "OWNER/REPO:module[,module]".
+#   `cut.py deps <id>` exports those modules from the last commit of that repository's branch
+#   before the task's base commit, into work/deps/<REPO>/ (mounted read-only as /deps).
+
+[[task]]
+id = "replay-01"
+repo = "OCA/stock-logistics-workflow"
+pr = 2554
+module = "stock_landed_costs_purchase_auto"
+tier = "A"
+merged = "2026-11-06"
+contamination = false
+deps = []
+note = "cancel the landed cost when the transfer is cancelled through the PO"
+
+[[task]]
+id = "replay-02"
+repo = "OCA/stock-logistics-workflow"
+pr = 2561
+module = "stock_restrict_lot"
+tier = "A"
+merged = "2026-11-30"
+contamination = false
+deps = []
+note = "few tests in the PR: write an extra holdout"
+
+[[task]]
+id = "replay-03"
+repo = "OCA/stock-logistics-workflow"
+pr = 2580
+module = "stock_move_position"
+tier = "A"
+merged = "2026-11-18"
+contamination = false
+deps = ["OCA/server-ux:base_line_numbering"]
+note = "numeric sort of a Char field; smallest task, first manual run"
+
+[[task]]
+id = "replay-04"
+repo = "OCA/manufacture"
+pr = 1861
+module = "mrp_multi_level"
+tier = "B"
+merged = "2026-09-10"
+contamination = false
+deps = []
+note = "forward port; specification from the original PR #1854"
+
+[[task]]
+id = "replay-05"
+repo = "OCA/stock-logistics-workflow"
+pr = 2502
+module = "stock_picking_return_lot"
+tier = "B"
+merged = "2026-10-23"
+contamination = false
+deps = []
+note = "forward port; specification from #2494"
+
+[[task]]
+id = "replay-06"
+repo = "OCA/stock-logistics-workflow"
+pr = 2353
+module = "stock_partner_delivery_window"
+tier = "A"
+merged = "2026-06-05"
+contamination = true
+deps = []
+note = "time zones"
+
+[[task]]
+id = "replay-07"
+repo = "OCA/stock-logistics-workflow"
+pr = 2363
+module = "sale_stock_partner_delivery_window"
+tier = "A"
+merged = "2026-06-12"
+contamination = true
+deps = []
+note = "time zones"
+
+[[task]]
+id = "replay-08"
+repo = "OCA/stock-logistics-workflow"
+pr = 2261
+module = "stock_picking_auto_create_package"
+tier = "A"
+merged = "2026-06-23"
+contamination = true
+deps = []
+note = "many tests: a strong holdout"
+
+[[task]]
+id = "replay-09"
+repo = "OCA/manufacture"
+pr = 1801
+module = "mrp_bom_tracking"
+tier = "B"
+merged = "2026-05-26"
+contamination = true
+deps = []
+note = "forward port"
+
+[[task]]
+id = "replay-10"
+repo = "OCA/stock-logistics-workflow"
+pr = 2368
+module = "stock_picking_line_sequence"
+tier = "B"
+merged = "2026-06-18"
+contamination = true
+deps = []
+note = "almost no text: does the factory hand back with a question"
+
+[[task]]
+id = "replay-11"
+repo = "OCA/manufacture"
+pr = 1654
+module = "mrp_production_back_to_draft"
+tier = "A"
+merged = "2025-11-19"
+contamination = true
+deps = []
+note = "reserve"

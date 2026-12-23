@@ -1,0 +1,7 @@
+{
+  "verdict": "REJECTED",
+  "reasons": [
+    "hidden tests failed: stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric",
+    "review findings: [critical] AC-2: The override returns SQL(\"LPAD(%s, 10, '0') %s\", sql_field, nulls) and drops the `direction` argument, so order=\"position desc\" still sorts ascending (1..10) instead of putting 10 first. (spec); [important] AC-2: The new test covers only ascending order. No test searches with order=\"position desc\", which is how the dropped direction got through. (spec); [critical] AC-2: The override builds SQL(\"LPAD(%s, 10, '0') %s\", sql_field, nulls) and leaves out the `direction` argument that the core contract passes in (SQL(\"ASC\")/SQL(\"DESC\"), see odoo/orm/models.py:5268). As a result, order=\"position desc\" sorts ascending and 9 comes before 10, against AC-2. (architecture); [important] AC-2: The new test only checks ascending order. The dropped `direction` in the override goes unnoticed, so the test does not show that the override respects the ORM's order contract. (architecture); [important] AC-2: criterion is not_met (spec)"
+  ]
+}

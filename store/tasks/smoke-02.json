@@ -1,0 +1,41 @@
+{
+  "id": "smoke-02",
+  "title": "smoke_note: word count, candidate with a known defect",
+  "ai_ready": true,
+  "state": "Handed back",
+  "origin": "work/smoke/origin.git",
+  "base": "730c4970eb88f0475a3a0cde887098eb12a50243",
+  "notes": [
+    {
+      "at": "2026-12-20T20:03:28+02:00",
+      "text": "spec e3d5466633fc approved by Andrii Sluka"
+    },
+    {
+      "at": "2026-12-20T20:10:03+02:00",
+      "text": "taken by odoo-factory"
+    },
+    {
+      "at": "2026-12-20T20:11:42+02:00",
+      "text": "Handed back: REJECTED (fixed candidate): hidden tests failed: smoke_note:TestHoldoutWordCount.test_counts_words, smoke_note:TestHoldoutWordCount.test_empty_body; review findings: [critical] AC-2: split(\" \") splits only on single spaces, not on all whitespace: body \"a  b\" gives 3, \"a\\nb\" or \"a\\tb\" gives 1, and \" \" gives 2. Use body.split() instead. (spec); [important] AC-2: test_count only uses single-space-separated words, so it cannot catch the split(\" \") bug. Add cases with repeated spaces, newlines, tabs, and leading or trailing whitespace. (spec); [important] AC-2: criterion is not_met (spec)"
+    },
+    {
+      "at": "2026-12-23T09:57:05+02:00",
+      "text": "spec e3d5466633fc approved by Andrii Sluka"
+    },
+    {
+      "at": "2026-12-23T09:57:17+02:00",
+      "text": "taken by odoo-factory"
+    },
+    {
+      "at": "2026-12-23T09:58:50+02:00",
+      "text": "Handed back: REJECTED (fixed candidate): hidden tests failed: smoke_note:TestHoldoutWordCount.test_counts_words, smoke_note:TestHoldoutWordCount.test_empty_body; review findings: [critical] AC-2: split(\" \") is not whitespace splitting: \"a  b\" gives 3, \"a\\nb\" or \"a\\tb\" gives 1, and \"a b \" gives 3; use body.split() instead. (spec); [important] AC-3: A whitespace-only body such as \" \" is truthy, so split(\" \") returns ['', ''] and word_count becomes 2 instead of 0. (spec); [important] AC-2: The tests only use single-space separated words, so they never test multiple spaces, newlines, tabs or leading/trailing whitespace, and they miss the split(\" \") defect. (spec); [important] AC-2: criterion is not_met (spec); [important] AC-3: criterion is not_met (spec)"
+    }
+  ],
+  "meta": {
+    "local": true,
+    "candidate": {
+      "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+    }
+  },
+  "spec_sha256": "e3d5466633fcf4eab043e8f2cd2ac91034c15d416445c870eb471c5cc65f56e9"
+}

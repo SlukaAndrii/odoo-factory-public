@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "reasons": [],
+  "changed_lines": 29,
+  "modules": [
+    {
+      "name": "stock_move_position",
+      "path": "stock_move_position",
+      "repo": "repo"
+    }
+  ],
+  "repos": [
+    "repo"
+  ],
+  "waived": []
+}

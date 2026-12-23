@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "reasons": [],
+  "changed_lines": 28,
+  "modules": [
+    {
+      "name": "smoke_note",
+      "path": "smoke_note",
+      "repo": "repo"
+    }
+  ],
+  "repos": [
+    "repo"
+  ],
+  "waived": []
+}

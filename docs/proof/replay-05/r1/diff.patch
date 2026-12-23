@@ -1,0 +1,169 @@
+diff --git a/stock_picking_return_lot/tests/test_stock_picking_return_lot.py b/stock_picking_return_lot/tests/test_stock_picking_return_lot.py
+index 06416dd..98016fc 100644
+--- a/stock_picking_return_lot/tests/test_stock_picking_return_lot.py
++++ b/stock_picking_return_lot/tests/test_stock_picking_return_lot.py
+@@ -3,6 +3,7 @@
+ 
+ from odoo import Command
+ from odoo.exceptions import UserError
++from odoo.tests import Form
+ from odoo.tools import mute_logger
+ 
+ from odoo.addons.base.tests.common import BaseCommon
+@@ -13,6 +14,8 @@ class StockPickingReturnLotTest(BaseCommon):
+     def setUpClass(cls):
+         super().setUpClass()
+         cls.picking_obj = cls.env["stock.picking"]
++        # Lots are only shown in the return wizard for this group
++        cls.env.user.group_ids += cls.env.ref("stock.group_production_lot")
+         cls.partner = cls.env["res.partner"].create({"name": "Test"})
+         cls.product = cls.env["product.product"].create(
+             {
+@@ -170,7 +173,8 @@ class StockPickingReturnLotTest(BaseCommon):
+     def test_full_return_after_partial_return(self):
+         self.test_partial_return()
+         wiz = self.create_return_wiz(self.picking)
+-        self.assertEqual(len(wiz.product_return_moves), 2)
++        # lot_1 has been fully returned: it is not offered anymore
++        self.assertEqual(len(wiz.product_return_moves), 1)
+ 
+         return_line_1 = wiz.product_return_moves.filtered(
+             lambda m, lot=self.lot_1: m.lot_id == lot
+@@ -178,7 +182,7 @@ class StockPickingReturnLotTest(BaseCommon):
+         return_line_2 = wiz.product_return_moves.filtered(
+             lambda m, lot=self.lot_2: m.lot_id == lot
+         )
+-        self.assertEqual(return_line_1.quantity, 0)
++        self.assertFalse(return_line_1)
+         self.assertEqual(return_line_2.quantity, 1)
+         picking_returned_id = wiz.action_create_returns_all()["res_id"]
+         picking_returned = self.picking_obj.browse(picking_returned_id)
+@@ -245,3 +249,59 @@ class StockPickingReturnLotTest(BaseCommon):
+         self.assertEqual(moves.move_line_ids.lot_id, self.lot_1)
+         self.assertEqual(moves[0].product_qty, 1)
+         self.assertEqual(moves[1].product_qty, 1)
++
++    def _open_return_form(self, picking):
++        return Form(
++            self.env["stock.return.picking"].with_context(
++                active_id=picking.id,
++                active_ids=picking.ids,
++                active_model="stock.picking",
++            ),
++            view="stock.view_stock_return_picking_form",
++        )
++
++    def test_return_wizard_form(self):
++        line_count = self.env["stock.return.picking.line"].search_count([])
++        wiz_form = self._open_return_form(self.picking)
++        self.assertEqual(len(wiz_form.product_return_moves), 2)
++        # No line has been written in database while computing the onchange
++        self.assertEqual(
++            self.env["stock.return.picking.line"].search_count([]), line_count
++        )
++        qty_by_lot = {}
++        for index in range(len(wiz_form.product_return_moves)):
++            with wiz_form.product_return_moves.edit(index) as line:
++                qty_by_lot[line.lot_id] = line.quantity
++        self.assertEqual(qty_by_lot, {self.lot_1: 1, self.lot_2: 2})
++        wiz = wiz_form.save()
++        self.assertEqual(len(wiz.product_return_moves), 2)
++        self.assertEqual(
++            set(wiz.product_return_moves.mapped("lot_id").ids),
++            {self.lot_1.id, self.lot_2.id},
++        )
++        picking_returned = self.picking_obj.browse(
++            wiz.action_create_returns()["res_id"]
++        )
++        self.assertEqual(sum(picking_returned.move_ids.mapped("product_qty")), 3)
++        self.assertEqual(
++            picking_returned.move_ids.mapped("restrict_lot_id"),
++            self.lot_1 | self.lot_2,
++        )
++
++    @mute_logger("odoo.models.unlink")
++    def test_return_wizard_form_after_full_lot_return(self):
++        wiz = self.create_return_wiz(self.picking)
++        wiz.product_return_moves.filtered(
++            lambda m, lot=self.lot_2: m.lot_id == lot
++        ).quantity = 1
++        return_picking = self.picking_obj.browse(wiz.action_create_returns()["res_id"])
++        return_picking.move_ids.picked = True
++        return_picking._action_done()
++        wiz_form = self._open_return_form(self.picking)
++        self.assertEqual(len(wiz_form.product_return_moves), 1)
++        with wiz_form.product_return_moves.edit(0) as line:
++            self.assertEqual(line.lot_id, self.lot_2)
++            self.assertEqual(line.quantity, 1)
++        wiz = wiz_form.save()
++        self.assertEqual(wiz.product_return_moves.lot_id, self.lot_2)
++        self.assertEqual(wiz.product_return_moves.quantity, 1)
+diff --git a/stock_picking_return_lot/wizards/stock_return_picking.py b/stock_picking_return_lot/wizards/stock_return_picking.py
+index e784c27..a29dd11 100644
+--- a/stock_picking_return_lot/wizards/stock_return_picking.py
++++ b/stock_picking_return_lot/wizards/stock_return_picking.py
+@@ -4,7 +4,7 @@
+ 
+ from collections import defaultdict
+ 
+-from odoo import api, fields, models
++from odoo import Command, api, fields, models
+ 
+ CONTEXT_KEY_FORCE_RECOMPUTE = "stock_picking_return_lot.force_recompute"
+ 
+@@ -34,23 +34,44 @@ class ReturnPicking(models.TransientModel):
+                     qties[sml.lot_id] -= sml.quantity
+         return qties
+ 
++    def _get_return_line_copy_vals(self, line):
++        """Values to duplicate a return line without creating a record.
++
++        Using `copy()` is not possible here, as the line may be a new record
++        (e.g. when the wizard is opened in a form and computed in onchange).
++        """
++        vals = {}
++        for name, field in line._fields.items():
++            if (
++                not field.store
++                or field.type == "one2many"
++                or name in models.MAGIC_COLUMNS
++                or name == "wizard_id"
++            ):
++                continue
++            vals[name] = field.convert_to_write(line[name], line)
++        return vals
++
+     def _compute_moves_locations(self):
+         # Split up moves by tracked quantities
+         res = super()._compute_moves_locations()
+         for wizard in self:
++            if not wizard.product_return_moves:
++                continue
++            commands = [Command.clear()]
+             for line in wizard.product_return_moves:
++                vals = self._get_return_line_copy_vals(line)
+                 qties = self._get_qty_by_lot(line.move_id)
+-                first = True
+-                for lot, qty in qties.items():
+-                    if qty < 0:
+-                        qty = 0
+-                    if first:
+-                        line.lot_id = lot
+-                        first = False
+-                    elif qty:
+-                        line = line.copy({"lot_id": lot.id})
+-                    line.quantity = qty
+-
++                lot_qties = [(lot, qty) for lot, qty in qties.items() if qty > 0]
++                if not lot_qties:
++                    # Nothing left to return: keep a single empty line
++                    lot = next(iter(qties), self.env["stock.lot"])
++                    lot_qties = [(lot, 0.0)]
++                for lot, qty in lot_qties:
++                    commands.append(
++                        Command.create(dict(vals, lot_id=lot.id, quantity=qty))
++                    )
++            wizard.product_return_moves = commands
+         return res
+ 
+     def _reset_quantities(self):

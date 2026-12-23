@@ -1,0 +1,4 @@
+{"at": "2026-12-20T20:40:30+02:00", "event": "claim", "bases": {"repo": "21d67952dfc4f24b79005a658a3d03c61cce9c49"}, "spec_sha256": "b26503720232f3776dacb1ee7c4e515a3555dba1e64a2477522a20ca961dfbc9"}
+{"at": "2026-12-20T20:42:18+02:00", "event": "commits", "round": 1, "shas": {"repo": "8e72c7846e718bd16b8db8919b7755cb5a7acf05"}}
+{"at": "2026-12-20T20:44:39+02:00", "event": "ready", "shas": {"repo": "8e72c7846e718bd16b8db8919b7755cb5a7acf05"}, "pr": "replay://replay-02/factory/replay-02@repo:8e72c7846e71"}
+{"at": "2026-12-20T21:01:09+02:00", "event": "decision", "accepted": true, "by": "Andrii Sluka", "shas": {"repo": "8e72c7846e718bd16b8db8919b7755cb5a7acf05"}}

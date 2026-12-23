@@ -1,0 +1,147 @@
+{
+  "facts": {
+    "sha": {
+      "repo": "a7740ecff775c1b857fc8cb0f8f6eeae0b510009"
+    },
+    "guard_ok": true,
+    "lint_ok": true,
+    "tests": {
+      "has_summary": true,
+      "failed": 0,
+      "errors": 0,
+      "run": 4,
+      "built_sha": {
+        "repo": "a7740ecff775c1b857fc8cb0f8f6eeae0b510009"
+      },
+      "log": "runs/smoke-01/r1/test/tests.log",
+      "started": [
+        "smoke_note:TestWordCount.test_count_words",
+        "smoke_note:TestWordCount.test_empty_body",
+        "smoke_note:TestWordCount.test_field_definition",
+        "smoke_note:TestWordCount.test_recompute_on_write"
+      ],
+      "notes": []
+    },
+    "verdicts": [
+      {
+        "commits": {
+          "repo": "a7740ecff775c1b857fc8cb0f8f6eeae0b510009"
+        },
+        "findings": [],
+        "criteria": {
+          "AC-1": "met",
+          "AC-2": "met",
+          "AC-3": "met",
+          "AC-4": "met",
+          "AC-5": "met"
+        },
+        "reviewer": "spec",
+        "workspace_commits": {
+          "repo": "a7740ecff775c1b857fc8cb0f8f6eeae0b510009"
+        }
+      },
+      {
+        "commits": {
+          "repo": "a7740ecff775c1b857fc8cb0f8f6eeae0b510009"
+        },
+        "findings": [],
+        "criteria": {},
+        "reviewer": "security",
+        "workspace_commits": {
+          "repo": "a7740ecff775c1b857fc8cb0f8f6eeae0b510009"
+        }
+      },
+      {
+        "commits": {
+          "repo": "a7740ecff775c1b857fc8cb0f8f6eeae0b510009"
+        },
+        "findings": [],
+        "criteria": {},
+        "reviewer": "architecture",
+        "workspace_commits": {
+          "repo": "a7740ecff775c1b857fc8cb0f8f6eeae0b510009"
+        }
+      }
+    ],
+    "holdouts": {
+      "smoke_note:TestHoldoutWordCount.test_counts_words": true,
+      "smoke_note:TestHoldoutWordCount.test_empty_body": true,
+      "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+      "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+    },
+    "pr": "local://smoke-01/factory/smoke-01@repo:a7740ecff775",
+    "review_passes": [
+      "spec",
+      "security",
+      "architecture"
+    ],
+    "criteria": [
+      "AC-1",
+      "AC-2",
+      "AC-3",
+      "AC-4",
+      "AC-5"
+    ],
+    "holdout_criteria": {
+      "smoke_note:TestHoldoutWordCount.test_counts_words": [
+        "AC-2"
+      ],
+      "smoke_note:TestHoldoutWordCount.test_empty_body": [
+        "AC-3"
+      ],
+      "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": [
+        "AC-4"
+      ],
+      "smoke_note:TestHoldoutWordCount.test_field_is_stored": [
+        "AC-1"
+      ]
+    },
+    "review_only": {
+      "AC-5": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    },
+    "require_ac_coverage": true,
+    "disabled": []
+  },
+  "decision": {
+    "ready": true,
+    "missing": []
+  },
+  "rounds": 1,
+  "branch": "factory/smoke-01",
+  "repos": [
+    "repo"
+  ],
+  "candidate": false,
+  "criteria_evidence": {
+    "AC-1": {
+      "holdouts": [
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored"
+      ],
+      "passed": true
+    },
+    "AC-2": {
+      "holdouts": [
+        "smoke_note:TestHoldoutWordCount.test_counts_words"
+      ],
+      "passed": true
+    },
+    "AC-3": {
+      "holdouts": [
+        "smoke_note:TestHoldoutWordCount.test_empty_body"
+      ],
+      "passed": true
+    },
+    "AC-4": {
+      "holdouts": [
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write"
+      ],
+      "passed": true
+    },
+    "AC-5": {
+      "review_only": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    }
+  },
+  "exceptions": [],
+  "guard_waived": [],
+  "spec_sha256": "e3d5466633fcf4eab043e8f2cd2ac91034c15d416445c870eb471c5cc65f56e9"
+}

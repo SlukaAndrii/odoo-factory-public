@@ -1,0 +1,7 @@
+{
+  "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_purchase_basic_user": true,
+  "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc": true,
+  "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc_multi": true,
+  "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc_cancelled_with_its_picking": true,
+  "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_create_returns_the_landed_cost": true
+}

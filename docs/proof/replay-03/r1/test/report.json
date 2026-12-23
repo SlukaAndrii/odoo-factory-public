@@ -1,0 +1,24 @@
+{
+  "has_summary": true,
+  "failed": 0,
+  "errors": 0,
+  "run": 11,
+  "built_sha": {
+    "repo": "4655915d3b2f8773467834668813bd301d311dcf"
+  },
+  "log": "runs/replay-03/r1/test/tests.log",
+  "started": [
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create",
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking",
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id",
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line",
+    "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers",
+    "stock_move_position:TestStockMovePosition.test_order_position_not_numeric",
+    "stock_move_position:TestStockMovePosition.test_picking_numbering",
+    "stock_move_position:TestStockMovePosition.test_remove_move_renumbers",
+    "stock_move_position:TestStockMovePosition.test_search_order_position_numeric",
+    "stock_move_position:TestStockMovePosition.test_sorted_position_numeric",
+    "stock_move_position:TestStockMovePosition.test_split_keeps_positions"
+  ],
+  "notes": []
+}

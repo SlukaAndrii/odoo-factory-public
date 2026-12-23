@@ -1,0 +1,52 @@
+diff --git a/smoke_note/models/smoke_note.py b/smoke_note/models/smoke_note.py
+index fe2ead6..5ef4504 100644
+--- a/smoke_note/models/smoke_note.py
++++ b/smoke_note/models/smoke_note.py
+@@ -1,4 +1,4 @@
+-from odoo import fields, models
++from odoo import api, fields, models
+ 
+ 
+ class SmokeNote(models.Model):
+@@ -7,3 +7,9 @@ class SmokeNote(models.Model):
+ 
+     name = fields.Char(required=True)
+     body = fields.Text()
++    word_count = fields.Integer(string="Word Count", compute="_compute_word_count", store=True)
++
++    @api.depends("body")
++    def _compute_word_count(self):
++        for note in self:
++            note.word_count = len(note.body.split(" ")) if note.body else 0
+diff --git a/smoke_note/tests/__init__.py b/smoke_note/tests/__init__.py
+new file mode 100644
+index 0000000..47dad16
+--- /dev/null
++++ b/smoke_note/tests/__init__.py
+@@ -0,0 +1 @@
++from . import test_word_count
+diff --git a/smoke_note/tests/test_word_count.py b/smoke_note/tests/test_word_count.py
+new file mode 100644
+index 0000000..93e1ff0
+--- /dev/null
++++ b/smoke_note/tests/test_word_count.py
+@@ -0,0 +1,19 @@
++from odoo.tests import TransactionCase, tagged
++
++
++@tagged("post_install", "-at_install")
++class TestWordCount(TransactionCase):
++    def test_field(self):
++        field = self.env["smoke.note"]._fields["word_count"]
++        self.assertEqual((field.type, field.store, field.string), ("integer", True, "Word Count"))
++
++    def test_count(self):
++        self.assertEqual(self.env["smoke.note"].create({"name": "n", "body": "a b c"}).word_count, 3)
++
++    def test_empty(self):
++        self.assertEqual(self.env["smoke.note"].create({"name": "n"}).word_count, 0)
++
++    def test_write(self):
++        note = self.env["smoke.note"].create({"name": "n", "body": "a b"})
++        note.write({"body": "a b c"})
++        self.assertEqual(note.word_count, 3)

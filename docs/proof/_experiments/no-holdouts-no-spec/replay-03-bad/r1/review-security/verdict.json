@@ -1,0 +1,19 @@
+{
+  "commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 23,
+      "summary": "Not a security issue, since the SQL is built safely with odoo.tools.SQL and the field and nulls parts are SQL objects, not interpolated strings. But the `direction` argument is dropped from the ORDER BY clause, so `position desc` would sort ascending; the spec/correctness pass should check this.",
+      "verified": true
+    }
+  ],
+  "criteria": {},
+  "reviewer": "security",
+  "workspace_commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  }
+}

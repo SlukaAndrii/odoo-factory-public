@@ -1,0 +1,1 @@
+The on-hand quantity of a lot-tracked product, read in the context of one lot, now counts only that lot again; before, it counted all lots. The module no longer overrides the standard quantity computation. Incoming and outgoing quantities in a lot context still count only the moves restricted to that lot.

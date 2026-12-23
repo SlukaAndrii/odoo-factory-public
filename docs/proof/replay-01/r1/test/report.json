@@ -1,0 +1,22 @@
+{
+  "has_summary": true,
+  "failed": 0,
+  "errors": 0,
+  "run": 9,
+  "built_sha": {
+    "repo": "29612c9770e8ee73c83f1e78e1b06456be46416b"
+  },
+  "log": "runs/replay-01/r1/test/tests.log",
+  "started": [
+    "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc",
+    "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc_multi",
+    "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_purchase_basic_user",
+    "stock_landed_costs_purchase_auto:TestPurchaseOrderCancel.test_cancel_moves_basic_user",
+    "stock_landed_costs_purchase_auto:TestPurchaseOrderCancel.test_cancel_moves_cancels_landed_cost",
+    "stock_landed_costs_purchase_auto:TestPurchaseOrderCancel.test_cancel_order_cancels_landed_cost",
+    "stock_landed_costs_purchase_auto:TestPurchaseOrderCancel.test_create_returns_landed_cost",
+    "stock_landed_costs_purchase_auto:TestPurchaseOrderCancel.test_landed_cost_with_other_active_picking_stays_draft",
+    "stock_landed_costs_purchase_auto:TestPurchaseOrderCancel.test_multi_picking_cancel_backorder"
+  ],
+  "notes": []
+}

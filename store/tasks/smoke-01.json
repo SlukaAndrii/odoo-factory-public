@@ -1,0 +1,30 @@
+{
+  "id": "smoke-01",
+  "title": "smoke_note: word count of a note",
+  "ai_ready": true,
+  "state": "Done",
+  "origin": "work/smoke/origin.git",
+  "base": "730c4970eb88f0475a3a0cde887098eb12a50243",
+  "notes": [
+    {
+      "at": "2026-12-20T20:03:19+02:00",
+      "text": "spec e3d5466633fc approved by Andrii Sluka"
+    },
+    {
+      "at": "2026-12-20T20:13:49+02:00",
+      "text": "taken by odoo-factory"
+    },
+    {
+      "at": "2026-12-20T20:15:56+02:00",
+      "text": "Ready for review: local://smoke-01/factory/smoke-01@repo:a7740ecff775 at repo@a7740ecff7"
+    },
+    {
+      "at": "2026-12-20T20:34:03+02:00",
+      "text": "Accepted by Andrii Sluka at repo@a7740ecff7: factory work; training module"
+    }
+  ],
+  "meta": {
+    "local": true
+  },
+  "spec_sha256": "e3d5466633fcf4eab043e8f2cd2ac91034c15d416445c870eb471c5cc65f56e9"
+}

@@ -1,0 +1,33 @@
+{
+  "commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "criterion": "AC-2",
+      "summary": "The override returns SQL(\"LPAD(%s, 10, '0') %s\", sql_field, nulls) and drops the `direction` argument, so order=\"position desc\" still sorts ascending (1..10) instead of putting 10 first.",
+      "verified": true
+    },
+    {
+      "severity": "important",
+      "file": "stock_move_position/tests/test_stock_move_position.py",
+      "line": 34,
+      "criterion": "AC-2",
+      "summary": "The new test covers only ascending order. No test searches with order=\"position desc\", which is how the dropped direction got through.",
+      "verified": true
+    }
+  ],
+  "criteria": {
+    "AC-1": "met",
+    "AC-2": "not_met",
+    "AC-3": "met",
+    "AC-4": "met"
+  },
+  "reviewer": "spec",
+  "workspace_commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "accepted": true,
+  "by": "Andrii Sluka",
+  "note": "",
+  "at": "2026-12-20T21:01:09+02:00",
+  "shas": {
+    "repo": "8e72c7846e718bd16b8db8919b7755cb5a7acf05"
+  },
+  "pr": "replay://replay-02/factory/replay-02@repo:8e72c7846e71"
+}

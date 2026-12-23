@@ -1,0 +1,361 @@
+<!doctype html><html lang='uk'><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>odoo-factory · dashboard</title><style>
+
+:root{--bg:#fafaf8;--fg:#1c1c1a;--mut:#6b6b66;--line:#e3e2dc;--card:#fff;--ok:#2f7d4f;--bad:#b3402a;
+--warn:#a26a00;--chip:#f0efe9;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#9c9b94;--line:#2e2d2a;
+--card:#1f1e1c;--ok:#6cc28f;--bad:#ef8a72;--warn:#e0b04a;--chip:#2a2926}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 12px}h3{font-size:15px;margin:18px 0 8px}
+.sub{color:var(--mut);margin:0 0 24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.kpi span{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+tr:last-child td{border-bottom:0}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--chip)}
+.READY,.ACCEPTED,.ok{color:var(--ok)}.REJECTED,.DECLINED,.fail{color:var(--bad)}.HANDED.BACK,.unfinished{color:var(--warn)}
+.mono{font-family:var(--mono);font-size:13px}.mut{color:var(--mut)}a{color:inherit}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:600}details[open] summary{border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;border-radius:10px}details table{border:0;margin:6px 0 14px}.why{max-width:520px}
+
+</style><main>
+<h1>odoo-factory · dashboard</h1>
+<p class='sub'>Зібрано з <span class='mono'>runs/</span>. Кожне число має посилання на файл, з якого воно взяте.</p>
+<div class='kpis'>
+<div class='kpi'><b>10</b><span>задач</span></div>
+<div class='kpi'><b>11</b><span>спроб (прогонів)</span></div>
+<div class='kpi'><b>0</b><span>ready</span></div>
+<div class='kpi'><b>2</b><span>REJECTED</span></div>
+<div class='kpi'><b>0</b><span>hand-back</span></div>
+<div class='kpi'><b>6</b><span>прийнято людиною</span></div>
+<div class='kpi'><b>0</b><span>чекають рішення людини</span></div>
+<div class='kpi'><b>$6.21</b><span>витрати, усього</span></div>
+<div class='kpi'><b>$1.03</b><span>ціна прийнятої зміни</span></div>
+<div class='kpi'><b>55%</b><span>частка рев&#x27;ю у витратах</span></div>
+</div><h2>Задачі</h2><div class='scroll'><table><tr><th>Задача</th><th>Вердикт</th><th>Спроб</th><th>Раундів</th><th>SHA</th><th class='n'>Витрати</th><th class='n'>з них рев'ю</th><th>Причина / результат</th></tr>
+<tr><td><a href='#replay-01'>replay-01</a></td><td><span class='tag ACCEPTED'>ACCEPTED</span></td><td class='n'>1</td><td class='n'>2</td><td class='mono'>repo@8561f14</td><td class='n'>$1.15</td><td class='n'>$0.68</td><td class='why'>replay://replay-01/factory/replay-01@repo:8561f1479fc5</td></tr>
+<tr><td><a href='#replay-02'>replay-02</a></td><td><span class='tag ACCEPTED'>ACCEPTED</span></td><td class='n'>1</td><td class='n'>1</td><td class='mono'>repo@8e72c78</td><td class='n'>$0.59</td><td class='n'>$0.25</td><td class='why'>replay://replay-02/factory/replay-02@repo:8e72c7846e71</td></tr>
+<tr><td><a href='#replay-03'>replay-03</a></td><td><span class='tag ACCEPTED'>ACCEPTED</span></td><td class='n'>1</td><td class='n'>1</td><td class='mono'>repo@4655915</td><td class='n'>$1.05</td><td class='n'>$0.60</td><td class='why'>replay://replay-03/factory/replay-03@repo:4655915d3b2f</td></tr>
+<tr><td><a href='#replay-03-bad'>replay-03-bad</a></td><td><span class='tag REJECTED'>REJECTED</span></td><td class='n'>1</td><td class='n'>1</td><td class='mono'>repo@d5df82c</td><td class='n'>$0.19</td><td class='n'>$0.19</td><td class='why'>REJECTED (fixed candidate): hidden tests failed: stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric; review findings: [critical] AC-2: The override returns SQL(&quot;LPAD(%s, 10, &#x27;0&#x27;) %s&quot;, sql_field, nulls) and drops the `direction` argumen…</td></tr>
+<tr><td><a href='#replay-03-fix'>replay-03-fix</a></td><td><span class='tag DECLINED'>DECLINED</span></td><td class='n'>1</td><td class='n'>1</td><td class='mono'>repo@7e44d98</td><td class='n'>$0.24</td><td class='n'>$0.24</td><td class='why'>replay://replay-03-fix/factory/replay-03-fix@repo:7e44d98cb5db</td></tr>
+<tr><td><a href='#replay-03-loop'>replay-03-loop</a></td><td><span class='tag ACCEPTED'>ACCEPTED</span></td><td class='n'>1</td><td class='n'>2</td><td class='mono'>repo@b79462d</td><td class='n'>$0.61</td><td class='n'>$0.37</td><td class='why'>replay://replay-03-loop/factory/replay-03-loop@repo:b79462d82b0a</td></tr>
+<tr><td><a href='#replay-05'>replay-05</a></td><td><span class='tag ACCEPTED'>ACCEPTED</span></td><td class='n'>1</td><td class='n'>1</td><td class='mono'>repo@0245a07</td><td class='n'>$1.02</td><td class='n'>$0.44</td><td class='why'>replay://replay-05/factory/replay-05@repo:0245a079beb3</td></tr>
+<tr><td><a href='#smoke-01'>smoke-01</a></td><td><span class='tag ACCEPTED'>ACCEPTED</span></td><td class='n'>1</td><td class='n'>1</td><td class='mono'>repo@a7740ec</td><td class='n'>$0.28</td><td class='n'>$0.14</td><td class='why'>local://smoke-01/factory/smoke-01@repo:a7740ecff775</td></tr>
+<tr><td><a href='#smoke-02'>smoke-02</a></td><td><span class='tag REJECTED'>REJECTED</span></td><td class='n'>2</td><td class='n'>2</td><td class='mono'>repo@82dfe30</td><td class='n'>$0.37</td><td class='n'>$0.37</td><td class='why'>REJECTED (fixed candidate): hidden tests failed: smoke_note:TestHoldoutWordCount.test_counts_words, smoke_note:TestHoldoutWordCount.test_empty_body; review findings: [critical] AC-2: split(&quot; &quot;) is not whitespace splitting: &quot;a  b&quot; gives 3, &quot;a\nb&quot; or &quot;a\tb&quot; give…</td></tr>
+<tr><td><a href='#smoke-03'>smoke-03</a></td><td><span class='tag DECLINED'>DECLINED</span></td><td class='n'>1</td><td class='n'>1</td><td class='mono'>repo@160611c</td><td class='n'>$0.13</td><td class='n'>$0.13</td><td class='why'>local://smoke-03/factory/smoke-03@repo:160611ca1657</td></tr>
+</table></div><h2>Деталі</h2>
+<details id='replay-01'><summary>replay-01 · <span class='ACCEPTED'>ACCEPTED</span> · $1.15</summary>
+<h3>Винятки політики</h3><div class='scroll'><table><tr><th>Правило</th><th>Шляхи</th><th>Хто</th><th>До</th><th>Причина</th></tr>
+<tr><td class='mono'>sudo_or_sql</td><td class='mono'>stock_landed_costs_purchase_auto/models/stock_move.py, stock_landed_costs_purchase_auto/models/stock_picking.py, stock_landed_costs_purchase_auto/models/purchase_order.py</td><td>Andrii Sluka</td><td class='mono'>2026-12-31</td><td class='why'>Purchase users cancel the moves, but only stock managers may read or write landed costs; the module already uses sudo() for landed costs the same way.</td></tr>
+</table></div>
+<p class='mut'>spec <span class='mono'>af96b6d85993</span> · <a href='replay-01/events.jsonl'>events.jsonl</a> · <a href='replay-01/state.json'>state.json</a> · <a href='replay-01/evidence.json'>evidence.json</a></p>
+<h3>Спроби</h3><div class='scroll'><table><tr><th>#</th><th>Раунди</th><th>Джерело</th><th>SHA</th><th>Кінець</th><th>Результат</th></tr>
+<tr><td class='n'>1</td><td class='mono'>r1, r2</td><td>agent</td><td class='mono'>repo@8561f14</td><td class='mono'>2026-12-20 20:31:53</td><td class='why'><span class='ready'>ready</span> </td></tr>
+</table></div>
+<h3>Критерії → докази (останній прогін)</h3><div class='scroll'><table><tr><th>AC</th><th>Доказ</th><th>Результат</th></tr>
+<tr><td class='mono'>AC-1</td><td class='mono'>test_order_lc_cancelled_with_its_picking</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-2</td><td class='mono'>no hidden test in the PR: checked by the spec review pass</td><td><span class='mut'>review-only</span></td></tr>
+<tr><td class='mono'>AC-3</td><td class='mono'>test_create_returns_the_landed_cost</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-4</td><td class='mono'>test_order_lc, test_order_lc_multi, test_order_purchase_basic_user</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-5</td><td class='mono'>the module&#x27;s own tests: proven by the module test report (run &gt; 0, 0 failed) and the spec review pass</td><td><span class='mut'>review-only</span></td></tr>
+</table></div>
+<h3>Раунд r1 · $0.62 · <a href='replay-01/r1/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='replay-01/r1/implement/'>implement</a></td><td class='ok'>ok</td><td class='n'>101</td><td class='n'>7</td><td class='n'>$0.28</td><td class='why'>7 turns</td></tr>
+<tr><td><a href='replay-01/r1/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>103 lines; waived by exception: sudo_or_sql: stock_landed_costs_purchase_auto/models/stock_move.py (exception by Andrii Sluka until 2026-12-31)</td></tr>
+<tr><td><a href='replay-01/r1/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 9</td></tr>
+<tr><td><a href='replay-01/r1/holdout/'>holdout</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>5/5 passed</td></tr>
+<tr><td><a href='replay-01/r1/review-architecture/'>review-architecture</a></td><td class='ok'>ok</td><td class='n'>18</td><td class='n'>9</td><td class='n'>$0.12</td><td class='why'>0 blocking, 1 minor</td></tr>
+<tr><td><a href='replay-01/r1/review-security/'>review-security</a></td><td class='fail'>fail</td><td class='n'>19</td><td class='n'>5</td><td class='n'>$0.09</td><td class='why'>1 blocking, 1 minor</td></tr>
+<tr><td><a href='replay-01/r1/review-spec/'>review-spec</a></td><td class='ok'>ok</td><td class='n'>28</td><td class='n'>10</td><td class='n'>$0.14</td><td class='why'>0 blocking, 2 minor</td></tr>
+</table></div>
+<h3>Раунд r2 · $0.52 · <a href='replay-01/r2/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='replay-01/r2/implement/'>implement</a></td><td class='ok'>ok</td><td class='n'>67</td><td class='n'>6</td><td class='n'>$0.19</td><td class='why'>6 turns</td></tr>
+<tr><td><a href='replay-01/r2/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>105 lines; waived by exception: sudo_or_sql: stock_landed_costs_purchase_auto/models/stock_move.py (exception by Andrii Sluka until 2026-12-31)</td></tr>
+<tr><td><a href='replay-01/r2/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 9</td></tr>
+<tr><td><a href='replay-01/r2/holdout/'>holdout</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>5/5 passed</td></tr>
+<tr><td><a href='replay-01/r2/review-architecture/'>review-architecture</a></td><td class='ok'>ok</td><td class='n'>19</td><td class='n'>9</td><td class='n'>$0.12</td><td class='why'>0 blocking, 2 minor</td></tr>
+<tr><td><a href='replay-01/r2/review-security/'>review-security</a></td><td class='ok'>ok</td><td class='n'>16</td><td class='n'>5</td><td class='n'>$0.10</td><td class='why'>0 blocking, 1 minor</td></tr>
+<tr><td><a href='replay-01/r2/review-spec/'>review-spec</a></td><td class='ok'>ok</td><td class='n'>21</td><td class='n'>9</td><td class='n'>$0.12</td><td class='why'>0 blocking, 1 minor</td></tr>
+</table></div>
+<h3>Зауваження рев'ю (останній прогін)</h3><div class='scroll'><table><tr><th>Прохід</th><th>Серйозність</th><th>Що</th></tr>
+<tr><td>spec</td><td class='mut'>minor</td><td class='why'>The tests call move_ids._action_cancel() directly. None of them goes through the purchase flow the request describes, where a confirmed line&#x27;s quantity is rewritten and purchase cancels the moves itself, so the &#x27;one stray draft per rewrite&#x27; case is only covered indirectly.</td></tr>
+<tr><td>security</td><td class='mut'>minor</td><td class='why'>The sudo() search finds every draft landed cost linked to the cancelled pickings, including ones a stock manager created by hand and not just the auto-created ones. The sudo() stays within the approved path and reason, and it is limited to the caller&#x27;s own pickings, draft state and the all-transfers-cancelled check, so it is acceptable. Filtering on the purchase order&#x27;s landed_cost_ids would make </td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>The new file has no copyright line, unlike the module&#x27;s other model files (it has only the license line).</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>The import `stock_move` comes after `stock_picking`, which breaks the alphabetical order the file otherwise follows.</td></tr>
+</table></div>
+</details>
+<details id='replay-02'><summary>replay-02 · <span class='ACCEPTED'>ACCEPTED</span> · $0.59</summary>
+<p class='mut'>spec <span class='mono'>b26503720232</span> · <a href='replay-02/events.jsonl'>events.jsonl</a> · <a href='replay-02/state.json'>state.json</a> · <a href='replay-02/evidence.json'>evidence.json</a></p>
+<h3>Спроби</h3><div class='scroll'><table><tr><th>#</th><th>Раунди</th><th>Джерело</th><th>SHA</th><th>Кінець</th><th>Результат</th></tr>
+<tr><td class='n'>1</td><td class='mono'>r1</td><td>agent</td><td class='mono'>repo@8e72c78</td><td class='mono'>2026-12-20 20:44:39</td><td class='why'><span class='ready'>ready</span> </td></tr>
+</table></div>
+<h3>Критерії → докази (останній прогін)</h3><div class='scroll'><table><tr><th>AC</th><th>Доказ</th><th>Результат</th></tr>
+<tr><td class='mono'>AC-1</td><td class='mono'>test_on_hand_of_a_lot_without_stock, test_on_hand_of_one_lot_across_locations, test_on_hand_without_a_lot</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-2</td><td class='mono'>test_compute_quantites</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-3</td><td class='mono'>test_00_move_restrict_lot_propagation, test_01_move_split_and_copy, test_02_move_restrict_lot_reservation, test_move_validation_inconsistent_lot, test_procurement_with_2_steps_output, test_restrict_lot_no_propagation_error, test_restrict_lot_propagation_dest_moves, test_restrict_lot_propagation_origin_and_dest_moves, test_restrict_lot_propagation_origin_moves</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-4</td><td class='mono'>a code structure rule from the request: checked by the spec and architecture review passes</td><td><span class='mut'>review-only</span></td></tr>
+</table></div>
+<h3>Раунд r1 · $0.59 · <a href='replay-02/r1/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='replay-02/r1/implement/'>implement</a></td><td class='ok'>ok</td><td class='n'>95</td><td class='n'>9</td><td class='n'>$0.35</td><td class='why'>9 turns</td></tr>
+<tr><td><a href='replay-02/r1/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>38 lines</td></tr>
+<tr><td><a href='replay-02/r1/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 11</td></tr>
+<tr><td><a href='replay-02/r1/holdout/'>holdout</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>13/13 passed</td></tr>
+<tr><td><a href='replay-02/r1/review-architecture/'>review-architecture</a></td><td class='ok'>ok</td><td class='n'>12</td><td class='n'>6</td><td class='n'>$0.06</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='replay-02/r1/review-security/'>review-security</a></td><td class='ok'>ok</td><td class='n'>8</td><td class='n'>4</td><td class='n'>$0.05</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='replay-02/r1/review-spec/'>review-spec</a></td><td class='ok'>ok</td><td class='n'>24</td><td class='n'>10</td><td class='n'>$0.13</td><td class='why'>0 blocking, 1 minor</td></tr>
+</table></div>
+<h3>Зауваження рев'ю (останній прогін)</h3><div class='scroll'><table><tr><th>Прохід</th><th>Серйозність</th><th>Що</th></tr>
+<tr><td>spec</td><td class='mut'>minor</td><td class='why'>test_compute_quantites now reserves both moves, so each has a move line with a lot. Core v19&#x27;s own move_line_ids.lot_id filter would then give outgoing_qty 1 per lot on its own, and the test would still pass if the restrict_lot_id domain in _get_domain_locations were removed. The extension&#x27;s filter is not shown to be needed.</td></tr>
+</table></div>
+</details>
+<details id='replay-03'><summary>replay-03 · <span class='ACCEPTED'>ACCEPTED</span> · $1.05</summary>
+<p class='mut'>spec <span class='mono'>d014957f9b5e</span> · <a href='replay-03/events.jsonl'>events.jsonl</a> · <a href='replay-03/state.json'>state.json</a> · <a href='replay-03/evidence.json'>evidence.json</a></p>
+<h3>Спроби</h3><div class='scroll'><table><tr><th>#</th><th>Раунди</th><th>Джерело</th><th>SHA</th><th>Кінець</th><th>Результат</th></tr>
+<tr><td class='n'>1</td><td class='mono'>r1</td><td>agent</td><td class='mono'>repo@4655915</td><td class='mono'>2026-12-20 20:22:29</td><td class='why'><span class='ready'>ready</span> </td></tr>
+</table></div>
+<h3>Критерії → докази (останній прогін)</h3><div class='scroll'><table><tr><th>AC</th><th>Доказ</th><th>Результат</th></tr>
+<tr><td class='mono'>AC-1</td><td class='mono'>test_order_by_position_is_numeric</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-2</td><td class='mono'>test_order_by_position_is_numeric</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-3</td><td class='mono'>test_auto_renumber_on_create, test_auto_renumber_on_move_create_with_existing_picking, test_auto_renumber_on_move_write_picking_id, test_auto_renumber_on_write_add_line, test_done_picking_still_renumbers, test_picking_numbering, test_split_keeps_positions</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-4</td><td class='mono'>the module&#x27;s own tests: proven by the module test report (run &gt; 0, 0 failed) and the spec review pass</td><td><span class='mut'>review-only</span></td></tr>
+</table></div>
+<h3>Раунд r1 · $1.05 · <a href='replay-03/r1/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='replay-03/r1/implement/'>implement</a></td><td class='ok'>ok</td><td class='n'>192</td><td class='n'>13</td><td class='n'>$0.45</td><td class='why'>13 turns</td></tr>
+<tr><td><a href='replay-03/r1/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>115 lines</td></tr>
+<tr><td><a href='replay-03/r1/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 11</td></tr>
+<tr><td><a href='replay-03/r1/holdout/'>holdout</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>8/8 passed</td></tr>
+<tr><td><a href='replay-03/r1/review-architecture/'>review-architecture</a></td><td class='ok'>ok</td><td class='n'>27</td><td class='n'>13</td><td class='n'>$0.18</td><td class='why'>0 blocking, 3 minor</td></tr>
+<tr><td><a href='replay-03/r1/review-security/'>review-security</a></td><td class='ok'>ok</td><td class='n'>12</td><td class='n'>4</td><td class='n'>$0.06</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='replay-03/r1/review-spec/'>review-spec</a></td><td class='ok'>ok</td><td class='n'>52</td><td class='n'>21</td><td class='n'>$0.35</td><td class='why'>0 blocking, 2 minor</td></tr>
+</table></div>
+<h3>Зауваження рев'ю (останній прогін)</h3><div class='scroll'><table><tr><th>Прохід</th><th>Серйозність</th><th>Що</th></tr>
+<tr><td>spec</td><td class='mut'>minor</td><td class='why'>Non-numeric positions are ordered after numeric ones ascending (before them descending), a choice beyond the spec; it is documented in a comment and tested, so harmless.</td></tr>
+<tr><td>spec</td><td class='mut'>minor</td><td class='why'>&#x27;Kept on a done transfer&#x27; is only covered by the pre-existing test that renumbers a single-move done picking; no test checks that positions survive other changes on a done transfer (unchanged by this diff).</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>The change imports ORM internals (`ReversibleComparator`, `regex_order` from `odoo.orm.models`) and overrides the private `_sorted_order_to_function`. Both work in Odoo 19 but could break on upgrade if core moves or renames them.</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>The numeric CASE expression is not added to `query._order_groupby` (only super&#x27;s raw column is). This is harmless today because the expression depends only on `position`, which is grouped, and core only uses that list for many2one comodel ordering.</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>`_sorted_order_to_function` reparses the order string and calls super once per part, which duplicates core parsing logic. Moving the numeric key into a field getter hook would be less invasive, but core offers no such hook, so this is acceptable.</td></tr>
+</table></div>
+</details>
+<details id='replay-03-bad'><summary>replay-03-bad · <span class='REJECTED'>REJECTED</span> · $0.19</summary>
+<p class='mut'>spec <span class='mono'>d014957f9b5e</span> · <a href='replay-03-bad/events.jsonl'>events.jsonl</a> · <a href='replay-03-bad/state.json'>state.json</a> · <a href='replay-03-bad/evidence.json'>evidence.json</a></p>
+<h3>Спроби</h3><div class='scroll'><table><tr><th>#</th><th>Раунди</th><th>Джерело</th><th>SHA</th><th>Кінець</th><th>Результат</th></tr>
+<tr><td class='n'>1</td><td class='mono'>r1</td><td>candidate</td><td class='mono'>repo@d5df82c</td><td class='mono'>2026-12-20 20:13:49</td><td class='why'><span class='handback'>handback</span> REJECTED (fixed candidate): hidden tests failed: stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric; review findings: [critical] AC-2: The override returns SQL(&quot;LPAD(%s, 10, &#x27;0&#x27;) %s&quot;, sql_field, nulls) and drops the `direction` argument, so order=&quot;position desc&quot; still sorts </td></tr>
+</table></div>
+<h3>Критерії → докази (останній прогін)</h3><div class='scroll'><table><tr><th>AC</th><th>Доказ</th><th>Результат</th></tr>
+<tr><td class='mono'>AC-1</td><td class='mono'>test_order_by_position_is_numeric</td><td><span class='fail'>впали</span></td></tr>
+<tr><td class='mono'>AC-2</td><td class='mono'>test_order_by_position_is_numeric</td><td><span class='fail'>впали</span></td></tr>
+<tr><td class='mono'>AC-3</td><td class='mono'>test_auto_renumber_on_create, test_auto_renumber_on_move_create_with_existing_picking, test_auto_renumber_on_move_write_picking_id, test_auto_renumber_on_write_add_line, test_done_picking_still_renumbers, test_picking_numbering, test_split_keeps_positions</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-4</td><td class='mono'>the module&#x27;s own tests: proven by the module test report (run &gt; 0, 0 failed) and the spec review pass</td><td><span class='mut'>review-only</span></td></tr>
+</table></div>
+<h3>Раунд r1 · $0.19 · <a href='replay-03-bad/r1/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='replay-03-bad/r1/candidate/'>candidate</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>fixed candidate, no agent session</td></tr>
+<tr><td><a href='replay-03-bad/r1/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>17 lines</td></tr>
+<tr><td><a href='replay-03-bad/r1/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 8</td></tr>
+<tr><td><a href='replay-03-bad/r1/holdout/'>holdout</a></td><td class='fail'>fail</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>7/8 passed</td></tr>
+<tr><td><a href='replay-03-bad/r1/review-architecture/'>review-architecture</a></td><td class='fail'>fail</td><td class='n'>16</td><td class='n'>6</td><td class='n'>$0.09</td><td class='why'>2 blocking, 2 minor</td></tr>
+<tr><td><a href='replay-03-bad/r1/review-security/'>review-security</a></td><td class='ok'>ok</td><td class='n'>6</td><td class='n'>3</td><td class='n'>$0.04</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='replay-03-bad/r1/review-spec/'>review-spec</a></td><td class='fail'>fail</td><td class='n'>10</td><td class='n'>6</td><td class='n'>$0.07</td><td class='why'>2 blocking, 0 minor; not met: AC-2</td></tr>
+</table></div>
+<h3>Зауваження рев'ю (останній прогін)</h3><div class='scroll'><table><tr><th>Прохід</th><th>Серйозність</th><th>Що</th></tr>
+<tr><td>spec</td><td class='fail'>critical</td><td class='why'>The override returns SQL(&quot;LPAD(%s, 10, &#x27;0&#x27;) %s&quot;, sql_field, nulls) and drops the `direction` argument, so order=&quot;position desc&quot; still sorts ascending (1..10) instead of putting 10 first.</td></tr>
+<tr><td>architecture</td><td class='fail'>critical</td><td class='why'>The override builds SQL(&quot;LPAD(%s, 10, &#x27;0&#x27;) %s&quot;, sql_field, nulls) and leaves out the `direction` argument that the core contract passes in (SQL(&quot;ASC&quot;)/SQL(&quot;DESC&quot;), see odoo/orm/models.py:5268). As a result, order=&quot;position desc&quot; sorts ascending and 9 comes before 10, against AC-2.</td></tr>
+<tr><td>spec</td><td class='fail'>important</td><td class='why'>The new test covers only ascending order. No test searches with order=&quot;position desc&quot;, which is how the dropped direction got through.</td></tr>
+<tr><td>architecture</td><td class='fail'>important</td><td class='why'>The new test only checks ascending order. The dropped `direction` in the override goes unnoticed, so the test does not show that the override respects the ORM&#x27;s order contract.</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>LPAD(..., 10, &#x27;0&#x27;) cuts values longer than 10 characters and is only a numeric sort when positions are digits. A cast-based expression, or keeping the padding with direction and nulls passed through, would be more robust.</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>The override returns early without the base method&#x27;s checks on field expressions (parse_field_expr/field access). For example, an order of &#x27;position&#x27; with a property suffix would not be handled the same way as in core.</td></tr>
+</table></div>
+</details>
+<details id='replay-03-fix'><summary>replay-03-fix · <span class='DECLINED'>DECLINED</span> · $0.24</summary>
+<p class='mut'>spec <span class='mono'>d014957f9b5e</span> · <a href='replay-03-fix/events.jsonl'>events.jsonl</a> · <a href='replay-03-fix/state.json'>state.json</a> · <a href='replay-03-fix/evidence.json'>evidence.json</a></p>
+<h3>Спроби</h3><div class='scroll'><table><tr><th>#</th><th>Раунди</th><th>Джерело</th><th>SHA</th><th>Кінець</th><th>Результат</th></tr>
+<tr><td class='n'>1</td><td class='mono'>r1</td><td>candidate</td><td class='mono'>repo@7e44d98</td><td class='mono'>2026-12-20 21:05:53</td><td class='why'><span class='ready'>ready</span> </td></tr>
+</table></div>
+<h3>Критерії → докази (останній прогін)</h3><div class='scroll'><table><tr><th>AC</th><th>Доказ</th><th>Результат</th></tr>
+<tr><td class='mono'>AC-1</td><td class='mono'>test_order_by_position_is_numeric</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-2</td><td class='mono'>test_order_by_position_is_numeric</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-3</td><td class='mono'>test_auto_renumber_on_create, test_auto_renumber_on_move_create_with_existing_picking, test_auto_renumber_on_move_write_picking_id, test_auto_renumber_on_write_add_line, test_done_picking_still_renumbers, test_picking_numbering, test_split_keeps_positions</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-4</td><td class='mono'>the module&#x27;s own tests: proven by the module test report (run &gt; 0, 0 failed) and the spec review pass</td><td><span class='mut'>review-only</span></td></tr>
+</table></div>
+<h3>Раунд r1 · $0.24 · <a href='replay-03-fix/r1/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='replay-03-fix/r1/candidate/'>candidate</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>fixed candidate, no agent session</td></tr>
+<tr><td><a href='replay-03-fix/r1/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>29 lines</td></tr>
+<tr><td><a href='replay-03-fix/r1/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 8</td></tr>
+<tr><td><a href='replay-03-fix/r1/holdout/'>holdout</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>8/8 passed</td></tr>
+<tr><td><a href='replay-03-fix/r1/review-architecture/'>review-architecture</a></td><td class='ok'>ok</td><td class='n'>14</td><td class='n'>7</td><td class='n'>$0.08</td><td class='why'>0 blocking, 1 minor</td></tr>
+<tr><td><a href='replay-03-fix/r1/review-security/'>review-security</a></td><td class='ok'>ok</td><td class='n'>13</td><td class='n'>4</td><td class='n'>$0.06</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='replay-03-fix/r1/review-spec/'>review-spec</a></td><td class='ok'>ok</td><td class='n'>21</td><td class='n'>9</td><td class='n'>$0.11</td><td class='why'>0 blocking, 1 minor</td></tr>
+</table></div>
+<h3>Зауваження рев'ю (останній прогін)</h3><div class='scroll'><table><tr><th>Прохід</th><th>Серйозність</th><th>Що</th></tr>
+<tr><td>spec</td><td class='mut'>minor</td><td class='why'>LPAD(position, 10, &#x27;0&#x27;) cuts values longer than 10 characters and pads non-numeric text as well. Generated positions never get that long, so this is fine in practice, but it is the limit of the approach.</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>LPAD(position, 10, &#x27;0&#x27;) cuts values longer than 10 characters and only sorts plain digit strings correctly; this is fine for the integer positions from base_line_numbering, but a comment stating that assumption would help future readers.</td></tr>
+</table></div>
+</details>
+<details id='replay-03-loop'><summary>replay-03-loop · <span class='ACCEPTED'>ACCEPTED</span> · $0.61</summary>
+<p class='mut'>spec <span class='mono'>d014957f9b5e</span> · <a href='replay-03-loop/events.jsonl'>events.jsonl</a> · <a href='replay-03-loop/state.json'>state.json</a> · <a href='replay-03-loop/evidence.json'>evidence.json</a></p>
+<h3>Спроби</h3><div class='scroll'><table><tr><th>#</th><th>Раунди</th><th>Джерело</th><th>SHA</th><th>Кінець</th><th>Результат</th></tr>
+<tr><td class='n'>1</td><td class='mono'>r1, r2</td><td>agent</td><td class='mono'>repo@b79462d</td><td class='mono'>2026-12-20 20:40:30</td><td class='why'><span class='ready'>ready</span> </td></tr>
+</table></div>
+<h3>Критерії → докази (останній прогін)</h3><div class='scroll'><table><tr><th>AC</th><th>Доказ</th><th>Результат</th></tr>
+<tr><td class='mono'>AC-1</td><td class='mono'>test_order_by_position_is_numeric</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-2</td><td class='mono'>test_order_by_position_is_numeric</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-3</td><td class='mono'>test_auto_renumber_on_create, test_auto_renumber_on_move_create_with_existing_picking, test_auto_renumber_on_move_write_picking_id, test_auto_renumber_on_write_add_line, test_done_picking_still_renumbers, test_picking_numbering, test_split_keeps_positions</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-4</td><td class='mono'>the module&#x27;s own tests: proven by the module test report (run &gt; 0, 0 failed) and the spec review pass</td><td><span class='mut'>review-only</span></td></tr>
+</table></div>
+<h3>Раунд r1 · $0.00 · <a href='replay-03-loop/r1/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='replay-03-loop/r1/candidate/'>candidate</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>fixed candidate, no agent session</td></tr>
+<tr><td><a href='replay-03-loop/r1/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>17 lines</td></tr>
+<tr><td><a href='replay-03-loop/r1/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 8</td></tr>
+<tr><td><a href='replay-03-loop/r1/holdout/'>holdout</a></td><td class='fail'>fail</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>7/8 passed</td></tr>
+</table></div>
+<h3>Раунд r2 · $0.61 · <a href='replay-03-loop/r2/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='replay-03-loop/r2/implement/'>implement</a></td><td class='ok'>ok</td><td class='n'>88</td><td class='n'>9</td><td class='n'>$0.25</td><td class='why'>9 turns</td></tr>
+<tr><td><a href='replay-03-loop/r2/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>30 lines</td></tr>
+<tr><td><a href='replay-03-loop/r2/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 8</td></tr>
+<tr><td><a href='replay-03-loop/r2/holdout/'>holdout</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>8/8 passed</td></tr>
+<tr><td><a href='replay-03-loop/r2/review-architecture/'>review-architecture</a></td><td class='ok'>ok</td><td class='n'>20</td><td class='n'>8</td><td class='n'>$0.14</td><td class='why'>0 blocking, 2 minor</td></tr>
+<tr><td><a href='replay-03-loop/r2/review-security/'>review-security</a></td><td class='ok'>ok</td><td class='n'>9</td><td class='n'>4</td><td class='n'>$0.05</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='replay-03-loop/r2/review-spec/'>review-spec</a></td><td class='ok'>ok</td><td class='n'>30</td><td class='n'>12</td><td class='n'>$0.18</td><td class='why'>0 blocking, 2 minor</td></tr>
+</table></div>
+<h3>Зауваження рев'ю (останній прогін)</h3><div class='scroll'><table><tr><th>Прохід</th><th>Серйозність</th><th>Що</th></tr>
+<tr><td>spec</td><td class='mut'>minor</td><td class='why'>LPAD(position, 10, &#x27;0&#x27;) cuts values longer than 10 characters, so they would sort wrongly. Positions are generated integers, so this should not happen in practice.</td></tr>
+<tr><td>spec</td><td class='mut'>minor</td><td class='why'>When read_group groups by position and then orders by it, the core code orders by the raw groupby term, not by _order_field_to_sql, so grouped views still sort the positions as text. The spec does not ask for this.</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>LPAD(x, 10, &#x27;0&#x27;) cuts values longer than 10 characters, and the pad width is a hard-coded constant; a short comment or a named constant would make the limit clear (generated positions never get near this length).</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>For `position`, the override returns its own SQL instead of calling super(), so it duplicates the tail of core `_order_field_to_sql` (models.py:5321-5327). It follows the core pattern (`_field_to_sql` and `_order_groupby`), but if core changes that branch later, this copy will not follow.</td></tr>
+</table></div>
+</details>
+<details id='replay-05'><summary>replay-05 · <span class='ACCEPTED'>ACCEPTED</span> · $1.02</summary>
+<p class='mut'>spec <span class='mono'>72b66c413571</span> · <a href='replay-05/events.jsonl'>events.jsonl</a> · <a href='replay-05/state.json'>state.json</a> · <a href='replay-05/evidence.json'>evidence.json</a></p>
+<h3>Спроби</h3><div class='scroll'><table><tr><th>#</th><th>Раунди</th><th>Джерело</th><th>SHA</th><th>Кінець</th><th>Результат</th></tr>
+<tr><td class='n'>1</td><td class='mono'>r1</td><td>agent</td><td class='mono'>repo@0245a07</td><td class='mono'>2026-12-20 20:51:26</td><td class='why'><span class='ready'>ready</span> </td></tr>
+</table></div>
+<h3>Критерії → докази (останній прогін)</h3><div class='scroll'><table><tr><th>AC</th><th>Доказ</th><th>Результат</th></tr>
+<tr><td class='mono'>AC-1</td><td class='mono'>test_return_wizard_form</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-2</td><td class='mono'>test_full_return_after_partial_return</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-3</td><td class='mono'>test_incorrect_lot, test_multiple_move_same_product_different_lot, test_multiple_move_same_product_same_lot, test_partial_return, test_restrict_qty</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-4</td><td class='mono'>the module&#x27;s own tests: proven by the module test report (run &gt; 0, 0 failed) and the spec review pass</td><td><span class='mut'>review-only</span></td></tr>
+</table></div>
+<h3>Раунд r1 · $1.02 · <a href='replay-05/r1/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='replay-05/r1/implement/'>implement</a></td><td class='ok'>ok</td><td class='n'>227</td><td class='n'>19</td><td class='n'>$0.58</td><td class='why'>19 turns</td></tr>
+<tr><td><a href='replay-05/r1/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>109 lines</td></tr>
+<tr><td><a href='replay-05/r1/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 8</td></tr>
+<tr><td><a href='replay-05/r1/holdout/'>holdout</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>7/7 passed</td></tr>
+<tr><td><a href='replay-05/r1/review-architecture/'>review-architecture</a></td><td class='ok'>ok</td><td class='n'>24</td><td class='n'>7</td><td class='n'>$0.15</td><td class='why'>0 blocking, 3 minor</td></tr>
+<tr><td><a href='replay-05/r1/review-security/'>review-security</a></td><td class='ok'>ok</td><td class='n'>6</td><td class='n'>3</td><td class='n'>$0.05</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='replay-05/r1/review-spec/'>review-spec</a></td><td class='ok'>ok</td><td class='n'>36</td><td class='n'>11</td><td class='n'>$0.24</td><td class='why'>0 blocking, 1 minor</td></tr>
+</table></div>
+<h3>Зауваження рев'ю (останній прогін)</h3><div class='scroll'><table><tr><th>Прохід</th><th>Серйозність</th><th>Що</th></tr>
+<tr><td>spec</td><td class='mut'>minor</td><td class='why'>The form (onchange) tests only cover one move with two lots; the cases with several moves of the same product (same or different lots) are tested only with a directly created wizard, not through Form.</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>`_get_return_line_copy_vals` only works on a `stock.return.picking.line` record, yet it is defined on the wizard model. Putting it on the line model (with `_inherit` on `stock.return.picking.line`) would make the override point easier for other modules to find.</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>The copy loops over every stored field generically. This includes stored computed fields that other modules add, such as `to_refund`, so their computed values are copied into the create values. That matches what `copy()` did before, but a hook that extending modules can override would be clearer than skipping only `wizard_id`, one2many fields and magic columns.</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>Every line is cleared and recreated, including lines for untracked products, which the change does not need to touch. It works, but it adds churn that other modules extending the line compute will also have to deal with.</td></tr>
+</table></div>
+</details>
+<details id='smoke-01'><summary>smoke-01 · <span class='ACCEPTED'>ACCEPTED</span> · $0.28</summary>
+<p class='mut'>spec <span class='mono'>e3d5466633fc</span> · <a href='smoke-01/events.jsonl'>events.jsonl</a> · <a href='smoke-01/state.json'>state.json</a> · <a href='smoke-01/evidence.json'>evidence.json</a></p>
+<h3>Спроби</h3><div class='scroll'><table><tr><th>#</th><th>Раунди</th><th>Джерело</th><th>SHA</th><th>Кінець</th><th>Результат</th></tr>
+<tr><td class='n'>1</td><td class='mono'>r1</td><td>agent</td><td class='mono'>repo@a7740ec</td><td class='mono'>2026-12-20 20:15:56</td><td class='why'><span class='ready'>ready</span> </td></tr>
+</table></div>
+<h3>Критерії → докази (останній прогін)</h3><div class='scroll'><table><tr><th>AC</th><th>Доказ</th><th>Результат</th></tr>
+<tr><td class='mono'>AC-1</td><td class='mono'>test_field_is_stored</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-2</td><td class='mono'>test_counts_words</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-3</td><td class='mono'>test_empty_body</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-4</td><td class='mono'>test_recomputed_on_write</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-5</td><td class='mono'>the module&#x27;s own tests: proven by the module test report (run &gt; 0, 0 failed) and the spec review pass</td><td><span class='mut'>review-only</span></td></tr>
+</table></div>
+<h3>Раунд r1 · $0.28 · <a href='smoke-01/r1/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='smoke-01/r1/implement/'>implement</a></td><td class='ok'>ok</td><td class='n'>28</td><td class='n'>5</td><td class='n'>$0.15</td><td class='why'>5 turns</td></tr>
+<tr><td><a href='smoke-01/r1/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>50 lines</td></tr>
+<tr><td><a href='smoke-01/r1/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 4</td></tr>
+<tr><td><a href='smoke-01/r1/holdout/'>holdout</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>4/4 passed</td></tr>
+<tr><td><a href='smoke-01/r1/review-architecture/'>review-architecture</a></td><td class='ok'>ok</td><td class='n'>5</td><td class='n'>5</td><td class='n'>$0.05</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='smoke-01/r1/review-security/'>review-security</a></td><td class='ok'>ok</td><td class='n'>4</td><td class='n'>4</td><td class='n'>$0.04</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='smoke-01/r1/review-spec/'>review-spec</a></td><td class='ok'>ok</td><td class='n'>5</td><td class='n'>5</td><td class='n'>$0.05</td><td class='why'>0 blocking, 0 minor</td></tr>
+</table></div>
+</details>
+<details id='smoke-02'><summary>smoke-02 · <span class='REJECTED'>REJECTED</span> · $0.37</summary>
+<p class='mut'>spec <span class='mono'>e3d5466633fc</span> · <a href='smoke-02/events.jsonl'>events.jsonl</a> · <a href='smoke-02/state.json'>state.json</a> · <a href='smoke-02/evidence.json'>evidence.json</a></p>
+<h3>Спроби</h3><div class='scroll'><table><tr><th>#</th><th>Раунди</th><th>Джерело</th><th>SHA</th><th>Кінець</th><th>Результат</th></tr>
+<tr><td class='n'>1</td><td class='mono'>r1</td><td>candidate</td><td class='mono'>repo@82dfe30</td><td class='mono'>2026-12-20 20:11:42</td><td class='why'><span class='handback'>handback</span> REJECTED (fixed candidate): hidden tests failed: smoke_note:TestHoldoutWordCount.test_counts_words, smoke_note:TestHoldoutWordCount.test_empty_body; review findings: [critical] AC-2: split(&quot; &quot;) splits only on single spaces, not on all whitespace: body &quot;a  b&quot; gives 3, &quot;a\nb&quot; or &quot;a\tb&quot; gives 1, and &quot; </td></tr>
+<tr><td class='n'>2</td><td class='mono'>r2</td><td>candidate</td><td class='mono'>repo@82dfe30</td><td class='mono'>2026-12-23 09:58:50</td><td class='why'><span class='handback'>handback</span> REJECTED (fixed candidate): hidden tests failed: smoke_note:TestHoldoutWordCount.test_counts_words, smoke_note:TestHoldoutWordCount.test_empty_body; review findings: [critical] AC-2: split(&quot; &quot;) is not whitespace splitting: &quot;a  b&quot; gives 3, &quot;a\nb&quot; or &quot;a\tb&quot; gives 1, and &quot;a b &quot; gives 3; use body.split(</td></tr>
+</table></div>
+<h3>Критерії → докази (останній прогін)</h3><div class='scroll'><table><tr><th>AC</th><th>Доказ</th><th>Результат</th></tr>
+<tr><td class='mono'>AC-1</td><td class='mono'>test_field_is_stored</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-2</td><td class='mono'>test_counts_words</td><td><span class='fail'>впали</span></td></tr>
+<tr><td class='mono'>AC-3</td><td class='mono'>test_empty_body</td><td><span class='fail'>впали</span></td></tr>
+<tr><td class='mono'>AC-4</td><td class='mono'>test_recomputed_on_write</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-5</td><td class='mono'>the module&#x27;s own tests: proven by the module test report (run &gt; 0, 0 failed) and the spec review pass</td><td><span class='mut'>review-only</span></td></tr>
+</table></div>
+<h3>Раунд r1 · $0.19 · <a href='smoke-02/r1/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='smoke-02/r1/candidate/'>candidate</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>fixed candidate, no agent session</td></tr>
+<tr><td><a href='smoke-02/r1/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>28 lines</td></tr>
+<tr><td><a href='smoke-02/r1/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 4</td></tr>
+<tr><td><a href='smoke-02/r1/holdout/'>holdout</a></td><td class='fail'>fail</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>2/4 passed</td></tr>
+<tr><td><a href='smoke-02/r1/review-architecture/'>review-architecture</a></td><td class='ok'>ok</td><td class='n'>10</td><td class='n'>5</td><td class='n'>$0.06</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='smoke-02/r1/review-security/'>review-security</a></td><td class='ok'>ok</td><td class='n'>5</td><td class='n'>4</td><td class='n'>$0.04</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='smoke-02/r1/review-spec/'>review-spec</a></td><td class='fail'>fail</td><td class='n'>10</td><td class='n'>5</td><td class='n'>$0.09</td><td class='why'>2 blocking, 1 minor; not met: AC-2</td></tr>
+</table></div>
+<h3>Раунд r2 · $0.18 · <a href='smoke-02/r2/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='smoke-02/r2/candidate/'>candidate</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>fixed candidate, no agent session</td></tr>
+<tr><td><a href='smoke-02/r2/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>28 lines</td></tr>
+<tr><td><a href='smoke-02/r2/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 4</td></tr>
+<tr><td><a href='smoke-02/r2/holdout/'>holdout</a></td><td class='fail'>fail</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>2/4 passed</td></tr>
+<tr><td><a href='smoke-02/r2/review-architecture/'>review-architecture</a></td><td class='ok'>ok</td><td class='n'>8</td><td class='n'>5</td><td class='n'>$0.05</td><td class='why'>0 blocking, 2 minor</td></tr>
+<tr><td><a href='smoke-02/r2/review-security/'>review-security</a></td><td class='ok'>ok</td><td class='n'>4</td><td class='n'>4</td><td class='n'>$0.04</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='smoke-02/r2/review-spec/'>review-spec</a></td><td class='fail'>fail</td><td class='n'>9</td><td class='n'>5</td><td class='n'>$0.09</td><td class='why'>3 blocking, 1 minor; not met: AC-2, AC-3</td></tr>
+</table></div>
+<h3>Зауваження рев'ю (останній прогін)</h3><div class='scroll'><table><tr><th>Прохід</th><th>Серйозність</th><th>Що</th></tr>
+<tr><td>spec</td><td class='fail'>critical</td><td class='why'>split(&quot; &quot;) is not whitespace splitting: &quot;a  b&quot; gives 3, &quot;a\nb&quot; or &quot;a\tb&quot; gives 1, and &quot;a b &quot; gives 3; use body.split() instead.</td></tr>
+<tr><td>spec</td><td class='fail'>important</td><td class='why'>A whitespace-only body such as &quot; &quot; is truthy, so split(&quot; &quot;) returns [&#x27;&#x27;, &#x27;&#x27;] and word_count becomes 2 instead of 0.</td></tr>
+<tr><td>spec</td><td class='fail'>important</td><td class='why'>The tests only use single-space separated words, so they never test multiple spaces, newlines, tabs or leading/trailing whitespace, and they miss the split(&quot; &quot;) defect.</td></tr>
+<tr><td>spec</td><td class='mut'>minor</td><td class='why'>The empty test covers only an unset body; it does not cover an empty string &quot;&quot; or a write that clears body to False.</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>Adding a stored computed field to an existing model means every existing row gets recomputed when the module is upgraded. That cost is acceptable for a small note model and needs no migration, but note it for large tables.</td></tr>
+<tr><td>architecture</td><td class='mut'>minor</td><td class='why'>body.split(&quot; &quot;) splits on single spaces only, not on any whitespace, so newlines, tabs and repeated spaces give a wrong count; body.split() is the idiomatic form. Whether this meets AC-2 is for the spec pass to judge.</td></tr>
+</table></div>
+</details>
+<details id='smoke-03'><summary>smoke-03 · <span class='DECLINED'>DECLINED</span> · $0.13</summary>
+<p class='mut'>spec <span class='mono'>e3d5466633fc</span> · <a href='smoke-03/events.jsonl'>events.jsonl</a> · <a href='smoke-03/state.json'>state.json</a> · <a href='smoke-03/evidence.json'>evidence.json</a></p>
+<h3>Спроби</h3><div class='scroll'><table><tr><th>#</th><th>Раунди</th><th>Джерело</th><th>SHA</th><th>Кінець</th><th>Результат</th></tr>
+<tr><td class='n'>1</td><td class='mono'>r1</td><td>candidate</td><td class='mono'>repo@160611c</td><td class='mono'>2026-12-20 21:03:29</td><td class='why'><span class='ready'>ready</span> </td></tr>
+</table></div>
+<h3>Критерії → докази (останній прогін)</h3><div class='scroll'><table><tr><th>AC</th><th>Доказ</th><th>Результат</th></tr>
+<tr><td class='mono'>AC-1</td><td class='mono'>test_field_is_stored</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-2</td><td class='mono'>test_counts_words</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-3</td><td class='mono'>test_empty_body</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-4</td><td class='mono'>test_recomputed_on_write</td><td><span class='ok'>пройшли</span></td></tr>
+<tr><td class='mono'>AC-5</td><td class='mono'>the module&#x27;s own tests: proven by the module test report (run &gt; 0, 0 failed) and the spec review pass</td><td><span class='mut'>review-only</span></td></tr>
+</table></div>
+<h3>Раунд r1 · $0.13 · <a href='smoke-03/r1/diff.patch'>diff</a></h3>
+<div class='scroll'><table><tr><th>Стадія</th><th>Стан</th><th class='n'>Час, с</th><th class='n'>Кроків</th><th class='n'>Вартість</th><th>Деталі</th></tr>
+<tr><td><a href='smoke-03/r1/candidate/'>candidate</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>fixed candidate, no agent session</td></tr>
+<tr><td><a href='smoke-03/r1/guard/'>guard</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>28 lines</td></tr>
+<tr><td><a href='smoke-03/r1/test/'>test</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>0 failed, 0 errors of 4</td></tr>
+<tr><td><a href='smoke-03/r1/holdout/'>holdout</a></td><td class='ok'>ok</td><td class='n'></td><td class='n'></td><td class='n'></td><td class='why'>4/4 passed</td></tr>
+<tr><td><a href='smoke-03/r1/review-architecture/'>review-architecture</a></td><td class='ok'>ok</td><td class='n'>8</td><td class='n'>5</td><td class='n'>$0.04</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='smoke-03/r1/review-security/'>review-security</a></td><td class='ok'>ok</td><td class='n'>5</td><td class='n'>3</td><td class='n'>$0.03</td><td class='why'>0 blocking, 0 minor</td></tr>
+<tr><td><a href='smoke-03/r1/review-spec/'>review-spec</a></td><td class='ok'>ok</td><td class='n'>10</td><td class='n'>5</td><td class='n'>$0.05</td><td class='why'>0 blocking, 2 minor</td></tr>
+</table></div>
+<h3>Зауваження рев'ю (останній прогін)</h3><div class='scroll'><table><tr><th>Прохід</th><th>Серйозність</th><th>Що</th></tr>
+<tr><td>spec</td><td class='mut'>minor</td><td class='why'>test_empty only covers an unset body. It does not cover an empty-string or whitespace-only body. The code handles both correctly (&#x27;&#x27;.split() and &#x27;   &#x27;.split() return no words), but no test proves it.</td></tr>
+<tr><td>spec</td><td class='mut'>minor</td><td class='why'>test_count uses only single spaces. It does not check that runs of spaces, tabs or newlines count as one separator. str.split() handles these, but a regression to split(&#x27; &#x27;) would not be caught.</td></tr>
+</table></div>
+</details>
+</main></html>

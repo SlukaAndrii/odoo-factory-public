@@ -1,0 +1,19 @@
+{
+  "commits": {
+    "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "summary": "LPAD(position, 10, '0') cuts values longer than 10 characters and only sorts plain digit strings correctly; this is fine for the integer positions from base_line_numbering, but a comment stating that assumption would help future readers.",
+      "verified": true
+    }
+  ],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "facts": {
+    "sha": {
+      "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+    },
+    "guard_ok": true,
+    "lint_ok": true,
+    "tests": {
+      "has_summary": true,
+      "failed": 0,
+      "errors": 0,
+      "run": 9,
+      "built_sha": {
+        "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+      },
+      "log": "runs/replay-01/r2/test/tests.log",
+      "started": [
+        "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc",
+        "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc_multi",
+        "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_purchase_basic_user",
+        "stock_landed_costs_purchase_auto:TestPurchaseOrderCancel.test_cancel_moves_basic_user",
+        "stock_landed_costs_purchase_auto:TestPurchaseOrderCancel.test_cancel_moves_cancels_landed_cost",
+        "stock_landed_costs_purchase_auto:TestPurchaseOrderCancel.test_cancel_order_cancels_landed_cost",
+        "stock_landed_costs_purchase_auto:TestPurchaseOrderCancel.test_create_returns_landed_cost",
+        "stock_landed_costs_purchase_auto:TestPurchaseOrderCancel.test_landed_cost_with_other_active_picking_stays_draft",
+        "stock_landed_costs_purchase_auto:TestPurchaseOrderCancel.test_multi_picking_cancel_backorder"
+      ],
+      "notes": []
+    },
+    "verdicts": [
+      {
+        "commits": {
+          "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "file": "stock_landed_costs_purchase_auto/tests/test_cancel.py",
+            "line": 19,
+            "criterion": "AC-1",
+            "summary": "The tests call move_ids._action_cancel() directly. None of them goes through the purchase flow the request describes, where a confirmed line's quantity is rewritten and purchase cancels the moves itself, so the 'one stray draft per rewrite' case is only covered indirectly.",
+            "verified": true
+          }
+        ],
+        "criteria": {
+          "AC-1": "met",
+          "AC-2": "met",
+          "AC-3": "met",
+          "AC-4": "met",
+          "AC-5": "met"
+        },
+        "reviewer": "spec",
+        "workspace_commits": {
+          "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+        }
+      },
+      {
+        "commits": {
+          "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "file": "stock_landed_costs_purchase_auto/models/stock_move.py",
+            "line": 18,
+            "summary": "The sudo() search finds every draft landed cost linked to the cancelled pickings, including ones a stock manager created by hand and not just the auto-created ones. The sudo() stays within the approved path and reason, and it is limited to the caller's own pickings, draft state and the all-transfers-cancelled check, so it is acceptable. Filtering on the purchase order's landed_cost_ids would make it narrower still.",
+            "verified": true
+          }
+        ],
+        "criteria": {},
+        "reviewer": "security",
+        "workspace_commits": {
+          "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+        }
+      },
+      {
+        "commits": {
+          "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "file": "stock_landed_costs_purchase_auto/models/stock_move.py",
+            "line": 1,
+            "summary": "The new file has no copyright line, unlike the module's other model files (it has only the license line).",
+            "verified": true
+          },
+          {
+            "severity": "minor",
+            "file": "stock_landed_costs_purchase_auto/models/__init__.py",
+            "line": 6,
+            "summary": "The import `stock_move` comes after `stock_picking`, which breaks the alphabetical order the file otherwise follows.",
+            "verified": true
+          }
+        ],
+        "criteria": {},
+        "reviewer": "architecture",
+        "workspace_commits": {
+          "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+        }
+      }
+    ],
+    "holdouts": {
+      "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_purchase_basic_user": true,
+      "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc": true,
+      "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc_multi": true,
+      "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc_cancelled_with_its_picking": true,
+      "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_create_returns_the_landed_cost": true
+    },
+    "pr": "replay://replay-01/factory/replay-01@repo:8561f1479fc5",
+    "review_passes": [
+      "spec",
+      "security",
+      "architecture"
+    ],
+    "criteria": [
+      "AC-1",
+      "AC-2",
+      "AC-3",
+      "AC-4",
+      "AC-5"
+    ],
+    "holdout_criteria": {
+      "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_purchase_basic_user": [
+        "AC-4"
+      ],
+      "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc": [
+        "AC-4"
+      ],
+      "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc_multi": [
+        "AC-4"
+      ],
+      "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc_cancelled_with_its_picking": [
+        "AC-1"
+      ],
+      "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_create_returns_the_landed_cost": [
+        "AC-3"
+      ]
+    },
+    "review_only": {
+      "AC-2": "no hidden test in the PR: checked by the spec review pass",
+      "AC-5": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    },
+    "require_ac_coverage": true,
+    "disabled": []
+  },
+  "decision": {
+    "ready": true,
+    "missing": []
+  },
+  "rounds": 2,
+  "branch": "factory/replay-01",
+  "repos": [
+    "repo"
+  ],
+  "candidate": false,
+  "criteria_evidence": {
+    "AC-1": {
+      "holdouts": [
+        "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc_cancelled_with_its_picking"
+      ],
+      "passed": true
+    },
+    "AC-2": {
+      "review_only": "no hidden test in the PR: checked by the spec review pass"
+    },
+    "AC-3": {
+      "holdouts": [
+        "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_create_returns_the_landed_cost"
+      ],
+      "passed": true
+    },
+    "AC-4": {
+      "holdouts": [
+        "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc",
+        "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc_multi",
+        "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_purchase_basic_user"
+      ],
+      "passed": true
+    },
+    "AC-5": {
+      "review_only": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    }
+  },
+  "exceptions": [
+    {
+      "rule": "sudo_or_sql",
+      "repo": "repo",
+      "paths": [
+        "stock_landed_costs_purchase_auto/models/stock_move.py",
+        "stock_landed_costs_purchase_auto/models/stock_picking.py",
+        "stock_landed_costs_purchase_auto/models/purchase_order.py"
+      ],
+      "reason": "Purchase users cancel the moves, but only stock managers may read or write landed costs; the module already uses sudo() for landed costs the same way.",
+      "approved_by": "Andrii Sluka",
+      "expires": "2026-12-31",
+      "at": "2026-12-20T20:09:20+02:00"
+    }
+  ],
+  "guard_waived": [
+    "sudo_or_sql: stock_landed_costs_purchase_auto/models/stock_move.py (exception by Andrii Sluka until 2026-12-31)"
+  ],
+  "spec_sha256": "af96b6d859931e2574c2de8c2f51f3c6ccc2414627e2a7a01ce92b7c9fda1d0f"
+}

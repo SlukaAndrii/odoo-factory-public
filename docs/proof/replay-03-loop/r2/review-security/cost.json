@@ -1,0 +1,35 @@
+{
+  "stage": "review-security",
+  "cost_usd": 0.0471978,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4141,
+    "cache_read_input_tokens": 19829,
+    "output_tokens": 504,
+    "output_tokens_details": {
+      "thinking_tokens": 202
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4141,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "num_turns": 4,
+  "duration_ms": 8465,
+  "subtype": "success",
+  "is_error": false,
+  "session_id": "dceee838-7e4a-4826-be61-e7ce88e51d66",
+  "wall_s": 8.8,
+  "timed_out": false,
+  "exit_code": 0,
+  "cost_known": true
+}

@@ -1,0 +1,42 @@
+{
+  "id": "replay-05",
+  "title": "[19.0][FIX] stock_picking_return_lot: avoid copying return lines in onchange",
+  "ai_ready": true,
+  "state": "Done",
+  "origin": "work/replay/replay-05/origin.git",
+  "base": "8a06c01a4e04f0f3f630f51c8d6c3635e25501b7",
+  "notes": [
+    {
+      "at": "2026-12-20T20:04:43+02:00",
+      "text": "spec 72b66c413571 approved by Andrii Sluka"
+    },
+    {
+      "at": "2026-12-20T20:44:39+02:00",
+      "text": "taken by odoo-factory"
+    },
+    {
+      "at": "2026-12-20T20:51:26+02:00",
+      "text": "Ready for review: replay://replay-05/factory/replay-05@repo:0245a079beb3 at repo@0245a079be"
+    },
+    {
+      "at": "2026-12-20T21:01:25+02:00",
+      "text": "Accepted by Andrii Sluka at repo@0245a079be: "
+    }
+  ],
+  "meta": {
+    "replay": true,
+    "repo": "OCA/stock-logistics-workflow",
+    "pr": 2502,
+    "merge": "1cd960e058024f3fc95e4b87ed39d5f603a112e6",
+    "branch": "19.0",
+    "tier": "B",
+    "contamination": false,
+    "deps": [],
+    "holdouts_validated": true,
+    "holdouts_useful": [
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_full_return_after_partial_return",
+      "stock_picking_return_lot:StockPickingReturnLotTest.test_return_wizard_form"
+    ]
+  },
+  "spec_sha256": "72b66c413571a24dee5bfd478679f73a80944c85477a7dc70391f56cda0cd1a9"
+}

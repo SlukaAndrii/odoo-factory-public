@@ -1,0 +1,50 @@
+{
+  "commits": {
+    "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "file": "smoke_note/models/smoke_note.py",
+      "line": 15,
+      "criterion": "AC-2",
+      "summary": "split(\" \") is not whitespace splitting: \"a  b\" gives 3, \"a\\nb\" or \"a\\tb\" gives 1, and \"a b \" gives 3; use body.split() instead.",
+      "verified": true
+    },
+    {
+      "severity": "important",
+      "file": "smoke_note/models/smoke_note.py",
+      "line": 15,
+      "criterion": "AC-3",
+      "summary": "A whitespace-only body such as \" \" is truthy, so split(\" \") returns ['', ''] and word_count becomes 2 instead of 0.",
+      "verified": true
+    },
+    {
+      "severity": "important",
+      "file": "smoke_note/tests/test_word_count.py",
+      "line": 44,
+      "criterion": "AC-2",
+      "summary": "The tests only use single-space separated words, so they never test multiple spaces, newlines, tabs or leading/trailing whitespace, and they miss the split(\" \") defect.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "smoke_note/tests/test_word_count.py",
+      "line": 47,
+      "criterion": "AC-3",
+      "summary": "The empty test covers only an unset body; it does not cover an empty string \"\" or a write that clears body to False.",
+      "verified": true
+    }
+  ],
+  "criteria": {
+    "AC-1": "met",
+    "AC-2": "not_met",
+    "AC-3": "not_met",
+    "AC-4": "met",
+    "AC-5": "met"
+  },
+  "reviewer": "spec",
+  "workspace_commits": {
+    "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+  }
+}

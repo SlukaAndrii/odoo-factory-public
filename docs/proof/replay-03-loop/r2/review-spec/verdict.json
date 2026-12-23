@@ -1,0 +1,31 @@
+{
+  "commits": {
+    "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 54,
+      "summary": "LPAD(position, 10, '0') cuts values longer than 10 characters, so they would sort wrongly. Positions are generated integers, so this should not happen in practice.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 48,
+      "summary": "When read_group groups by position and then orders by it, the core code orders by the raw groupby term, not by _order_field_to_sql, so grouped views still sort the positions as text. The spec does not ask for this.",
+      "verified": true
+    }
+  ],
+  "criteria": {
+    "AC-1": "met",
+    "AC-2": "met",
+    "AC-3": "met",
+    "AC-4": "met"
+  },
+  "reviewer": "spec",
+  "workspace_commits": {
+    "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+  }
+}

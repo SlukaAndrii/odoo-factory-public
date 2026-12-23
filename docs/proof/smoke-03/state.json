@@ -1,0 +1,8 @@
+{
+  "state": "review",
+  "at": "2026-12-20T21:03:29+02:00",
+  "shas": {
+    "repo": "160611ca1657906f67aecd81020d469abd0778f7"
+  },
+  "pr": "local://smoke-03/factory/smoke-03@repo:160611ca1657"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "replay-01",
+  "title": "[19.0][FIX] stock_landed_costs_purchase_auto: cancel the landed cost of a cancelled transfer",
+  "ai_ready": true,
+  "state": "Done",
+  "origin": "work/replay/replay-01/origin.git",
+  "base": "b04c78fc6391bfca005809c8e98da2b048be0338",
+  "notes": [
+    {
+      "at": "2026-12-20T20:03:52+02:00",
+      "text": "spec af96b6d85993 approved by Andrii Sluka"
+    },
+    {
+      "at": "2026-12-20T20:09:20+02:00",
+      "text": "exception: sudo_or_sql lifted in stock_landed_costs_purchase_auto/models/stock_move.py, stock_landed_costs_purchase_auto/models/stock_picking.py, stock_landed_costs_purchase_auto/models/purchase_order.py until 2026-12-31, by Andrii Sluka"
+    },
+    {
+      "at": "2026-12-20T20:22:29+02:00",
+      "text": "taken by odoo-factory"
+    },
+    {
+      "at": "2026-12-20T20:31:53+02:00",
+      "text": "Ready for review: replay://replay-01/factory/replay-01@repo:8561f1479fc5 at repo@8561f1479f"
+    },
+    {
+      "at": "2026-12-20T20:34:34+02:00",
+      "text": "Accepted by Andrii Sluka at repo@8561f1479f: "
+    }
+  ],
+  "meta": {
+    "replay": true,
+    "repo": "OCA/stock-logistics-workflow",
+    "pr": 2554,
+    "merge": "ab924f7dc01b14d731fb5fffc3e74a20fbe46038",
+    "branch": "19.0",
+    "tier": "A",
+    "contamination": false,
+    "deps": [],
+    "holdouts_validated": true,
+    "holdouts_useful": [
+      "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_create_returns_the_landed_cost",
+      "stock_landed_costs_purchase_auto:TestPurchaseOrder.test_order_lc_cancelled_with_its_picking"
+    ]
+  },
+  "spec_sha256": "af96b6d859931e2574c2de8c2f51f3c6ccc2414627e2a7a01ce92b7c9fda1d0f",
+  "exceptions": [
+    {
+      "rule": "sudo_or_sql",
+      "repo": "repo",
+      "paths": [
+        "stock_landed_costs_purchase_auto/models/stock_move.py",
+        "stock_landed_costs_purchase_auto/models/stock_picking.py",
+        "stock_landed_costs_purchase_auto/models/purchase_order.py"
+      ],
+      "reason": "Purchase users cancel the moves, but only stock managers may read or write landed costs; the module already uses sudo() for landed costs the same way.",
+      "approved_by": "Andrii Sluka",
+      "expires": "2026-12-31",
+      "at": "2026-12-20T20:09:20+02:00"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "commits": {
+    "repo": "29612c9770e8ee73c83f1e78e1b06456be46416b"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_landed_costs_purchase_auto/models/__init__.py",
+      "line": 6,
+      "summary": "The new `stock_move` import is added after `stock_picking` rather than in alphabetical order. This is cosmetic only.",
+      "verified": true
+    }
+  ],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "29612c9770e8ee73c83f1e78e1b06456be46416b"
+  }
+}

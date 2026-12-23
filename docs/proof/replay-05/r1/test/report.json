@@ -1,0 +1,21 @@
+{
+  "has_summary": true,
+  "failed": 0,
+  "errors": 0,
+  "run": 8,
+  "built_sha": {
+    "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+  },
+  "log": "runs/replay-05/r1/test/tests.log",
+  "started": [
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_full_return_after_partial_return",
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_incorrect_lot",
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_different_lot",
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_same_lot",
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_partial_return",
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_restrict_qty",
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_return_wizard_form",
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_return_wizard_form_after_full_lot_return"
+  ],
+  "notes": []
+}

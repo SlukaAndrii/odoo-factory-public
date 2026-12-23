@@ -1,0 +1,5 @@
+{
+  "state": "handed_back",
+  "at": "2026-12-20T21:14:04+02:00",
+  "reason": "REJECTED (fixed candidate): hidden tests failed: smoke_note:TestHoldoutWordCount.test_counts_words, smoke_note:TestHoldoutWordCount.test_empty_body"
+}

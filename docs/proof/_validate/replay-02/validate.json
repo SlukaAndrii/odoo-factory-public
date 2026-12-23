@@ -1,0 +1,48 @@
+{
+  "base": {
+    "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_of_one_lot_across_locations": false,
+    "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_of_a_lot_without_stock": false,
+    "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_without_a_lot": true,
+    "stock_restrict_lot:TestRestrictLot.test_00_move_restrict_lot_propagation": true,
+    "stock_restrict_lot:TestRestrictLot.test_01_move_split_and_copy": true,
+    "stock_restrict_lot:TestRestrictLot.test_02_move_restrict_lot_reservation": true,
+    "stock_restrict_lot:TestRestrictLot.test_procurement_with_2_steps_output": true,
+    "stock_restrict_lot:TestRestrictLot.test_compute_quantites": true,
+    "stock_restrict_lot:TestRestrictLot.test_move_validation_inconsistent_lot": true,
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_propagation_dest_moves": true,
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_propagation_origin_moves": true,
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_propagation_origin_and_dest_moves": true,
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_no_propagation_error": true
+  },
+  "merge": {
+    "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_of_one_lot_across_locations": true,
+    "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_of_a_lot_without_stock": true,
+    "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_without_a_lot": true,
+    "stock_restrict_lot:TestRestrictLot.test_00_move_restrict_lot_propagation": true,
+    "stock_restrict_lot:TestRestrictLot.test_01_move_split_and_copy": true,
+    "stock_restrict_lot:TestRestrictLot.test_02_move_restrict_lot_reservation": true,
+    "stock_restrict_lot:TestRestrictLot.test_procurement_with_2_steps_output": true,
+    "stock_restrict_lot:TestRestrictLot.test_compute_quantites": true,
+    "stock_restrict_lot:TestRestrictLot.test_move_validation_inconsistent_lot": true,
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_propagation_dest_moves": true,
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_propagation_origin_moves": true,
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_propagation_origin_and_dest_moves": true,
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_no_propagation_error": true
+  },
+  "useful": {
+    "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_of_one_lot_across_locations": true,
+    "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_of_a_lot_without_stock": true,
+    "stock_restrict_lot:TestHoldoutLotQuantities.test_on_hand_without_a_lot": false,
+    "stock_restrict_lot:TestRestrictLot.test_00_move_restrict_lot_propagation": false,
+    "stock_restrict_lot:TestRestrictLot.test_01_move_split_and_copy": false,
+    "stock_restrict_lot:TestRestrictLot.test_02_move_restrict_lot_reservation": false,
+    "stock_restrict_lot:TestRestrictLot.test_procurement_with_2_steps_output": false,
+    "stock_restrict_lot:TestRestrictLot.test_compute_quantites": false,
+    "stock_restrict_lot:TestRestrictLot.test_move_validation_inconsistent_lot": false,
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_propagation_dest_moves": false,
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_propagation_origin_moves": false,
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_propagation_origin_and_dest_moves": false,
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_no_propagation_error": false
+  },
+  "ok": true
+}

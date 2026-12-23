@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-20T21:14:20+02:00",
+  "task": "smoke-02",
+  "off": [
+    "holdouts",
+    "reviews"
+  ],
+  "result": "review",
+  "verdict": "ACCEPTED BY CHECKS",
+  "reason": "Ready for review: local://smoke-02/factory/smoke-02@repo:82dfe30cb115 at repo@82dfe30cb1",
+  "missing": []
+}

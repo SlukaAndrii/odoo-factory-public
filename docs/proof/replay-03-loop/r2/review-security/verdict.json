@@ -1,0 +1,11 @@
+{
+  "commits": {
+    "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+  },
+  "findings": [],
+  "criteria": {},
+  "reviewer": "security",
+  "workspace_commits": {
+    "repo": "b79462d82b0a0b248c19600ceead479f5bae10d7"
+  }
+}

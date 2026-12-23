@@ -1,0 +1,30 @@
+{
+  "base": {
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_restrict_qty": true,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_incorrect_lot": true,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_partial_return": true,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_full_return_after_partial_return": false,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_different_lot": true,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_same_lot": true,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_return_wizard_form": false
+  },
+  "merge": {
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_restrict_qty": true,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_incorrect_lot": true,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_partial_return": true,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_full_return_after_partial_return": true,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_different_lot": true,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_same_lot": true,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_return_wizard_form": true
+  },
+  "useful": {
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_restrict_qty": false,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_incorrect_lot": false,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_partial_return": false,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_full_return_after_partial_return": true,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_different_lot": false,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_multiple_move_same_product_same_lot": false,
+    "stock_picking_return_lot:StockPickingReturnLotTest.test_return_wizard_form": true
+  },
+  "ok": true
+}

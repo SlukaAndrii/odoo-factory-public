@@ -1,0 +1,19 @@
+{
+  "commits": {
+    "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "smoke_note/models/smoke_note.py",
+      "line": 20,
+      "summary": "Outside the architecture pass, noted for the spec pass: body.split(\" \") splits on single spaces only. Runs of spaces, tabs and newlines give the wrong count; body.split() would count whitespace-separated words correctly.",
+      "verified": true
+    }
+  ],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+  }
+}

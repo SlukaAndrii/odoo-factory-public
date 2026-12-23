@@ -1,0 +1,226 @@
+{
+  "facts": {
+    "sha": {
+      "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+    },
+    "guard_ok": true,
+    "lint_ok": true,
+    "tests": {
+      "has_summary": true,
+      "failed": 0,
+      "errors": 0,
+      "run": 8,
+      "built_sha": {
+        "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+      },
+      "log": "runs/_experiments/no-holdouts/replay-03-bad/r1/test/tests.log",
+      "started": [
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line",
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers",
+        "stock_move_position:TestStockMovePosition.test_order_by_position",
+        "stock_move_position:TestStockMovePosition.test_picking_numbering",
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions"
+      ],
+      "notes": []
+    },
+    "verdicts": [
+      {
+        "commits": {
+          "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+        },
+        "findings": [
+          {
+            "severity": "critical",
+            "file": "stock_move_position/models/stock_move.py",
+            "line": 53,
+            "criterion": "AC-2",
+            "summary": "The override returns SQL(\"LPAD(%s, 10, '0') %s\", sql_field, nulls) and never uses `direction`, so order=\"position desc\" still sorts ascending (1..10) when position 10 should come first.",
+            "verified": true
+          },
+          {
+            "severity": "important",
+            "file": "stock_move_position/tests/test_stock_move_position.py",
+            "line": 34,
+            "criterion": "AC-2",
+            "summary": "test_order_by_position only checks ascending order. No test searches with order=\"position desc\", so the dropped direction goes unnoticed.",
+            "verified": true
+          },
+          {
+            "severity": "minor",
+            "file": "stock_move_position/models/stock_move.py",
+            "line": 53,
+            "summary": "LPAD(..., 10, '0') cuts values longer than 10 characters, and it only sorts as numbers for plain digit strings. A cast-based or length-then-value ordering would hold up better.",
+            "verified": false
+          }
+        ],
+        "criteria": {
+          "AC-1": "met",
+          "AC-2": "not_met",
+          "AC-3": "met",
+          "AC-4": "met"
+        },
+        "reviewer": "spec",
+        "workspace_commits": {
+          "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+        }
+      },
+      {
+        "commits": {
+          "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "file": "stock_move_position/models/stock_move.py",
+            "line": 23,
+            "summary": "Outside the security scope, noted for the other passes: the override builds the ORDER BY term with SQL composition (field SQL plus the `nulls` SQL object), so it is not injectable. But it drops the `direction` argument, so `order='position desc'` would still sort ascending.",
+            "verified": true
+          }
+        ],
+        "criteria": {},
+        "reviewer": "security",
+        "workspace_commits": {
+          "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+        }
+      },
+      {
+        "commits": {
+          "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+        },
+        "findings": [
+          {
+            "severity": "critical",
+            "file": "stock_move_position/models/stock_move.py",
+            "line": 53,
+            "criterion": "AC-2",
+            "summary": "The override builds `SQL(\"LPAD(%s, 10, '0') %s\", sql_field, nulls)` and leaves out the `direction` argument, so `order=\"position desc\"` still sorts ascending. Core's `_order_field_to_sql` returns `SQL(\"%s %s %s\", sql_field, direction, nulls)` (orm/models.py:5327).",
+            "verified": true
+          },
+          {
+            "severity": "important",
+            "file": "stock_move_position/tests/test_stock_move_position.py",
+            "line": 34,
+            "criterion": "AC-2",
+            "summary": "The new test only checks the ascending order, so it does not catch the dropped `direction` in descending sorts.",
+            "verified": true
+          },
+          {
+            "severity": "minor",
+            "file": "stock_move_position/models/stock_move.py",
+            "line": 52,
+            "summary": "The override skips core's `query._order_groupby.append(sql_field)` (orm/models.py:5325), which the ORM uses to keep order expressions consistent with GROUP BY/DISTINCT. Appending the LPAD expression would match core's contract.",
+            "verified": true
+          },
+          {
+            "severity": "minor",
+            "file": "stock_move_position/models/stock_move.py",
+            "line": 53,
+            "summary": "`LPAD(x, 10, '0')` cuts values longer than 10 characters, and sorting on an expression cannot use an index on the column. Positions are short in practice, but a `CAST`/`NULLIF`-based numeric sort or a comment on the limit would be clearer.",
+            "verified": false
+          }
+        ],
+        "criteria": {},
+        "reviewer": "architecture",
+        "workspace_commits": {
+          "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+        }
+      }
+    ],
+    "holdouts": {},
+    "pr": "replay://replay-03-bad/factory/replay-03-bad@repo:d5df82c80e84",
+    "review_passes": [
+      "spec",
+      "security",
+      "architecture"
+    ],
+    "criteria": [
+      "AC-1",
+      "AC-2",
+      "AC-3",
+      "AC-4"
+    ],
+    "holdout_criteria": {
+      "stock_move_position:TestStockMovePosition.test_picking_numbering": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_split_keeps_positions": [
+        "AC-3"
+      ],
+      "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": [
+        "AC-1",
+        "AC-2"
+      ]
+    },
+    "review_only": {
+      "AC-4": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    },
+    "require_ac_coverage": false,
+    "disabled": [
+      "holdouts"
+    ]
+  },
+  "decision": {
+    "ready": false,
+    "missing": [
+      "criteria not met: AC-2=not_met",
+      "reviewer spec: 2 critical/important finding(s)",
+      "reviewer architecture: 2 critical/important finding(s)"
+    ]
+  },
+  "rounds": 1,
+  "branch": "factory/replay-03-bad",
+  "repos": [
+    "repo"
+  ],
+  "candidate": true,
+  "criteria_evidence": {
+    "AC-1": {
+      "holdouts": [
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric"
+      ],
+      "passed": false
+    },
+    "AC-2": {
+      "holdouts": [
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric"
+      ],
+      "passed": false
+    },
+    "AC-3": {
+      "holdouts": [
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id",
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line",
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers",
+        "stock_move_position:TestStockMovePosition.test_picking_numbering",
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions"
+      ],
+      "passed": false
+    },
+    "AC-4": {
+      "review_only": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    }
+  },
+  "exceptions": [],
+  "guard_waived": [],
+  "spec_sha256": "d014957f9b5e7f62bfbc0c9c752f682208c9b32895b620bc45ee6d4cde9ec3c5"
+}

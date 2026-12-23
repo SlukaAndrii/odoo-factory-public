@@ -1,0 +1,210 @@
+{
+  "at": "2026-12-20T21:26:52+02:00",
+  "task": "replay-03-fix",
+  "sha": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d",
+  "modules": [
+    "stock_move_position"
+  ],
+  "runs": 10,
+  "runs_with_a_failure": 0,
+  "failed_runs": [],
+  "flake_rate": 0.0,
+  "unstable_hidden_tests": [],
+  "always_failing_hidden_tests": [],
+  "test_counts": [
+    8
+  ],
+  "seconds_per_run": 51.0,
+  "records": [
+    {
+      "i": 1,
+      "seconds": 48.3,
+      "tests_passed": true,
+      "tests_run": 8,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 2,
+      "seconds": 50.9,
+      "tests_passed": true,
+      "tests_run": 8,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 3,
+      "seconds": 53.2,
+      "tests_passed": true,
+      "tests_run": 8,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 4,
+      "seconds": 52.6,
+      "tests_passed": true,
+      "tests_run": 8,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 5,
+      "seconds": 51.5,
+      "tests_passed": true,
+      "tests_run": 8,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 6,
+      "seconds": 50.3,
+      "tests_passed": true,
+      "tests_run": 8,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 7,
+      "seconds": 50.0,
+      "tests_passed": true,
+      "tests_run": 8,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 8,
+      "seconds": 50.4,
+      "tests_passed": true,
+      "tests_run": 8,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 9,
+      "seconds": 50.2,
+      "tests_passed": true,
+      "tests_run": 8,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 10,
+      "seconds": 52.4,
+      "tests_passed": true,
+      "tests_run": 8,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+        "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+        "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+        "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+        "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+      },
+      "holdouts_passed": true
+    }
+  ]
+}

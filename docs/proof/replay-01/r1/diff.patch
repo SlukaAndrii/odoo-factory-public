@@ -1,0 +1,142 @@
+diff --git a/stock_landed_costs_purchase_auto/models/__init__.py b/stock_landed_costs_purchase_auto/models/__init__.py
+index 95eef1d..24dcecc 100644
+--- a/stock_landed_costs_purchase_auto/models/__init__.py
++++ b/stock_landed_costs_purchase_auto/models/__init__.py
+@@ -3,3 +3,4 @@
+ from . import purchase_order
+ from . import stock_landed_cost
+ from . import stock_picking
++from . import stock_move
+diff --git a/stock_landed_costs_purchase_auto/models/purchase_order.py b/stock_landed_costs_purchase_auto/models/purchase_order.py
+index 4e440e3..22f4507 100644
+--- a/stock_landed_costs_purchase_auto/models/purchase_order.py
++++ b/stock_landed_costs_purchase_auto/models/purchase_order.py
+@@ -50,6 +50,7 @@ class PurchaseOrder(models.Model):
+             .create(self._prepare_landed_cost_values(picking))
+         )
+         self.sudo().write({"landed_cost_ids": [(4, landed_cost.id)]})
++        return landed_cost
+ 
+     def _create_picking(self):
+         all_pickings = self.mapped("picking_ids")
+diff --git a/stock_landed_costs_purchase_auto/models/stock_move.py b/stock_landed_costs_purchase_auto/models/stock_move.py
+new file mode 100644
+index 0000000..ae4e397
+--- /dev/null
++++ b/stock_landed_costs_purchase_auto/models/stock_move.py
+@@ -0,0 +1,31 @@
++# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
++from odoo import models
++
++
++class StockMove(models.Model):
++    _inherit = "stock.move"
++
++    def _action_cancel(self):
++        """Cancel the draft landed costs whose transfers are all cancelled.
++        purchase cancels moves directly, without stock.picking.action_cancel.
++        We need to use sudo() because only Inventory > Administrator have
++        permissions on stock.landed.cost."""
++        pickings = self.picking_id
++        res = super()._action_cancel()
++        if pickings:
++            landed_costs = (
++                self.env["stock.landed.cost"]
++                .sudo()
++                .search(
++                    [
++                        ("picking_ids", "in", pickings.ids),
++                        ("state", "=", "draft"),
++                    ]
++                )
++            )
++            to_cancel = landed_costs.filtered(
++                lambda lc: all(p.state == "cancel" for p in lc.picking_ids)
++            )
++            if to_cancel:
++                to_cancel.button_cancel()
++        return res
+diff --git a/stock_landed_costs_purchase_auto/tests/__init__.py b/stock_landed_costs_purchase_auto/tests/__init__.py
+index ade83b9..d25d069 100644
+--- a/stock_landed_costs_purchase_auto/tests/__init__.py
++++ b/stock_landed_costs_purchase_auto/tests/__init__.py
+@@ -1,3 +1,4 @@
+ # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+ 
+ from . import test_purchase_order
++from . import test_cancel
+diff --git a/stock_landed_costs_purchase_auto/tests/test_cancel.py b/stock_landed_costs_purchase_auto/tests/test_cancel.py
+new file mode 100644
+index 0000000..c830f45
+--- /dev/null
++++ b/stock_landed_costs_purchase_auto/tests/test_cancel.py
+@@ -0,0 +1,69 @@
++# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl)
++
++from odoo.tests.common import users
++
++from .common import TestPurchaseOrderBase
++
++
++class TestPurchaseOrderCancel(TestPurchaseOrderBase):
++    def test_create_returns_landed_cost(self):
++        self.order.button_confirm()
++        picking = self.order.picking_ids
++        landed_cost = self.order._create_picking_with_stock_landed_cost(picking)
++        self.assertEqual(len(landed_cost), 1)
++        self.assertEqual(landed_cost._name, "stock.landed.cost")
++        self.assertIn(landed_cost, self.order.landed_cost_ids)
++        self.assertIn(picking, landed_cost.picking_ids)
++        self.assertEqual(landed_cost.state, "draft")
++
++    def test_cancel_moves_cancels_landed_cost(self):
++        self.order.button_confirm()
++        landed_cost = self.order.landed_cost_ids
++        self.assertEqual(landed_cost.state, "draft")
++        self.order.picking_ids.move_ids._action_cancel()
++        self.assertEqual(self.order.picking_ids.state, "cancel")
++        self.assertEqual(landed_cost.state, "cancel")
++
++    @users("test_purchase_user")
++    def test_cancel_moves_basic_user(self):
++        order = self.order.with_user(self.env.user)
++        order.button_confirm()
++        landed_cost = order.sudo().landed_cost_ids
++        order.picking_ids.move_ids._action_cancel()
++        self.assertEqual(landed_cost.state, "cancel")
++
++    def test_cancel_order_cancels_landed_cost(self):
++        self.order.button_confirm()
++        landed_cost = self.order.landed_cost_ids
++        self.order.button_cancel()
++        self.assertEqual(landed_cost.state, "cancel")
++
++    def test_landed_cost_with_other_active_picking_stays_draft(self):
++        self.order.button_confirm()
++        landed_cost = self.order.landed_cost_ids
++        other_order = self._create_purchase_order()
++        other_order.button_confirm()
++        other_picking = other_order.picking_ids
++        landed_cost.picking_ids = [(4, other_picking.id)]
++        self.order.picking_ids.move_ids._action_cancel()
++        self.assertEqual(self.order.picking_ids.state, "cancel")
++        self.assertNotEqual(other_picking.state, "cancel")
++        self.assertEqual(landed_cost.state, "draft")
++        self.assertEqual(other_order.landed_cost_ids.state, "draft")
++
++    def test_multi_picking_cancel_backorder(self):
++        self.order.order_line.product_qty = 2
++        self.order.button_confirm()
++        picking = self.order.picking_ids
++        for move in picking.move_ids:
++            move.quantity = 1
++        self._action_picking_validate(picking)
++        self.assertEqual(len(self.order.landed_cost_ids), 2)
++        backorder = self.order.picking_ids - picking
++        backorder_lc = self.order.landed_cost_ids.filtered(
++            lambda lc: backorder in lc.picking_ids
++        )
++        first_lc = self.order.landed_cost_ids - backorder_lc
++        backorder.move_ids._action_cancel()
++        self.assertEqual(backorder_lc.state, "cancel")
++        self.assertEqual(first_lc.state, "draft")

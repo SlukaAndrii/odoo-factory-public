@@ -1,0 +1,6 @@
+{
+  "smoke_note:TestHoldoutWordCount.test_counts_words": true,
+  "smoke_note:TestHoldoutWordCount.test_empty_body": true,
+  "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+  "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+}

@@ -1,0 +1,35 @@
+{
+  "stage": "implement",
+  "cost_usd": 0.1855344,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13728,
+    "cache_read_input_tokens": 135312,
+    "output_tokens": 2430,
+    "output_tokens_details": {
+      "thinking_tokens": 247
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13728,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "num_turns": 6,
+  "duration_ms": 66524,
+  "subtype": "success",
+  "is_error": false,
+  "session_id": "67593c73-12e6-4947-ba70-c010545fd3cc",
+  "wall_s": 66.9,
+  "timed_out": false,
+  "exit_code": 0,
+  "cost_known": true
+}

@@ -1,0 +1,34 @@
+odoo-factory
+Copyright (c) 2026 Andrii Sluka. Licensed under the MIT License (LICENSE).
+
+The MIT License covers the factory itself: core/, adapters/, replay/*.py, stages/, tests/, docs/,
+factory.toml and the files written for this project in store/ (task files, criteria.toml, the
+smoke_note task, and store/holdouts/replay-02*/stock_restrict_lot/tests/
+test_holdout_lot_quantities.py).
+
+Third-party material
+--------------------
+The replay corpus (P0b) re-runs merged pull requests of the Odoo Community Association (OCA).
+Files copied or derived from those pull requests keep the licence of the OCA module they come
+from, as stated in their own file headers; they are used here as test fixtures and are not
+covered by the MIT License. Copyright stays with their authors (see the headers and the pull
+requests).
+
+  Task       Source                                              Module                            Licence
+  replay-01  https://github.com/OCA/stock-logistics-workflow/pull/2554  stock_landed_costs_purchase_auto  AGPL-3.0 or later
+  replay-02  https://github.com/OCA/stock-logistics-workflow/pull/2561  stock_restrict_lot                LGPL-3.0 or later
+  replay-03  https://github.com/OCA/stock-logistics-workflow/pull/2580  stock_move_position               AGPL-3.0 or later
+  replay-05  https://github.com/OCA/stock-logistics-workflow/pull/2502  stock_picking_return_lot          AGPL-3.0 or later
+
+Files:
+  store/replay/<task>/human.diff                        the merged change, unmodified
+  store/replay/replay-03/candidates/bad.patch           derived from the merged change, with a
+                                                        defect added on purpose (a test fixture)
+  store/holdouts/<task>*/<module>/tests/test_*.py       test files of the pull request; the only
+                                                        change is added `# @ac AC-n` comments
+  store/specs/<task>*/spec.md                           the pull request's title and text, quoted
+                                                        as the request; the acceptance criteria
+                                                        below it are written for this project
+
+Dependencies fetched at run time (work/, not in this repository): the OCA repositories above and
+OCA/server-ux (base_line_numbering), under their own licences.

@@ -1,0 +1,40 @@
+{
+  "commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "criterion": "AC-2",
+      "summary": "The override returns SQL(\"LPAD(%s, 10, '0') %s\", sql_field, nulls) and never uses `direction`, so order=\"position desc\" still sorts ascending (1..10) when position 10 should come first.",
+      "verified": true
+    },
+    {
+      "severity": "important",
+      "file": "stock_move_position/tests/test_stock_move_position.py",
+      "line": 34,
+      "criterion": "AC-2",
+      "summary": "test_order_by_position only checks ascending order. No test searches with order=\"position desc\", so the dropped direction goes unnoticed.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "summary": "LPAD(..., 10, '0') cuts values longer than 10 characters, and it only sorts as numbers for plain digit strings. A cast-based or length-then-value ordering would hold up better.",
+      "verified": false
+    }
+  ],
+  "criteria": {
+    "AC-1": "met",
+    "AC-2": "not_met",
+    "AC-3": "met",
+    "AC-4": "met"
+  },
+  "reviewer": "spec",
+  "workspace_commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  }
+}

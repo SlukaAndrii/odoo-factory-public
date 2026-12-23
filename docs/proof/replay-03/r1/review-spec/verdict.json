@@ -1,0 +1,33 @@
+{
+  "commits": {
+    "repo": "4655915d3b2f8773467834668813bd301d311dcf"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 57,
+      "criterion": "AC-1",
+      "summary": "Non-numeric positions are ordered after numeric ones ascending (before them descending), a choice beyond the spec; it is documented in a comment and tested, so harmless.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/tests/test_stock_move_position.py",
+      "line": 96,
+      "criterion": "AC-3",
+      "summary": "'Kept on a done transfer' is only covered by the pre-existing test that renumbers a single-move done picking; no test checks that positions survive other changes on a done transfer (unchanged by this diff).",
+      "verified": true
+    }
+  ],
+  "criteria": {
+    "AC-1": "met",
+    "AC-2": "met",
+    "AC-3": "met",
+    "AC-4": "met"
+  },
+  "reviewer": "spec",
+  "workspace_commits": {
+    "repo": "4655915d3b2f8773467834668813bd301d311dcf"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "commits": {
+    "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_landed_costs_purchase_auto/models/stock_move.py",
+      "line": 18,
+      "summary": "The sudo() search finds every draft landed cost linked to the cancelled pickings, including ones a stock manager created by hand and not just the auto-created ones. The sudo() stays within the approved path and reason, and it is limited to the caller's own pickings, draft state and the all-transfers-cancelled check, so it is acceptable. Filtering on the purchase order's landed_cost_ids would make it narrower still.",
+      "verified": true
+    }
+  ],
+  "criteria": {},
+  "reviewer": "security",
+  "workspace_commits": {
+    "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "state": "handed_back",
+  "at": "2026-12-20T21:10:07+02:00",
+  "reason": "REJECTED (fixed candidate): hidden tests failed: stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric; review findings: [critical] AC-2: The override drops the `direction` argument: it returns SQL(\"LPAD(%s, 10, '0') %s\", sql_field, nulls), but core Odoo returns SQL(\"%s %s %s\", sql_field, direction, nulls). So order=\"position desc\" becomes an ascending sort, and descending sorts on position are silently wrong. (architecture); [important] AC-2: The new test only covers ascending order. No test runs order=\"position desc\", so the dropped `direction` in the override is not caught. (architecture)"
+}

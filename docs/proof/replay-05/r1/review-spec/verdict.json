@@ -1,0 +1,25 @@
+{
+  "commits": {
+    "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_picking_return_lot/tests/test_stock_picking_return_lot.py",
+      "line": 263,
+      "criterion": "AC-3",
+      "summary": "The form (onchange) tests only cover one move with two lots; the cases with several moves of the same product (same or different lots) are tested only with a directly created wizard, not through Form.",
+      "verified": true
+    }
+  ],
+  "criteria": {
+    "AC-1": "met",
+    "AC-2": "met",
+    "AC-3": "met",
+    "AC-4": "met"
+  },
+  "reviewer": "spec",
+  "workspace_commits": {
+    "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+  }
+}

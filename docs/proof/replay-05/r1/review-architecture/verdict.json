@@ -1,0 +1,33 @@
+{
+  "commits": {
+    "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_picking_return_lot/wizards/stock_return_picking.py",
+      "line": 37,
+      "summary": "`_get_return_line_copy_vals` only works on a `stock.return.picking.line` record, yet it is defined on the wizard model. Putting it on the line model (with `_inherit` on `stock.return.picking.line`) would make the override point easier for other modules to find.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_picking_return_lot/wizards/stock_return_picking.py",
+      "line": 44,
+      "summary": "The copy loops over every stored field generically. This includes stored computed fields that other modules add, such as `to_refund`, so their computed values are copied into the create values. That matches what `copy()` did before, but a hook that extending modules can override would be clearer than skipping only `wizard_id`, one2many fields and magic columns.",
+      "verified": false
+    },
+    {
+      "severity": "minor",
+      "file": "stock_picking_return_lot/wizards/stock_return_picking.py",
+      "line": 61,
+      "summary": "Every line is cleared and recreated, including lines for untracked products, which the change does not need to touch. It works, but it adds churn that other modules extending the line compute will also have to deal with.",
+      "verified": true
+    }
+  ],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "0245a079beb371a158a77d9f69be260e7ae8567c"
+  }
+}

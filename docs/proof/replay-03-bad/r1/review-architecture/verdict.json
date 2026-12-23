@@ -1,0 +1,42 @@
+{
+  "commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "criterion": "AC-2",
+      "summary": "The override builds SQL(\"LPAD(%s, 10, '0') %s\", sql_field, nulls) and leaves out the `direction` argument that the core contract passes in (SQL(\"ASC\")/SQL(\"DESC\"), see odoo/orm/models.py:5268). As a result, order=\"position desc\" sorts ascending and 9 comes before 10, against AC-2.",
+      "verified": true
+    },
+    {
+      "severity": "important",
+      "file": "stock_move_position/tests/test_stock_move_position.py",
+      "line": 34,
+      "criterion": "AC-2",
+      "summary": "The new test only checks ascending order. The dropped `direction` in the override goes unnoticed, so the test does not show that the override respects the ORM's order contract.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "summary": "LPAD(..., 10, '0') cuts values longer than 10 characters and is only a numeric sort when positions are digits. A cast-based expression, or keeping the padding with direction and nulls passed through, would be more robust.",
+      "verified": false
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 51,
+      "summary": "The override returns early without the base method's checks on field expressions (parse_field_expr/field access). For example, an order of 'position' with a property suffix would not be handled the same way as in core.",
+      "verified": false
+    }
+  ],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  }
+}

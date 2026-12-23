@@ -1,0 +1,26 @@
+{
+  "commits": {
+    "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_landed_costs_purchase_auto/tests/test_cancel.py",
+      "line": 19,
+      "criterion": "AC-1",
+      "summary": "The tests call move_ids._action_cancel() directly. None of them goes through the purchase flow the request describes, where a confirmed line's quantity is rewritten and purchase cancels the moves itself, so the 'one stray draft per rewrite' case is only covered indirectly.",
+      "verified": true
+    }
+  ],
+  "criteria": {
+    "AC-1": "met",
+    "AC-2": "met",
+    "AC-3": "met",
+    "AC-4": "met",
+    "AC-5": "met"
+  },
+  "reviewer": "spec",
+  "workspace_commits": {
+    "repo": "8561f1479fc542c2d29ba25b9a9bc15f11cd91a9"
+  }
+}

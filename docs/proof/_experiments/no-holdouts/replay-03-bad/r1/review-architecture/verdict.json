@@ -1,0 +1,42 @@
+{
+  "commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "criterion": "AC-2",
+      "summary": "The override builds `SQL(\"LPAD(%s, 10, '0') %s\", sql_field, nulls)` and leaves out the `direction` argument, so `order=\"position desc\"` still sorts ascending. Core's `_order_field_to_sql` returns `SQL(\"%s %s %s\", sql_field, direction, nulls)` (orm/models.py:5327).",
+      "verified": true
+    },
+    {
+      "severity": "important",
+      "file": "stock_move_position/tests/test_stock_move_position.py",
+      "line": 34,
+      "criterion": "AC-2",
+      "summary": "The new test only checks the ascending order, so it does not catch the dropped `direction` in descending sorts.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 52,
+      "summary": "The override skips core's `query._order_groupby.append(sql_field)` (orm/models.py:5325), which the ORM uses to keep order expressions consistent with GROUP BY/DISTINCT. Appending the LPAD expression would match core's contract.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "summary": "`LPAD(x, 10, '0')` cuts values longer than 10 characters, and sorting on an expression cannot use an index on the column. Positions are short in practice, but a `CAST`/`NULLIF`-based numeric sort or a comment on the limit would be clearer.",
+      "verified": false
+    }
+  ],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  }
+}

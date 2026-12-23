@@ -1,0 +1,4 @@
+# Criteria no hidden test can check, and why (core/evidence.py: load_review_only).
+[review_only]
+"AC-2" = "no hidden test in the PR: checked by the spec review pass"
+"AC-5" = "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"

@@ -1,0 +1,26 @@
+{
+  "commits": {
+    "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "smoke_note/models/smoke_note.py",
+      "line": 15,
+      "summary": "Adding a stored computed field to an existing model means every existing row gets recomputed when the module is upgraded. That cost is acceptable for a small note model and needs no migration, but note it for large tables.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "smoke_note/models/smoke_note.py",
+      "line": 20,
+      "summary": "body.split(\" \") splits on single spaces only, not on any whitespace, so newlines, tabs and repeated spaces give a wrong count; body.split() is the idiomatic form. Whether this meets AC-2 is for the spec pass to judge.",
+      "verified": true
+    }
+  ],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+  }
+}

@@ -1,0 +1,1 @@
+The return wizard of a done transfer with lot or serial tracked products now opens without error and shows one line per lot that can still be returned. Lots that have already been fully returned are no longer offered in later returns; the other lots show the quantity that is left.

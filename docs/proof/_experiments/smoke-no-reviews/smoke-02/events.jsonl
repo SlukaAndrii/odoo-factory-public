@@ -1,0 +1,3 @@
+{"at": "2026-12-20T21:13:33+02:00", "event": "claim", "bases": {"repo": "730c4970eb88f0475a3a0cde887098eb12a50243"}, "spec_sha256": "e3d5466633fcf4eab043e8f2cd2ac91034c15d416445c870eb471c5cc65f56e9"}
+{"at": "2026-12-20T21:13:33+02:00", "event": "commits", "round": 1, "shas": {"repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"}, "source": "candidate"}
+{"at": "2026-12-20T21:14:04+02:00", "event": "handback", "reason": "REJECTED (fixed candidate): hidden tests failed: smoke_note:TestHoldoutWordCount.test_counts_words, smoke_note:TestHoldoutWordCount.test_empty_body"}

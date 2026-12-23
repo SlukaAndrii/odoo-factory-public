@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "reasons": [],
+  "changed_lines": 105,
+  "modules": [
+    {
+      "name": "stock_landed_costs_purchase_auto",
+      "path": "stock_landed_costs_purchase_auto",
+      "repo": "repo"
+    }
+  ],
+  "repos": [
+    "repo"
+  ],
+  "waived": [
+    "sudo_or_sql: stock_landed_costs_purchase_auto/models/stock_move.py (exception by Andrii Sluka until 2026-12-31)"
+  ]
+}

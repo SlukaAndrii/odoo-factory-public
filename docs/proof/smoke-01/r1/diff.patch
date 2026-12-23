@@ -1,0 +1,74 @@
+diff --git a/smoke_note/models/smoke_note.py b/smoke_note/models/smoke_note.py
+index fe2ead6..78c252d 100644
+--- a/smoke_note/models/smoke_note.py
++++ b/smoke_note/models/smoke_note.py
+@@ -1,4 +1,4 @@
+-from odoo import fields, models
++from odoo import api, fields, models
+ 
+ 
+ class SmokeNote(models.Model):
+@@ -7,3 +7,13 @@ class SmokeNote(models.Model):
+ 
+     name = fields.Char(required=True)
+     body = fields.Text()
++    word_count = fields.Integer(
++        string="Word Count",
++        compute="_compute_word_count",
++        store=True,
++    )
++
++    @api.depends("body")
++    def _compute_word_count(self):
++        for note in self:
++            note.word_count = len(note.body.split()) if note.body else 0
+diff --git a/smoke_note/tests/__init__.py b/smoke_note/tests/__init__.py
+new file mode 100644
+index 0000000..47dad16
+--- /dev/null
++++ b/smoke_note/tests/__init__.py
+@@ -0,0 +1 @@
++from . import test_word_count
+diff --git a/smoke_note/tests/test_word_count.py b/smoke_note/tests/test_word_count.py
+new file mode 100644
+index 0000000..bf8621b
+--- /dev/null
++++ b/smoke_note/tests/test_word_count.py
+@@ -0,0 +1,37 @@
++from odoo.tests import TransactionCase, tagged
++
++
++@tagged("post_install", "-at_install")
++class TestWordCount(TransactionCase):
++
++    def test_field_definition(self):
++        field = self.env["smoke.note"]._fields["word_count"]
++        self.assertEqual(field.type, "integer")
++        self.assertTrue(field.store)
++        self.assertEqual(field.string, "Word Count")
++
++    def test_count_words(self):
++        note = self.env["smoke.note"].create({
++            "name": "n",
++            "body": "  Hello   world\nthis\tis  a test  ",
++        })
++        self.assertEqual(note.word_count, 6)
++
++    def test_empty_body(self):
++        Note = self.env["smoke.note"]
++        self.assertEqual(Note.create({"name": "a"}).word_count, 0)
++        self.assertEqual(Note.create({"name": "b", "body": False}).word_count, 0)
++        self.assertEqual(Note.create({"name": "c", "body": ""}).word_count, 0)
++        self.assertEqual(Note.create({"name": "d", "body": "  \n\t "}).word_count, 0)
++
++    def test_recompute_on_write(self):
++        note = self.env["smoke.note"].create({"name": "n", "body": "one two"})
++        self.assertEqual(note.word_count, 2)
++        note.write({"body": "one two three four"})
++        self.assertEqual(note.word_count, 4)
++        note.write({"body": False})
++        self.assertEqual(note.word_count, 0)
++        note.body = "single"
++        note.flush_recordset()
++        self.env.invalidate_all()
++        self.assertEqual(note.word_count, 1)

@@ -1,0 +1,138 @@
+diff --git a/stock_move_position/models/stock_move.py b/stock_move_position/models/stock_move.py
+index 5081427..8621769 100644
+--- a/stock_move_position/models/stock_move.py
++++ b/stock_move_position/models/stock_move.py
+@@ -4,6 +4,8 @@
+ # @author Iván Todorovich <ivan.todorovich@camptocamp.com>
+ # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl)
+ from odoo import api, fields, models
++from odoo.orm.models import ReversibleComparator, regex_order
++from odoo.tools import SQL
+ 
+ 
+ class StockMove(models.Model):
+@@ -43,3 +45,56 @@ class StockMove(models.Model):
+         res = super()._prepare_move_split_vals(qty)
+         res["position"] = self.position
+         return res
++
++    def _order_field_to_sql(self, alias, field_name, direction, nulls, query):
++        # Sort the positions as numbers: "10" comes after "9", not after "1".
++        # Positions that are not numbers come after the numbered ones (before
++        # them in descending order), sorted as text.
++        term = super()._order_field_to_sql(alias, field_name, direction, nulls, query)
++        if field_name != "position" or not term:
++            return term
++        sql_field = self._field_to_sql(alias, field_name, query)
++        return SQL(
++            "(CASE WHEN %s ~ '^[0-9]+$' THEN %s::numeric END) %s %s, %s",
++            sql_field,
++            sql_field,
++            direction,
++            nulls,
++            term,
++        )
++
++    @api.model
++    def _sorted_order_to_function(self, order):
++        # Same numeric sort as _order_field_to_sql() for recordset.sorted().
++        parts = order.split(",")
++        matches = [regex_order.match(part) for part in parts]
++        if not any(match and match["field"] == "position" for match in matches):
++            return super()._sorted_order_to_function(order)
++        key_makers = []
++        for part, match in zip(parts, matches, strict=True):
++            if match and match["field"] == "position" and not match["property"]:
++                key_makers.append(self._position_sort_key(match))
++            else:
++                key_makers.append(super()._sorted_order_to_function(part))
++        return lambda rec: tuple(key_maker(rec) for key_maker in key_makers)
++
++    @api.model
++    def _position_sort_key(self, order_match):
++        """Sort key of a move's position as a number, for `sorted()`."""
++        reverse = (order_match["direction"] or "").upper() == "DESC"
++        nulls = (order_match["nulls"] or "").upper()
++        none_first = nulls == "NULLS FIRST" if nulls else reverse
++
++        def key(rec):
++            position = rec.position or None
++            number = (
++                int(position)
++                if position and position.isascii() and position.isdigit()
++                else None
++            )
++            return (
++                ReversibleComparator(number, reverse, none_first),
++                ReversibleComparator(position, reverse, none_first),
++            )
++
++        return key
+diff --git a/stock_move_position/tests/test_stock_move_position.py b/stock_move_position/tests/test_stock_move_position.py
+index 60112b7..8636593 100644
+--- a/stock_move_position/tests/test_stock_move_position.py
++++ b/stock_move_position/tests/test_stock_move_position.py
+@@ -108,3 +108,63 @@ class TestStockMovePosition(StockMovePositionCommon):
+         self.assertEqual(move.position, "1")
+         new_move = self.env["stock.move"].create(move._split(4))
+         self.assertEqual(new_move.position, "1")
++
++    def _create_picking_10_moves(self):
++        """A transfer with 10 moves, numbered 1 to 10."""
++        picking = self._create_picking(
++            self.out_type, [(self.product, qty) for qty in range(1, 11)]
++        )
++        self.assertEqual(
++            picking.move_ids.mapped("position"), [str(i) for i in range(1, 11)]
++        )
++        return picking
++
++    def test_search_order_position_numeric(self):
++        """Searching moves by position sorts the positions as numbers."""
++        picking = self._create_picking_10_moves()
++        domain = [("picking_id", "=", picking.id)]
++        moves = self.env["stock.move"].search(domain, order="position")
++        self.assertEqual(moves.mapped("position"), [str(i) for i in range(1, 11)])
++        moves = self.env["stock.move"].search(domain, order="position desc")
++        self.assertEqual(moves.mapped("position"), [str(i) for i in range(10, 0, -1)])
++
++    def test_sorted_position_numeric(self):
++        """Sorting a recordset by position sorts the positions as numbers."""
++        picking = self._create_picking_10_moves()
++        moves = picking.move_ids.sorted("position")
++        self.assertEqual(moves.mapped("position"), [str(i) for i in range(1, 11)])
++        moves = picking.move_ids.sorted("position desc")
++        self.assertEqual(moves.mapped("position"), [str(i) for i in range(10, 0, -1)])
++        moves = picking.move_ids.sorted("position", reverse=True)
++        self.assertEqual(moves.mapped("position"), [str(i) for i in range(10, 0, -1)])
++
++    def test_order_position_not_numeric(self):
++        """Positions that are not numbers come after the numbered ones."""
++        picking = self._create_picking(
++            self.out_type, [(self.product, 1), (self.product, 2), (self.product, 3)]
++        )
++        move_1, move_2, move_3 = picking.move_ids
++        move_1.position = "10"
++        move_2.position = "B"
++        move_3.position = "9"
++        domain = [("picking_id", "=", picking.id)]
++        expected = ["9", "10", "B"]
++        moves = self.env["stock.move"].search(domain, order="position, id")
++        self.assertEqual(moves.mapped("position"), expected)
++        self.assertEqual(
++            picking.move_ids.sorted("position").mapped("position"), expected
++        )
++        moves = self.env["stock.move"].search(domain, order="position desc, id")
++        self.assertEqual(moves.mapped("position"), expected[::-1])
++        self.assertEqual(
++            picking.move_ids.sorted("position desc").mapped("position"),
++            expected[::-1],
++        )
++
++    def test_remove_move_renumbers(self):
++        """Removing a move from the transfer closes the gap in the positions."""
++        picking = self._create_picking(
++            self.out_type, [(self.product, 10), (self.product_2, 10)]
++        )
++        picking.write({"move_ids": [Command.delete(picking.move_ids[0].id)]})
++        self.assertEqual(picking.move_ids.position, "1")

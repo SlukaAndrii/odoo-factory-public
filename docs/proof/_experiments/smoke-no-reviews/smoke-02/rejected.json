@@ -1,0 +1,6 @@
+{
+  "verdict": "REJECTED",
+  "reasons": [
+    "hidden tests failed: smoke_note:TestHoldoutWordCount.test_counts_words, smoke_note:TestHoldoutWordCount.test_empty_body"
+  ]
+}

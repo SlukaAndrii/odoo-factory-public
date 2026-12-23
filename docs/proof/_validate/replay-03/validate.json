@@ -1,0 +1,33 @@
+{
+  "base": {
+    "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+    "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+    "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+    "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": false
+  },
+  "merge": {
+    "stock_move_position:TestStockMovePosition.test_picking_numbering": true,
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": true,
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": true,
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": true,
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": true,
+    "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": true,
+    "stock_move_position:TestStockMovePosition.test_split_keeps_positions": true,
+    "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+  },
+  "useful": {
+    "stock_move_position:TestStockMovePosition.test_picking_numbering": false,
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_create": false,
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_write_add_line": false,
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_create_with_existing_picking": false,
+    "stock_move_position:TestStockMovePosition.test_auto_renumber_on_move_write_picking_id": false,
+    "stock_move_position:TestStockMovePosition.test_done_picking_still_renumbers": false,
+    "stock_move_position:TestStockMovePosition.test_split_keeps_positions": false,
+    "stock_move_position:TestStockMovePosition.test_order_by_position_is_numeric": true
+  },
+  "ok": true
+}

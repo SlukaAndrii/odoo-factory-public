@@ -1,0 +1,1 @@
+When the receipt of a purchase order is cancelled, including when the purchase order itself cancels its moves (for example when the order is cancelled), its draft landed cost is now cancelled too, so stray draft landed costs no longer pile up. A draft landed cost that still covers another transfer that is not cancelled stays in draft.

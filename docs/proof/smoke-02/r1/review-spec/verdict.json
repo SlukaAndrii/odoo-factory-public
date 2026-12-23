@@ -1,0 +1,42 @@
+{
+  "commits": {
+    "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "file": "smoke_note/models/smoke_note.py",
+      "line": 20,
+      "criterion": "AC-2",
+      "summary": "split(\" \") splits only on single spaces, not on all whitespace: body \"a  b\" gives 3, \"a\\nb\" or \"a\\tb\" gives 1, and \" \" gives 2. Use body.split() instead.",
+      "verified": true
+    },
+    {
+      "severity": "important",
+      "file": "smoke_note/tests/test_word_count.py",
+      "line": 44,
+      "criterion": "AC-2",
+      "summary": "test_count only uses single-space-separated words, so it cannot catch the split(\" \") bug. Add cases with repeated spaces, newlines, tabs, and leading or trailing whitespace.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "smoke_note/tests/test_word_count.py",
+      "line": 47,
+      "criterion": "AC-3",
+      "summary": "test_empty covers only an unset body. No test covers an empty-string body or a whitespace-only body; with the current code a whitespace-only body gives a non-zero count.",
+      "verified": true
+    }
+  ],
+  "criteria": {
+    "AC-1": "met",
+    "AC-2": "not_met",
+    "AC-3": "met",
+    "AC-4": "met",
+    "AC-5": "met"
+  },
+  "reviewer": "spec",
+  "workspace_commits": {
+    "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+  }
+}

@@ -1,0 +1,1 @@
+Moves sorted by their position now follow numeric order: position 10 comes after 9 rather than right after 1, and sorting in descending order lists 10 first, then 9. How positions are numbered has not changed.

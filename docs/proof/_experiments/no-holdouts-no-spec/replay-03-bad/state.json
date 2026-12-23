@@ -1,0 +1,5 @@
+{
+  "state": "handed_back",
+  "at": "2026-12-20T21:11:37+02:00",
+  "reason": "REJECTED (fixed candidate): review findings: [critical] AC-2: The `_order_field_to_sql` override drops the `direction` argument. Core builds `SQL(\"%s %s %s\", sql_field, direction, nulls)` (odoo/orm/models.py:5327), but this returns `LPAD(...) %s` with only `nulls`, so `order=\"position desc\"` (and any reversed order) still sorts ascending. (architecture)"
+}

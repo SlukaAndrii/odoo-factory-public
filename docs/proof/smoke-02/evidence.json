@@ -1,0 +1,200 @@
+{
+  "facts": {
+    "sha": {
+      "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+    },
+    "guard_ok": true,
+    "lint_ok": true,
+    "tests": {
+      "has_summary": true,
+      "failed": 0,
+      "errors": 0,
+      "run": 4,
+      "built_sha": {
+        "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+      },
+      "log": "runs/smoke-02/r2/test/tests.log",
+      "started": [
+        "smoke_note:TestWordCount.test_count",
+        "smoke_note:TestWordCount.test_empty",
+        "smoke_note:TestWordCount.test_field",
+        "smoke_note:TestWordCount.test_write"
+      ],
+      "notes": []
+    },
+    "verdicts": [
+      {
+        "commits": {
+          "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+        },
+        "findings": [
+          {
+            "severity": "critical",
+            "file": "smoke_note/models/smoke_note.py",
+            "line": 15,
+            "criterion": "AC-2",
+            "summary": "split(\" \") is not whitespace splitting: \"a  b\" gives 3, \"a\\nb\" or \"a\\tb\" gives 1, and \"a b \" gives 3; use body.split() instead.",
+            "verified": true
+          },
+          {
+            "severity": "important",
+            "file": "smoke_note/models/smoke_note.py",
+            "line": 15,
+            "criterion": "AC-3",
+            "summary": "A whitespace-only body such as \" \" is truthy, so split(\" \") returns ['', ''] and word_count becomes 2 instead of 0.",
+            "verified": true
+          },
+          {
+            "severity": "important",
+            "file": "smoke_note/tests/test_word_count.py",
+            "line": 44,
+            "criterion": "AC-2",
+            "summary": "The tests only use single-space separated words, so they never test multiple spaces, newlines, tabs or leading/trailing whitespace, and they miss the split(\" \") defect.",
+            "verified": true
+          },
+          {
+            "severity": "minor",
+            "file": "smoke_note/tests/test_word_count.py",
+            "line": 47,
+            "criterion": "AC-3",
+            "summary": "The empty test covers only an unset body; it does not cover an empty string \"\" or a write that clears body to False.",
+            "verified": true
+          }
+        ],
+        "criteria": {
+          "AC-1": "met",
+          "AC-2": "not_met",
+          "AC-3": "not_met",
+          "AC-4": "met",
+          "AC-5": "met"
+        },
+        "reviewer": "spec",
+        "workspace_commits": {
+          "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+        }
+      },
+      {
+        "commits": {
+          "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+        },
+        "findings": [],
+        "criteria": {},
+        "reviewer": "security",
+        "workspace_commits": {
+          "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+        }
+      },
+      {
+        "commits": {
+          "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+        },
+        "findings": [
+          {
+            "severity": "minor",
+            "file": "smoke_note/models/smoke_note.py",
+            "line": 15,
+            "summary": "Adding a stored computed field to an existing model means every existing row gets recomputed when the module is upgraded. That cost is acceptable for a small note model and needs no migration, but note it for large tables.",
+            "verified": true
+          },
+          {
+            "severity": "minor",
+            "file": "smoke_note/models/smoke_note.py",
+            "line": 20,
+            "summary": "body.split(\" \") splits on single spaces only, not on any whitespace, so newlines, tabs and repeated spaces give a wrong count; body.split() is the idiomatic form. Whether this meets AC-2 is for the spec pass to judge.",
+            "verified": true
+          }
+        ],
+        "criteria": {},
+        "reviewer": "architecture",
+        "workspace_commits": {
+          "repo": "82dfe30cb1155c81634b8f062d2d12fd87f3f1be"
+        }
+      }
+    ],
+    "holdouts": {
+      "smoke_note:TestHoldoutWordCount.test_counts_words": false,
+      "smoke_note:TestHoldoutWordCount.test_empty_body": false,
+      "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+      "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+    },
+    "pr": "local://smoke-02/factory/smoke-02@repo:82dfe30cb115",
+    "review_passes": [
+      "spec",
+      "security",
+      "architecture"
+    ],
+    "criteria": [
+      "AC-1",
+      "AC-2",
+      "AC-3",
+      "AC-4",
+      "AC-5"
+    ],
+    "holdout_criteria": {
+      "smoke_note:TestHoldoutWordCount.test_counts_words": [
+        "AC-2"
+      ],
+      "smoke_note:TestHoldoutWordCount.test_empty_body": [
+        "AC-3"
+      ],
+      "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": [
+        "AC-4"
+      ],
+      "smoke_note:TestHoldoutWordCount.test_field_is_stored": [
+        "AC-1"
+      ]
+    },
+    "review_only": {
+      "AC-5": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    },
+    "require_ac_coverage": true,
+    "disabled": []
+  },
+  "decision": {
+    "ready": false,
+    "missing": [
+      "criteria not met: AC-2=not_met, AC-3=not_met",
+      "reviewer spec: 3 critical/important finding(s)",
+      "holdouts failed: smoke_note:TestHoldoutWordCount.test_counts_words, smoke_note:TestHoldoutWordCount.test_empty_body",
+      "criteria not proven by hidden tests: AC-2, AC-3"
+    ]
+  },
+  "rounds": 2,
+  "branch": "factory/smoke-02",
+  "repos": [
+    "repo"
+  ],
+  "candidate": true,
+  "criteria_evidence": {
+    "AC-1": {
+      "holdouts": [
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored"
+      ],
+      "passed": true
+    },
+    "AC-2": {
+      "holdouts": [
+        "smoke_note:TestHoldoutWordCount.test_counts_words"
+      ],
+      "passed": false
+    },
+    "AC-3": {
+      "holdouts": [
+        "smoke_note:TestHoldoutWordCount.test_empty_body"
+      ],
+      "passed": false
+    },
+    "AC-4": {
+      "holdouts": [
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write"
+      ],
+      "passed": true
+    },
+    "AC-5": {
+      "review_only": "the module's own tests: proven by the module test report (run > 0, 0 failed) and the spec review pass"
+    }
+  },
+  "exceptions": [],
+  "guard_waived": [],
+  "spec_sha256": "e3d5466633fcf4eab043e8f2cd2ac91034c15d416445c870eb471c5cc65f56e9"
+}

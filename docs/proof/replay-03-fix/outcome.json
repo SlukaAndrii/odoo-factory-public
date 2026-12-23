@@ -1,0 +1,10 @@
+{
+  "accepted": false,
+  "by": "Andrii Sluka",
+  "note": "not factory output: human merge of OCA PR 2580 proves the checks pass a correct change",
+  "at": "2026-12-20T21:11:13+02:00",
+  "shas": {
+    "repo": "7e44d98cb5db6b9a112e19f60ea5751dd7026a6d"
+  },
+  "pr": "replay://replay-03-fix/factory/replay-03-fix@repo:7e44d98cb5db"
+}

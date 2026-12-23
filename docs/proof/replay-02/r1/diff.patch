@@ -1,0 +1,82 @@
+diff --git a/stock_restrict_lot/models/product_product.py b/stock_restrict_lot/models/product_product.py
+index 56d8894..5b904fc 100644
+--- a/stock_restrict_lot/models/product_product.py
++++ b/stock_restrict_lot/models/product_product.py
+@@ -8,10 +8,6 @@ class ProductProduct(models.Model):
+     _inherit = "product.product"
+ 
+     # To be able to get the outgoing and incoming qty by the restrict_lot_id
+-    # _get_domain_locations injects restrict_lot_id into the move location domains.
+-    # _compute_quantities_dict passes lot_id=None to super() so that the standard
+-    # move_line_ids.lot_id filter is not added (it would exclude pending moves with
+-    # no move lines yet); our _get_domain_locations() handles the filtering instead.
+     def _get_domain_locations(self):
+         res = super()._get_domain_locations()
+         lot_id = self.env.context.get("lot_id")
+@@ -22,17 +18,3 @@ class ProductProduct(models.Model):
+         domain_move_in_loc = domain_move_in_loc & lot_domain
+         domain_move_out_loc = domain_move_out_loc & lot_domain
+         return domain_quant_loc, domain_move_in_loc, domain_move_out_loc
+-
+-    def _compute_quantities_dict(
+-        self, lot_id, owner_id, package_id, from_date=False, to_date=False
+-    ):
+-        # In v19, a non-None lot_id adds a move_line_ids.lot_id filter that
+-        # excludes pending moves without lines yet. We put lot_id in context
+-        # so _get_domain_locations() handles the restrict_lot_id filtering,
+-        # and pass None to super() to skip that extra filter.
+-        if lot_id:
+-            self = self.with_context(lot_id=lot_id)
+-            lot_id = None
+-        return super()._compute_quantities_dict(
+-            lot_id, owner_id, package_id, from_date, to_date
+-        )
+diff --git a/stock_restrict_lot/tests/test_restrict_lot.py b/stock_restrict_lot/tests/test_restrict_lot.py
+index b8ec2db..319afdc 100644
+--- a/stock_restrict_lot/tests/test_restrict_lot.py
++++ b/stock_restrict_lot/tests/test_restrict_lot.py
+@@ -290,6 +290,9 @@ class TestRestrictLot(BaseCommon):
+         self.assertIn(lot2, lots)
+ 
+     def test_compute_quantites(self):
++        lot2 = self.lot.copy({"name": "lot2"})
++        self._update_product_stock(1, self.lot.id)
++        self._update_product_stock(1, lot2.id)
+         move = self.env["stock.move"].create(
+             {
+                 "product_id": self.product.id,
+@@ -304,11 +307,14 @@ class TestRestrictLot(BaseCommon):
+             }
+         )
+         move._action_confirm()
++        move._action_assign()
++        self.assertEqual(move.move_line_ids.lot_id, self.lot)
+ 
+-        lot2 = self.lot.copy({"name": "lot2"})
+         move2 = move.copy()
+         move2.restrict_lot_id = lot2.id
+         move2._action_confirm()
++        move2._action_assign()
++        self.assertEqual(move2.move_line_ids.lot_id, lot2)
+ 
+         product = move.product_id
+         self.assertEqual(product.outgoing_qty, 2)
+@@ -321,6 +327,18 @@ class TestRestrictLot(BaseCommon):
+         product = product.with_context(lot_id=lot2.id)
+         self.assertEqual(product.outgoing_qty, 1)
+ 
++    def test_compute_quantities_qty_available_per_lot(self):
++        lot2 = self.lot.copy({"name": "lot2"})
++        self._update_product_stock(5, self.lot.id)
++        self._update_product_stock(3, lot2.id)
++        product = self.product
++        product.invalidate_recordset()
++        self.assertEqual(product.qty_available, 8)
++        product.invalidate_recordset()
++        self.assertEqual(product.with_context(lot_id=self.lot.id).qty_available, 5)
++        product.invalidate_recordset()
++        self.assertEqual(product.with_context(lot_id=lot2.id).qty_available, 3)
++
+     def test_move_validation_inconsistent_lot(self):
+         """
+         Check that an error is raised when performing a move _action_done()

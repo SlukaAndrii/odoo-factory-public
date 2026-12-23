@@ -1,0 +1,17 @@
+{
+  "has_summary": true,
+  "failed": 0,
+  "errors": 0,
+  "run": 4,
+  "built_sha": {
+    "repo": "160611ca1657906f67aecd81020d469abd0778f7"
+  },
+  "log": "runs/smoke-03/r1/test/tests.log",
+  "started": [
+    "smoke_note:TestWordCount.test_count",
+    "smoke_note:TestWordCount.test_empty",
+    "smoke_note:TestWordCount.test_field",
+    "smoke_note:TestWordCount.test_write"
+  ],
+  "notes": []
+}

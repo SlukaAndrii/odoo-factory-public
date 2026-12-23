@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-20T20:22:29+02:00",
+  "bases": {
+    "repo": "b04c78fc6391bfca005809c8e98da2b048be0338"
+  },
+  "spec_sha256": "af96b6d859931e2574c2de8c2f51f3c6ccc2414627e2a7a01ce92b7c9fda1d0f",
+  "exceptions": [
+    {
+      "rule": "sudo_or_sql",
+      "repo": "repo",
+      "paths": [
+        "stock_landed_costs_purchase_auto/models/stock_move.py",
+        "stock_landed_costs_purchase_auto/models/stock_picking.py",
+        "stock_landed_costs_purchase_auto/models/purchase_order.py"
+      ],
+      "reason": "Purchase users cancel the moves, but only stock managers may read or write landed costs; the module already uses sudo() for landed costs the same way.",
+      "approved_by": "Andrii Sluka",
+      "expires": "2026-12-31",
+      "at": "2026-12-20T20:09:20+02:00"
+    }
+  ]
+}

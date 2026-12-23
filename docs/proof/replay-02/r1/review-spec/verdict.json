@@ -1,0 +1,25 @@
+{
+  "commits": {
+    "repo": "8e72c7846e718bd16b8db8919b7755cb5a7acf05"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "stock_restrict_lot/tests/test_restrict_lot.py",
+      "line": 310,
+      "criterion": "AC-2",
+      "summary": "test_compute_quantites now reserves both moves, so each has a move line with a lot. Core v19's own move_line_ids.lot_id filter would then give outgoing_qty 1 per lot on its own, and the test would still pass if the restrict_lot_id domain in _get_domain_locations were removed. The extension's filter is not shown to be needed.",
+      "verified": false
+    }
+  ],
+  "criteria": {
+    "AC-1": "met",
+    "AC-2": "met",
+    "AC-3": "met",
+    "AC-4": "met"
+  },
+  "reviewer": "spec",
+  "workspace_commits": {
+    "repo": "8e72c7846e718bd16b8db8919b7755cb5a7acf05"
+  }
+}

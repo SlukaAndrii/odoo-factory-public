@@ -1,0 +1,40 @@
+diff --git a/stock_move_position/models/stock_move.py b/stock_move_position/models/stock_move.py
+index 5081427..c00377a 100644
+--- a/stock_move_position/models/stock_move.py
++++ b/stock_move_position/models/stock_move.py
+@@ -4,6 +4,7 @@
+ # @author Iván Todorovich <ivan.todorovich@camptocamp.com>
+ # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl)
+ from odoo import api, fields, models
++from odoo.tools import SQL
+ 
+ 
+ class StockMove(models.Model):
+@@ -43,3 +44,11 @@ class StockMove(models.Model):
+         res = super()._prepare_move_split_vals(qty)
+         res["position"] = self.position
+         return res
++
++    def _order_field_to_sql(self, alias, field_name, direction, nulls, query):
++        # Sort position as a number ("10" after "9"), to list the moves of a transfer
++        # in their order in the views.
++        if field_name == "position":
++            sql_field = self._field_to_sql(alias, field_name, query)
++            return SQL("LPAD(%s, 10, '0') %s", sql_field, nulls)
++        return super()._order_field_to_sql(alias, field_name, direction, nulls, query)
+diff --git a/stock_move_position/tests/test_stock_move_position.py b/stock_move_position/tests/test_stock_move_position.py
+index 60112b7..eac84bb 100644
+--- a/stock_move_position/tests/test_stock_move_position.py
++++ b/stock_move_position/tests/test_stock_move_position.py
+@@ -108,3 +108,11 @@ class TestStockMovePosition(StockMovePositionCommon):
+         self.assertEqual(move.position, "1")
+         new_move = self.env["stock.move"].create(move._split(4))
+         self.assertEqual(new_move.position, "1")
++
++    def test_order_by_position(self):
++        """Moves sorted by position follow the numbers: 10 after 9."""
++        picking = self._create_picking(self.out_type, [(self.product, 1)] * 10)
++        moves = self.env["stock.move"].search(
++            [("picking_id", "=", picking.id)], order="position"
++        )
++        self.assertEqual(moves.mapped("position")[-2:], ["9", "10"])

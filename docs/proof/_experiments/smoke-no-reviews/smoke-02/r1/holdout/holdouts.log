@@ -1,0 +1,234 @@
+FACTORY_SHA[repo]=82dfe30cb1155c81634b8f062d2d12fd87f3f1be
+2026-12-20 19:13:51,529 56 WARNING ? odoo.tools.config: option addons_path, invalid addons directory '/mnt/extra-addons', skipped 
+2026-12-20 19:13:51,529 56 WARNING ? odoo.tools.config: option addons_path, invalid addons directory '/mnt/extra-addons', skipped 
+2026-12-20 19:13:51,529 56 INFO ? odoo: Odoo version 19.0-20260908 
+2026-12-20 19:13:51,530 56 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2026-12-20 19:13:51,530 56 INFO ? odoo: addons paths: _NamespacePath(['/usr/lib/python3/dist-packages/odoo/addons', '/tmp/odoo-data/addons/19.0', '/work/repo', '/deps/server-ux', '/usr/lib/python3/dist-packages/addons']) 
+2026-12-20 19:13:51,530 56 INFO ? odoo: database: odoo@db:default 
+2026-12-20 19:13:51,719 56 INFO ? odoo.service.server: HTTP service (werkzeug) running on 0aebc26f3c63:8069 
+2026-12-20 19:13:51,729 56 INFO t_holdouts odoo.tests.common: Importing test framework 
+2026-12-20 19:13:51,738 56 INFO t_holdouts odoo.modules.loading: Initializing database t_holdouts 
+2026-12-20 19:13:52,093 56 WARNING t_holdouts odoo.modules.module: Missing `author` key in manifest for 'smoke_note', defaulting to '' 
+2026-12-20 19:13:52,094 56 WARNING t_holdouts odoo.modules.module: Missing `author` key in manifest for 'smoke_note', defaulting to '' 
+2026-12-20 19:13:52,206 56 INFO t_holdouts odoo.modules.loading: loading 1 modules... 
+2026-12-20 19:13:52,206 56 INFO t_holdouts odoo.modules.loading: Loading module base (1/1) 
+2026-12-20 19:13:52,230 56 INFO t_holdouts odoo.registry: module base: creating or updating database tables 
+2026-12-20 19:13:52,325 56 INFO t_holdouts odoo.models: Prepare computation of ir.module.module.menus_by_module 
+2026-12-20 19:13:52,326 56 INFO t_holdouts odoo.models: Prepare computation of ir.module.module.reports_by_module 
+2026-12-20 19:13:52,326 56 INFO t_holdouts odoo.models: Prepare computation of ir.module.module.views_by_module 
+2026-12-20 19:13:52,353 56 INFO t_holdouts odoo.models: Prepare computation of res.partner.user_id 
+2026-12-20 19:13:52,353 56 INFO t_holdouts odoo.models: Prepare computation of res.partner.commercial_partner_id 
+2026-12-20 19:13:52,353 56 INFO t_holdouts odoo.models: Prepare computation of res.partner.complete_name 
+2026-12-20 19:13:52,353 56 INFO t_holdouts odoo.models: Prepare computation of res.partner.lang 
+2026-12-20 19:13:52,353 56 INFO t_holdouts odoo.models: Prepare computation of res.partner.company_registry 
+2026-12-20 19:13:52,353 56 INFO t_holdouts odoo.models: Prepare computation of res.partner.commercial_company_name 
+2026-12-20 19:13:52,354 56 INFO t_holdouts odoo.models: Prepare computation of res.partner.properties 
+2026-12-20 19:13:52,354 56 INFO t_holdouts odoo.models: Prepare computation of res.partner.partner_share 
+2026-12-20 19:13:52,363 56 INFO t_holdouts odoo.models: Prepare computation of res.currency.decimal_places 
+2026-12-20 19:13:52,370 56 INFO t_holdouts odoo.models: Prepare computation of res.company.uses_default_logo 
+2026-12-20 19:13:52,370 56 INFO t_holdouts odoo.models: Prepare computation of res.company.logo_web 
+2026-12-20 19:13:52,370 56 INFO t_holdouts odoo.models: Computing parent_path for table res_company... 
+2026-12-20 19:13:52,379 56 INFO t_holdouts odoo.models: Prepare computation of res.users.signature 
+2026-12-20 19:13:52,379 56 INFO t_holdouts odoo.models: Prepare computation of res.users.share 
+2026-12-20 19:13:52,996 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_bank.xml 
+2026-12-20 19:13:52,999 56 INFO t_holdouts odoo.modules.loading: loading base/data/res.lang.csv 
+2026-12-20 19:13:53,021 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_lang_data.xml 
+2026-12-20 19:13:53,037 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_partner_data.xml 
+2026-12-20 19:13:53,057 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_currency_data.xml 
+2026-12-20 19:13:53,278 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_company_data.xml 
+2026-12-20 19:13:53,282 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_users_data.xml 
+2026-12-20 19:13:53,834 56 INFO t_holdouts odoo.modules.loading: loading base/data/report_paperformat_data.xml 
+2026-12-20 19:13:53,838 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_country_data.xml 
+2026-12-20 19:13:54,138 56 INFO t_holdouts odoo.modules.loading: loading base/data/ir_demo_data.xml 
+2026-12-20 19:13:54,145 56 INFO t_holdouts odoo.modules.loading: loading base/security/base_groups.xml 
+2026-12-20 19:13:54,247 56 INFO t_holdouts odoo.modules.loading: loading base/security/base_security.xml 
+2026-12-20 19:13:54,338 56 INFO t_holdouts odoo.modules.loading: loading base/wizard/wizard_ir_model_menu_create_views.xml 
+2026-12-20 19:13:54,345 56 INFO t_holdouts odoo.modules.loading: loading base/views/base_menus.xml 
+2026-12-20 19:13:54,377 56 INFO t_holdouts odoo.modules.loading: loading base/views/decimal_precision_views.xml 
+2026-12-20 19:13:54,385 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_config_views.xml 
+2026-12-20 19:13:54,388 56 INFO t_holdouts odoo.modules.loading: loading base/data/res.country.state.csv 
+2026-12-20 19:13:54,557 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_actions_views.xml 
+2026-12-20 19:13:54,639 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_asset_views.xml 
+2026-12-20 19:13:54,649 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_config_parameter_views.xml 
+2026-12-20 19:13:54,659 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_cron_views.xml 
+2026-12-20 19:13:54,674 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_cron_trigger_views.xml 
+2026-12-20 19:13:54,683 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_filters_views.xml 
+2026-12-20 19:13:54,696 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_mail_server_views.xml 
+2026-12-20 19:13:54,708 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_model_views.xml 
+2026-12-20 19:13:54,783 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_attachment_views.xml 
+2026-12-20 19:13:54,794 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_rule_views.xml 
+2026-12-20 19:13:54,805 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_sequence_views.xml 
+2026-12-20 19:13:54,817 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_ui_menu_views.xml 
+2026-12-20 19:13:54,828 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_ui_view_views.xml 
+2026-12-20 19:13:54,854 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_default_views.xml 
+2026-12-20 19:13:54,864 56 INFO t_holdouts odoo.modules.loading: loading base/data/ir_config_parameter_data.xml 
+2026-12-20 19:13:54,866 56 INFO t_holdouts odoo.modules.loading: loading base/data/ir_cron_data.xml 
+2026-12-20 19:13:54,873 56 INFO t_holdouts odoo.modules.loading: loading base/report/ir_model_report.xml 
+2026-12-20 19:13:54,875 56 INFO t_holdouts odoo.modules.loading: loading base/report/ir_model_templates.xml 
+2026-12-20 19:13:54,879 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_logging_views.xml 
+2026-12-20 19:13:54,890 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_qweb_widget_templates.xml 
+2026-12-20 19:13:54,897 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_module_views.xml 
+2026-12-20 19:13:54,926 56 INFO t_holdouts odoo.modules.loading: loading base/data/ir_module_category_data.xml 
+2026-12-20 19:13:54,947 56 INFO t_holdouts odoo.modules.loading: loading base/data/ir_module_module.xml 
+2026-12-20 19:13:54,986 56 INFO t_holdouts odoo.modules.loading: loading base/report/ir_module_reports.xml 
+2026-12-20 19:13:54,988 56 INFO t_holdouts odoo.modules.loading: loading base/report/ir_module_report_templates.xml 
+2026-12-20 19:13:54,992 56 INFO t_holdouts odoo.modules.loading: loading base/wizard/base_module_update_views.xml 
+2026-12-20 19:13:54,999 56 INFO t_holdouts odoo.modules.loading: loading base/wizard/base_language_install_views.xml 
+2026-12-20 19:13:55,007 56 INFO t_holdouts odoo.modules.loading: loading base/wizard/base_import_language_views.xml 
+2026-12-20 19:13:55,013 56 INFO t_holdouts odoo.modules.loading: loading base/wizard/base_module_upgrade_views.xml 
+2026-12-20 19:13:55,022 56 INFO t_holdouts odoo.modules.loading: loading base/wizard/base_module_uninstall_views.xml 
+2026-12-20 19:13:55,027 56 INFO t_holdouts odoo.modules.loading: loading base/wizard/base_export_language_views.xml 
+2026-12-20 19:13:55,034 56 INFO t_holdouts odoo.modules.loading: loading base/wizard/base_partner_merge_views.xml 
+2026-12-20 19:13:55,041 56 INFO t_holdouts odoo.modules.loading: loading base/data/ir_demo_failure_data.xml 
+2026-12-20 19:13:55,050 56 INFO t_holdouts odoo.modules.loading: loading base/views/ir_profile_views.xml 
+2026-12-20 19:13:55,062 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_company_views.xml 
+2026-12-20 19:13:55,073 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_lang_views.xml 
+2026-12-20 19:13:55,084 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_partner_views.xml 
+2026-12-20 19:13:55,133 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_bank_views.xml 
+2026-12-20 19:13:55,151 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_country_views.xml 
+2026-12-20 19:13:55,175 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_currency_views.xml 
+2026-12-20 19:13:55,196 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_groups_views.xml 
+2026-12-20 19:13:55,221 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_users_views.xml 
+2026-12-20 19:13:55,273 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_users_apikeys_views.xml 
+2026-12-20 19:13:55,276 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_device_views.xml 
+2026-12-20 19:13:55,288 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_users_identitycheck_views.xml 
+2026-12-20 19:13:55,292 56 INFO t_holdouts odoo.modules.loading: loading base/views/res_config_settings_views.xml 
+2026-12-20 19:13:55,297 56 INFO t_holdouts odoo.modules.loading: loading base/views/report_paperformat_views.xml 
+2026-12-20 19:13:55,311 56 INFO t_holdouts odoo.modules.loading: loading base/security/ir.model.access.csv 
+2026-12-20 19:13:55,343 56 INFO t_holdouts odoo.modules.loading: Module base: loading demo 
+2026-12-20 19:13:55,343 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_users_demo.xml 
+2026-12-20 19:13:56,200 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_partner_bank_demo.xml 
+2026-12-20 19:13:56,203 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_currency_demo.xml 
+2026-12-20 19:13:56,207 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_currency_rate_demo.xml 
+2026-12-20 19:13:56,322 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_bank_demo.xml 
+2026-12-20 19:13:56,324 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_partner_demo.xml 
+2026-12-20 19:13:56,416 56 INFO t_holdouts odoo.modules.loading: loading base/data/res_partner_image_demo.xml 
+2026-12-20 19:13:56,757 56 INFO t_holdouts odoo.modules.loading: Module base loaded in 4.55s, 9537 queries (+9537 other) 
+2026-12-20 19:13:56,757 56 INFO t_holdouts odoo.modules.loading: 1 modules loaded in 4.55s, 9537 queries (+9537 extra) 
+2026-12-20 19:13:56,759 56 INFO t_holdouts odoo.modules.loading: updating modules list 
+2026-12-20 19:13:56,760 56 INFO t_holdouts odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-12-20 19:13:57,058 56 WARNING t_holdouts odoo.modules.module: Missing `author` key in manifest for 'smoke_note', defaulting to '' 
+2026-12-20 19:13:57,118 56 INFO t_holdouts odoo.addons.base.models.ir_module: ALLOW access to module.button_install on ['Smoke Note'] to user __system__ #1 via n/a 
+2026-12-20 19:13:57,149 56 INFO t_holdouts odoo.modules.loading: loading 15 modules... 
+2026-12-20 19:13:57,149 56 INFO t_holdouts odoo.modules.loading: Loading module rpc (2/15) 
+2026-12-20 19:13:57,158 56 INFO t_holdouts odoo.modules.loading: Module rpc loaded in 0.01s, 9 queries (+9 other) 
+2026-12-20 19:13:57,158 56 INFO t_holdouts odoo.modules.loading: Loading module smoke_note (3/15) 
+2026-12-20 19:13:57,160 56 INFO t_holdouts odoo.registry: module smoke_note: creating or updating database tables 
+2026-12-20 19:13:57,174 56 INFO t_holdouts odoo.modules.loading: loading smoke_note/security/ir.model.access.csv 
+2026-12-20 19:13:57,181 56 INFO t_holdouts odoo.modules.loading: Module smoke_note loaded in 0.02s, 50 queries (+50 other) 
+2026-12-20 19:13:57,181 56 INFO t_holdouts odoo.modules.loading: Loading module web (4/15) 
+2026-12-20 19:13:57,198 56 INFO t_holdouts odoo.registry: module web: creating or updating database tables 
+2026-12-20 19:13:57,385 56 INFO t_holdouts odoo.modules.loading: loading web/security/ir.model.access.csv 
+2026-12-20 19:13:57,388 56 INFO t_holdouts odoo.modules.loading: loading web/security/web_security.xml 
+2026-12-20 19:13:57,394 56 INFO t_holdouts odoo.modules.loading: loading web/views/webclient_templates.xml 
+2026-12-20 19:13:57,424 56 INFO t_holdouts odoo.modules.loading: loading web/views/report_templates.xml 
+2026-12-20 19:13:57,476 56 INFO t_holdouts odoo.modules.loading: loading web/views/base_document_layout_views.xml 
+2026-12-20 19:13:57,484 56 INFO t_holdouts odoo.modules.loading: loading web/views/partner_view.xml 
+2026-12-20 19:13:57,487 56 INFO t_holdouts odoo.modules.loading: loading web/views/speedscope_template.xml 
+2026-12-20 19:13:57,490 56 INFO t_holdouts odoo.modules.loading: loading web/views/memory_template.xml 
+2026-12-20 19:13:57,493 56 INFO t_holdouts odoo.modules.loading: loading web/views/speedscope_config_wizard.xml 
+2026-12-20 19:13:57,496 56 INFO t_holdouts odoo.modules.loading: loading web/views/neutralize_views.xml 
+2026-12-20 19:13:57,500 56 INFO t_holdouts odoo.modules.loading: loading web/views/ir_ui_view_views.xml 
+2026-12-20 19:13:57,505 56 INFO t_holdouts odoo.modules.loading: loading web/data/ir_attachment.xml 
+2026-12-20 19:13:57,506 56 INFO t_holdouts odoo.modules.loading: loading web/data/report_layout.xml 
+2026-12-20 19:13:57,533 56 INFO t_holdouts odoo.modules.loading: Module web loaded in 0.35s, 1237 queries (+1237 other) 
+2026-12-20 19:13:57,533 56 INFO t_holdouts odoo.modules.loading: Loading module api_doc (5/15) 
+2026-12-20 19:13:57,537 56 INFO t_holdouts odoo.registry: module api_doc: creating or updating database tables 
+2026-12-20 19:13:57,545 56 INFO t_holdouts odoo.modules.loading: loading api_doc/security/res_groups.xml 
+2026-12-20 19:13:57,555 56 INFO t_holdouts odoo.modules.loading: loading api_doc/views/docclient.xml 
+2026-12-20 19:13:57,563 56 INFO t_holdouts odoo.modules.loading: Module api_doc loaded in 0.03s, 63 queries (+63 other) 
+2026-12-20 19:13:57,563 56 INFO t_holdouts odoo.modules.loading: Loading module auth_totp (6/15) 
+2026-12-20 19:13:57,571 56 INFO t_holdouts odoo.registry: module auth_totp: creating or updating database tables 
+2026-12-20 19:13:57,601 56 INFO t_holdouts odoo.modules.loading: loading auth_totp/security/security.xml 
+2026-12-20 19:13:57,611 56 INFO t_holdouts odoo.modules.loading: loading auth_totp/security/ir.model.access.csv 
+2026-12-20 19:13:57,614 56 INFO t_holdouts odoo.modules.loading: loading auth_totp/data/ir_action_data.xml 
+2026-12-20 19:13:57,617 56 INFO t_holdouts odoo.modules.loading: loading auth_totp/views/res_users_views.xml 
+2026-12-20 19:13:57,630 56 INFO t_holdouts odoo.modules.loading: loading auth_totp/views/templates.xml 
+2026-12-20 19:13:57,633 56 INFO t_holdouts odoo.modules.loading: loading auth_totp/wizard/auth_totp_wizard_views.xml 
+2026-12-20 19:13:57,644 56 INFO t_holdouts odoo.modules.loading: Module auth_totp loaded in 0.08s, 218 queries (+218 other) 
+2026-12-20 19:13:57,644 56 INFO t_holdouts odoo.modules.loading: Loading module base_import (7/15) 
+2026-12-20 19:13:57,661 56 INFO t_holdouts odoo.registry: module base_import: creating or updating database tables 
+2026-12-20 19:13:57,832 56 INFO t_holdouts odoo.modules.loading: loading base_import/security/ir.model.access.csv 
+2026-12-20 19:13:57,838 56 INFO t_holdouts odoo.modules.loading: Module base_import loaded in 0.19s, 961 queries (+961 other) 
+2026-12-20 19:13:57,838 56 INFO t_holdouts odoo.modules.loading: Loading module base_import_module (8/15) 
+2026-12-20 19:13:57,842 56 INFO t_holdouts odoo.registry: module base_import_module: creating or updating database tables 
+2026-12-20 19:13:57,870 56 INFO t_holdouts odoo.modules.loading: loading base_import_module/security/ir.model.access.csv 
+2026-12-20 19:13:57,873 56 INFO t_holdouts odoo.modules.loading: loading base_import_module/views/base_import_module_view.xml 
+2026-12-20 19:13:57,883 56 INFO t_holdouts odoo.modules.loading: loading base_import_module/views/ir_module_views.xml 
+2026-12-20 19:13:57,906 56 INFO t_holdouts odoo.modules.loading: Module base_import_module loaded in 0.07s, 172 queries (+172 other) 
+2026-12-20 19:13:57,906 56 INFO t_holdouts odoo.modules.loading: Loading module base_setup (9/15) 
+2026-12-20 19:13:57,910 56 INFO t_holdouts odoo.registry: module base_setup: creating or updating database tables 
+2026-12-20 19:13:57,930 56 INFO t_holdouts odoo.modules.loading: loading base_setup/data/base_setup_data.xml 
+2026-12-20 19:13:57,933 56 INFO t_holdouts odoo.modules.loading: loading base_setup/views/res_config_settings_views.xml 
+2026-12-20 19:13:57,948 56 INFO t_holdouts odoo.modules.loading: loading base_setup/views/res_partner_views.xml 
+2026-12-20 19:13:57,958 56 INFO t_holdouts odoo.modules.loading: Module base_setup loaded in 0.05s, 152 queries (+152 other) 
+2026-12-20 19:13:57,958 56 INFO t_holdouts odoo.modules.loading: Loading module bus (10/15) 
+2026-12-20 19:13:57,968 56 INFO t_holdouts odoo.registry: module bus: creating or updating database tables 
+2026-12-20 19:13:58,007 56 INFO t_holdouts odoo.modules.loading: loading bus/security/ir.model.access.csv 
+2026-12-20 19:13:58,015 56 INFO t_holdouts odoo.modules.loading: Module bus loaded in 0.06s, 159 queries (+159 other) 
+2026-12-20 19:13:58,015 56 INFO t_holdouts odoo.modules.loading: Loading module web_tour (11/15) 
+2026-12-20 19:13:58,019 56 INFO t_holdouts odoo.registry: module web_tour: creating or updating database tables 
+2026-12-20 19:13:58,020 56 INFO t_holdouts odoo.models: Prepare computation of res.users.tour_enabled 
+2026-12-20 19:13:58,054 56 INFO t_holdouts odoo.modules.loading: loading web_tour/security/ir.model.access.csv 
+2026-12-20 19:13:58,057 56 INFO t_holdouts odoo.modules.loading: loading web_tour/views/tour_views.xml 
+2026-12-20 19:13:58,078 56 INFO t_holdouts odoo.modules.loading: Module web_tour loaded in 0.06s, 180 queries (+180 other) 
+2026-12-20 19:13:58,078 56 INFO t_holdouts odoo.modules.loading: Loading module auth_passkey (12/15) 
+2026-12-20 19:13:58,096 56 INFO t_holdouts odoo.registry: module auth_passkey: creating or updating database tables 
+2026-12-20 19:13:58,124 56 INFO t_holdouts odoo.modules.loading: loading auth_passkey/views/auth_passkey_key_views.xml 
+2026-12-20 19:13:58,136 56 INFO t_holdouts odoo.modules.loading: loading auth_passkey/views/auth_passkey_login_templates.xml 
+2026-12-20 19:13:58,142 56 INFO t_holdouts odoo.modules.loading: loading auth_passkey/views/res_users_identitycheck_views.xml 
+2026-12-20 19:13:58,147 56 INFO t_holdouts odoo.modules.loading: loading auth_passkey/views/res_users_views.xml 
+2026-12-20 19:13:58,160 56 INFO t_holdouts odoo.modules.loading: loading auth_passkey/security/ir.model.access.csv 
+2026-12-20 19:13:58,164 56 INFO t_holdouts odoo.modules.loading: loading auth_passkey/security/security.xml 
+2026-12-20 19:13:58,176 56 INFO t_holdouts odoo.modules.loading: Module auth_passkey loaded in 0.10s, 218 queries (+218 other) 
+2026-12-20 19:13:58,176 56 INFO t_holdouts odoo.modules.loading: Loading module html_editor (13/15) 
+2026-12-20 19:13:58,258 56 INFO t_holdouts odoo.registry: module html_editor: creating or updating database tables 
+2026-12-20 19:13:58,448 56 INFO t_holdouts odoo.modules.loading: loading html_editor/security/ir.model.access.csv 
+2026-12-20 19:13:58,457 56 INFO t_holdouts odoo.modules.loading: Module html_editor loaded in 0.28s, 1039 queries (+1039 other) 
+2026-12-20 19:13:58,457 56 INFO t_holdouts odoo.modules.loading: Loading module iap (14/15) 
+2026-12-20 19:13:58,459 56 INFO t_holdouts odoo.registry: module iap: creating or updating database tables 
+2026-12-20 19:13:58,487 56 INFO t_holdouts odoo.modules.loading: loading iap/data/services.xml 
+2026-12-20 19:13:58,490 56 INFO t_holdouts odoo.modules.loading: loading iap/security/ir.model.access.csv 
+2026-12-20 19:13:58,493 56 INFO t_holdouts odoo.modules.loading: loading iap/security/ir_rule.xml 
+2026-12-20 19:13:58,496 56 INFO t_holdouts odoo.modules.loading: loading iap/views/iap_views.xml 
+2026-12-20 19:13:58,507 56 INFO t_holdouts odoo.modules.loading: loading iap/views/res_config_settings.xml 
+2026-12-20 19:13:58,518 56 INFO t_holdouts odoo.modules.loading: Module iap loaded in 0.06s, 182 queries (+182 other) 
+2026-12-20 19:13:58,518 56 INFO t_holdouts odoo.modules.loading: Loading module web_unsplash (15/15) 
+2026-12-20 19:13:58,523 56 INFO t_holdouts odoo.registry: module web_unsplash: creating or updating database tables 
+2026-12-20 19:13:58,538 56 INFO t_holdouts odoo.modules.loading: loading web_unsplash/views/res_config_settings_view.xml 
+2026-12-20 19:13:58,558 56 INFO t_holdouts odoo.modules.loading: Module web_unsplash loaded in 0.04s, 93 queries (+93 other) 
+2026-12-20 19:13:58,558 56 INFO t_holdouts odoo.modules.loading: 15 modules loaded in 1.41s, 4733 queries (+4733 extra) 
+2026-12-20 19:13:58,651 56 INFO t_holdouts odoo.modules.loading: Modules loaded. 
+2026-12-20 19:13:58,654 56 INFO t_holdouts odoo.registry: Registry changed, signaling through the database 
+2026-12-20 19:13:58,654 56 INFO t_holdouts odoo.registry: Registry loaded in 6.934s 
+2026-12-20 19:13:58,654 56 INFO t_holdouts odoo.service.server: Starting post tests 
+2026-12-20 19:13:58,664 56 INFO t_holdouts odoo.addons.smoke_note.tests.test_holdout_word_count: Starting TestHoldoutWordCount.test_counts_words ... 
+2026-12-20 19:13:58,668 56 INFO t_holdouts odoo.addons.smoke_note.tests.test_holdout_word_count: ====================================================================== 
+2026-12-20 19:13:58,668 56 ERROR t_holdouts odoo.addons.smoke_note.tests.test_holdout_word_count: FAIL: TestHoldoutWordCount.test_counts_words
+Traceback (most recent call last):
+  File "/work/repo/smoke_note/tests/test_holdout_word_count.py", line 12, in test_counts_words
+    self.assertEqual(note.word_count, 3)
+AssertionError: 1 != 3
+ 
+2026-12-20 19:13:58,669 56 INFO t_holdouts odoo.addons.smoke_note.tests.test_holdout_word_count: Starting TestHoldoutWordCount.test_empty_body ... 
+2026-12-20 19:13:58,670 56 INFO t_holdouts odoo.addons.smoke_note.tests.test_holdout_word_count: ====================================================================== 
+2026-12-20 19:13:58,670 56 ERROR t_holdouts odoo.addons.smoke_note.tests.test_holdout_word_count: FAIL: TestHoldoutWordCount.test_empty_body
+Traceback (most recent call last):
+  File "/work/repo/smoke_note/tests/test_holdout_word_count.py", line 19, in test_empty_body
+    self.assertEqual(note.word_count, 0)
+AssertionError: 4 != 0
+ 
+2026-12-20 19:13:58,670 56 INFO t_holdouts odoo.addons.smoke_note.tests.test_holdout_word_count: Starting TestHoldoutWordCount.test_field_is_stored ... 
+2026-12-20 19:13:58,670 56 INFO t_holdouts odoo.addons.smoke_note.tests.test_holdout_word_count: Starting TestHoldoutWordCount.test_recomputed_on_write ... 
+2026-12-20 19:13:58,673 56 INFO t_holdouts odoo.addons.base.models.ir_attachment: filestore gc 60 checked, 0 removed 
+2026-12-20 19:13:58,673 56 INFO t_holdouts odoo.addons.smoke_note.tests.test_word_count: Starting TestWordCount.test_count ... 
+2026-12-20 19:13:58,675 56 INFO t_holdouts odoo.addons.smoke_note.tests.test_word_count: Starting TestWordCount.test_empty ... 
+2026-12-20 19:13:58,676 56 INFO t_holdouts odoo.addons.smoke_note.tests.test_word_count: Starting TestWordCount.test_field ... 
+2026-12-20 19:13:58,677 56 INFO t_holdouts odoo.addons.smoke_note.tests.test_word_count: Starting TestWordCount.test_write ... 
+2026-12-20 19:13:58,678 56 INFO t_holdouts odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2026-12-20 19:13:58,678 56 INFO t_holdouts odoo.service.server: 8 post-tests in 0.02s, 46 queries 
+2026-12-20 19:13:58,678 56 INFO t_holdouts odoo.tests.stats: smoke_note: 12 tests 0.01s 46 queries 
+2026-12-20 19:13:58,678 56 ERROR t_holdouts odoo.tests.result: 2 failed, 0 error(s) of 8 tests when loading database 't_holdouts' 
+2026-12-20 19:13:58,678 56 INFO t_holdouts odoo.service.server: Initiating shutdown 
+2026-12-20 19:13:58,678 56 INFO t_holdouts odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-20 19:13:58,741 56 INFO t_holdouts odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  

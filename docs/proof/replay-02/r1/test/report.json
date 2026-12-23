@@ -1,0 +1,24 @@
+{
+  "has_summary": true,
+  "failed": 0,
+  "errors": 0,
+  "run": 11,
+  "built_sha": {
+    "repo": "8e72c7846e718bd16b8db8919b7755cb5a7acf05"
+  },
+  "log": "runs/replay-02/r1/test/tests.log",
+  "started": [
+    "stock_restrict_lot:TestRestrictLot.test_00_move_restrict_lot_propagation",
+    "stock_restrict_lot:TestRestrictLot.test_01_move_split_and_copy",
+    "stock_restrict_lot:TestRestrictLot.test_02_move_restrict_lot_reservation",
+    "stock_restrict_lot:TestRestrictLot.test_compute_quantites",
+    "stock_restrict_lot:TestRestrictLot.test_compute_quantities_qty_available_per_lot",
+    "stock_restrict_lot:TestRestrictLot.test_move_validation_inconsistent_lot",
+    "stock_restrict_lot:TestRestrictLot.test_procurement_with_2_steps_output",
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_no_propagation_error",
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_propagation_dest_moves",
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_propagation_origin_and_dest_moves",
+    "stock_restrict_lot:TestRestrictLot.test_restrict_lot_propagation_origin_moves"
+  ],
+  "notes": []
+}

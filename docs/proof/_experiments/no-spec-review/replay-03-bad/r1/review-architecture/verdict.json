@@ -1,0 +1,35 @@
+{
+  "commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "criterion": "AC-2",
+      "summary": "The override drops the `direction` argument: it returns SQL(\"LPAD(%s, 10, '0') %s\", sql_field, nulls), but core Odoo returns SQL(\"%s %s %s\", sql_field, direction, nulls). So order=\"position desc\" becomes an ascending sort, and descending sorts on position are silently wrong.",
+      "verified": true
+    },
+    {
+      "severity": "important",
+      "file": "stock_move_position/tests/test_stock_move_position.py",
+      "line": 112,
+      "criterion": "AC-2",
+      "summary": "The new test only covers ascending order. No test runs order=\"position desc\", so the dropped `direction` in the override is not caught.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "summary": "LPAD(..., 10, '0') cuts any position longer than 10 characters, and non-numeric positions are still sorted as text. Casting the digits to a number, or padding to a much larger width, would hold up better.",
+      "verified": false
+    }
+  ],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  }
+}

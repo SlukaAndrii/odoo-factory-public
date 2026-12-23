@@ -1,0 +1,170 @@
+{
+  "at": "2026-12-20T21:18:22+02:00",
+  "task": "smoke-03",
+  "sha": "160611ca1657906f67aecd81020d469abd0778f7",
+  "modules": [
+    "smoke_note"
+  ],
+  "runs": 10,
+  "runs_with_a_failure": 0,
+  "failed_runs": [],
+  "flake_rate": 0.0,
+  "unstable_hidden_tests": [],
+  "always_failing_hidden_tests": [],
+  "test_counts": [
+    4
+  ],
+  "seconds_per_run": 24.2,
+  "records": [
+    {
+      "i": 1,
+      "seconds": 23.5,
+      "tests_passed": true,
+      "tests_run": 4,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "smoke_note:TestHoldoutWordCount.test_counts_words": true,
+        "smoke_note:TestHoldoutWordCount.test_empty_body": true,
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 2,
+      "seconds": 23.7,
+      "tests_passed": true,
+      "tests_run": 4,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "smoke_note:TestHoldoutWordCount.test_counts_words": true,
+        "smoke_note:TestHoldoutWordCount.test_empty_body": true,
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 3,
+      "seconds": 23.6,
+      "tests_passed": true,
+      "tests_run": 4,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "smoke_note:TestHoldoutWordCount.test_counts_words": true,
+        "smoke_note:TestHoldoutWordCount.test_empty_body": true,
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 4,
+      "seconds": 24.2,
+      "tests_passed": true,
+      "tests_run": 4,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "smoke_note:TestHoldoutWordCount.test_counts_words": true,
+        "smoke_note:TestHoldoutWordCount.test_empty_body": true,
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 5,
+      "seconds": 23.8,
+      "tests_passed": true,
+      "tests_run": 4,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "smoke_note:TestHoldoutWordCount.test_counts_words": true,
+        "smoke_note:TestHoldoutWordCount.test_empty_body": true,
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 6,
+      "seconds": 25.2,
+      "tests_passed": true,
+      "tests_run": 4,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "smoke_note:TestHoldoutWordCount.test_counts_words": true,
+        "smoke_note:TestHoldoutWordCount.test_empty_body": true,
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 7,
+      "seconds": 25.3,
+      "tests_passed": true,
+      "tests_run": 4,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "smoke_note:TestHoldoutWordCount.test_counts_words": true,
+        "smoke_note:TestHoldoutWordCount.test_empty_body": true,
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 8,
+      "seconds": 24.6,
+      "tests_passed": true,
+      "tests_run": 4,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "smoke_note:TestHoldoutWordCount.test_counts_words": true,
+        "smoke_note:TestHoldoutWordCount.test_empty_body": true,
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 9,
+      "seconds": 23.9,
+      "tests_passed": true,
+      "tests_run": 4,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "smoke_note:TestHoldoutWordCount.test_counts_words": true,
+        "smoke_note:TestHoldoutWordCount.test_empty_body": true,
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+      },
+      "holdouts_passed": true
+    },
+    {
+      "i": 10,
+      "seconds": 24.2,
+      "tests_passed": true,
+      "tests_run": 4,
+      "tests_failed": 0,
+      "tests_errors": 0,
+      "holdouts": {
+        "smoke_note:TestHoldoutWordCount.test_counts_words": true,
+        "smoke_note:TestHoldoutWordCount.test_empty_body": true,
+        "smoke_note:TestHoldoutWordCount.test_recomputed_on_write": true,
+        "smoke_note:TestHoldoutWordCount.test_field_is_stored": true
+      },
+      "holdouts_passed": true
+    }
+  ]
+}

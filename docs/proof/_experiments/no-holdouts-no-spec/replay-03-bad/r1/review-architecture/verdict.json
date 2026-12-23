@@ -1,0 +1,41 @@
+{
+  "commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "criterion": "AC-2",
+      "summary": "The `_order_field_to_sql` override drops the `direction` argument. Core builds `SQL(\"%s %s %s\", sql_field, direction, nulls)` (odoo/orm/models.py:5327), but this returns `LPAD(...) %s` with only `nulls`, so `order=\"position desc\"` (and any reversed order) still sorts ascending.",
+      "verified": true
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 52,
+      "summary": "The override skips `query._order_groupby.append(sql_field)`, which core does for plain fields (models.py:5325). The ORM's grouped-query paths may then not see the order expression. Better to wrap the result of super() or follow core's contract.",
+      "verified": false
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/models/stock_move.py",
+      "line": 53,
+      "summary": "`LPAD(x, 10, '0')` cuts values longer than 10 characters and sorts non-numeric or empty positions as padded strings. That is acceptable for generated integer positions, but the limit is implicit and undocumented.",
+      "verified": false
+    },
+    {
+      "severity": "minor",
+      "file": "stock_move_position/tests/test_stock_move_position.py",
+      "line": 34,
+      "summary": "The new test covers only ascending order. Nothing tests `position desc`, so the dropped-direction bug goes undetected.",
+      "verified": true
+    }
+  ],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "d5df82c80e84ce1809ccd0acdeb0c2cf511f0477"
+  }
+}

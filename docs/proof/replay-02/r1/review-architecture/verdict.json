@@ -1,0 +1,11 @@
+{
+  "commits": {
+    "repo": "8e72c7846e718bd16b8db8919b7755cb5a7acf05"
+  },
+  "findings": [],
+  "criteria": {},
+  "reviewer": "architecture",
+  "workspace_commits": {
+    "repo": "8e72c7846e718bd16b8db8919b7755cb5a7acf05"
+  }
+}
